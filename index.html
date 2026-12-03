@@ -655,9 +655,9 @@
     // ==================== LIVE MVP INTEGRATION CONFIG ====================
     // Vyplňte zde své klíče před nasazením (nebo je uložte přímo v Admin panelu v prohlížeči)
     const DEFAULT_MVP_CONFIG = {
-      supabaseUrl: 'https://axstbweiiqxxiuhyefxf.supabase.co',      // např. 'https://abcdefg.supabase.co'
-      supabaseAnonKey: 'sb_publishable_bokxVl6JSj5XF0X3wEnWVg_Y_8cC18Z',  // např. 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
-      webhookUrl: 'https://hook.eu1.make.com/mtjuj8fr0u6wi4lqvdd4i3jjicmn0oow'        // např. 'https://hook.eu2.make.com/vas-webhook-klic'
+      supabaseUrl: '',      // např. 'https://abcdefg.supabase.co'
+      supabaseAnonKey: '',  // např. 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+      webhookUrl: ''        // např. 'https://hook.eu2.make.com/vas-webhook-klic'
     };
 
     function getMvpConfig() {
@@ -2270,10 +2270,22 @@
     }
 
     // ==================== PROVIDER ONBOARDING ====================
+    function toggleOnboardingSpecialty() {
+      const cat = document.getElementById('ob-category')?.value || 'lawyer';
+      const cleanWrap = document.getElementById('ob-cleaning-subwrap');
+      const czechWrap = document.getElementById('ob-czech-subwrap');
+      const psychWrap = document.getElementById('ob-psych-subwrap');
+
+      if (cleanWrap) cleanWrap.classList.toggle('hidden', cat !== 'cleaning');
+      if (czechWrap) czechWrap.classList.toggle('hidden', cat !== 'czech_courses');
+      if (psychWrap) psychWrap.classList.toggle('hidden', cat !== 'psychologist');
+    }
+
     function openOnboardingModal() {
       const m = document.getElementById('onboarding-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
+      toggleOnboardingSpecialty();
     }
 
     function closeOnboardingModal() {
@@ -2286,15 +2298,33 @@
       event.preventDefault();
       const name = document.getElementById('ob-name').value.trim();
       const category = document.getElementById('ob-category').value;
+      const specialty = (document.getElementById('ob-specialty')?.value || '').trim();
       const rateEur = Number(document.getElementById('ob-rate').value);
       const languages = document.getElementById('ob-languages').value.split(',').map(s => s.trim()).filter(Boolean);
       const mode = document.getElementById('ob-mode').value;
       const bio = document.getElementById('ob-bio').value.trim();
 
+      const subTags = [];
+      if (category === 'cleaning') {
+        if (document.getElementById('ob-clean-flats')?.checked) subTags.push('🏠 Flat & Apartment Cleaning');
+        if (document.getElementById('ob-clean-clothes')?.checked) subTags.push('👕 Clothes Laundry & Ironing');
+      } else if (category === 'czech_courses') {
+        if (document.getElementById('ob-cz-a0')?.checked) subTags.push('🇨🇿 A0/A1 Survival Czech');
+        if (document.getElementById('ob-cz-a2')?.checked) subTags.push('🛂 A2 Permanent Residence Exam');
+        if (document.getElementById('ob-cz-b1')?.checked) subTags.push('💬 B1/B2 Conversation');
+        if (document.getElementById('ob-cz-group')?.checked) subTags.push('👥 Small Group Courses');
+      } else if (category === 'psychologist') {
+        if (document.getElementById('ob-psy-indiv')?.checked) subTags.push('🧠 Individual Therapy');
+        if (document.getElementById('ob-psy-reloc')?.checked) subTags.push('🌍 Expat Relocation & Burnout');
+        if (document.getElementById('ob-psy-couples')?.checked) subTags.push('💑 Couples Counseling');
+      }
+
       const newProv = {
         id: 'prov-' + Date.now(),
         name,
         category,
+        specialty,
+        subTags,
         languages: languages.length ? languages : ['English'],
         rateEur,
         mode,
@@ -2302,6 +2332,7 @@
         reviewsCount: 0,
         verified: false,
         active: true,
+        gcalConnected: true,
         bufferMins: 30,
         badge: 'Submitted Credentials (ID & Certs)',
         bio,
