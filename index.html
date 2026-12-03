@@ -209,7 +209,7 @@
           </div>
 
           <form onsubmit="runAutoMatch(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="filterCategory">Service Category</label>
                 <select id="am-category" onchange="toggleAutoMatchCustomField()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
@@ -241,14 +241,25 @@
                 <select id="am-date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="selectTimeSlot">Time Slot</label>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="selectTimeSlot">Start Time</label>
                 <select id="am-time" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
-                  <option value="09:00">09:00 - 10:00</option>
-                  <option value="10:30">10:30 - 11:30</option>
-                  <option value="13:00">13:00 - 14:00</option>
-                  <option value="15:00">15:00 - 16:00</option>
-                  <option value="17:30">17:30 - 18:30</option>
-                  <option value="19:00">19:00 - 20:00</option>
+                  <option value="09:00">09:00</option>
+                  <option value="10:30">10:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="17:30">17:30</option>
+                  <option value="19:00">19:00</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Duration (Hours)</label>
+                <select id="am-duration" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                  <option value="1">1 hour</option>
+                  <option value="2">2 hours</option>
+                  <option value="3">3 hours</option>
+                  <option value="4">4 hours (Half-day)</option>
+                  <option value="6">6 hours</option>
+                  <option value="8">8 hours (Full-day)</option>
                 </select>
               </div>
             </div>
@@ -777,6 +788,7 @@
             expatEmail: b.expat_email,
             date: b.booking_date,
             time: b.booking_time,
+            durationHours: Number(b.duration_hours || 1),
             rateEur: Number(b.rate_eur || 0),
             status: b.status || 'confirmed',
             matchType: b.match_type || 'Direct Booking',
@@ -1227,7 +1239,8 @@
             expatEmail: 'alex.expat@example.com',
             date: d1,
             time: '10:30',
-            rateEur: 26,
+            durationHours: 2,
+            rateEur: 52,
             status: 'confirmed',
             matchType: 'Direct Booking',
             intakeSummary: 'Scope: Both Flat Cleaning & Clothes Laundry/Ironing • Size: 2+kk (65 m²)',
@@ -1325,17 +1338,35 @@
     }
 
     // ==================== AVAILABILITY & CATEGORY HELPERS ====================
+    function getOccupiedSlotsForBooking(startSlot, durationHours = 1) {
+      const startIdx = ALL_DAILY_SLOTS.indexOf(startSlot);
+      if (startIdx === -1) return [startSlot];
+      const blocksNeeded = Math.max(1, Math.ceil(Number(durationHours || 1) / 1.5));
+      return ALL_DAILY_SLOTS.slice(startIdx, startIdx + blocksNeeded);
+    }
+
     function getAvailableSlotsForProvider(provider, dateIso) {
       if (!provider.verified || !provider.active) return [];
       const busyTimes = new Set(
         provider.busyBlocks.filter(b => b.date === dateIso).map(b => b.time)
       );
-      const bookedTimes = new Set(
-        state.bookings
-          .filter(b => b.providerId === provider.id && b.date === dateIso && b.status === 'confirmed')
-          .map(b => b.time)
-      );
+      const bookedTimes = new Set();
+      state.bookings
+        .filter(b => b.providerId === provider.id && b.date === dateIso && b.status === 'confirmed')
+        .forEach(b => {
+          getOccupiedSlotsForBooking(b.time, b.durationHours || 1).forEach(s => bookedTimes.add(s));
+        });
       return ALL_DAILY_SLOTS.filter(slot => !busyTimes.has(slot) && !bookedTimes.has(slot));
+    }
+
+    function canBookDuration(provider, dateIso, startSlot, durationHours) {
+      const openSlots = new Set(getAvailableSlotsForProvider(provider, dateIso));
+      const neededSlots = getOccupiedSlotsForBooking(startSlot, durationHours);
+      const startIdx = ALL_DAILY_SLOTS.indexOf(startSlot);
+      if (startIdx === -1) return false;
+      const blocksNeeded = Math.max(1, Math.ceil(Number(durationHours || 1) / 1.5));
+      if (startIdx + blocksNeeded > ALL_DAILY_SLOTS.length) return false;
+      return neededSlots.every(s => openSlots.has(s));
     }
 
     function getCategoryLabel(cat, lang = state.lang) {
@@ -1700,62 +1731,51 @@
                 <label class="block text-xs font-semibold text-purple-950 uppercase mb-1">Session Type</label>
                 <select id="bk-intake-1" class="w-full rounded-xl border border-purple-300 bg-white px-3 py-2 text-xs font-medium">
                   <option value="Individual Therapy">🧠 Individual Therapy</option>
-                  <option value="Relocation & Burnout Support">🌍 Relocation & Burnout Support</option>
-                  <option value="Couples Counseling">💑 Couples Counseling</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-purple-950 uppercase mb-1">Session Format</label>
-                <select id="bk-intake-2" class="w-full rounded-xl border border-purple-300 bg-white px-3 py-2 text-xs font-medium">
-                  <option value="Online Video Session">💻 Online Video Session</option>
-                  <option value="In-Person Office Prague">📍 In-Person Office Prague</option>
-                </select>
-              </div>
-            </div>
-            <div class="text-[11px] text-purple-900 flex items-center gap-1.5 font-medium">
-              <span>🔒</span>
-              <span>100% Confidential • Protected by clinical ethics & GDPR privacy standards.</span>
-            </div>
-          </div>
-        `;
-      }
-      return `
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Specific Expat Service & Prague District</label>
-          <input type="text" id="bk-intake-1" required value="Prague 2 — In-person assistance" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
-        </div>
-      `;
-    }
-
-    function openBookingModal(providerId, dateIso, timeSlot, matchType = 'Direct Booking', prefillNotes = '') {
+    function openBookingModal(providerId, dateIso, timeSlot, matchType = 'Direct Booking', prefillNotes = '', defaultDuration = 1) {
       const provider = state.providers.find(p => p.id === providerId);
       if (!provider) return;
 
       const modal = document.getElementById('booking-modal');
       const body = document.getElementById('booking-modal-body');
+      const initialDuration = Number(defaultDuration || 1);
+      const initialTotal = provider.rateEur * initialDuration;
+
+      const durationOptions = [1, 2, 3, 4, 6, 8].map(hrs => {
+        const available = canBookDuration(provider, dateIso, timeSlot, hrs);
+        const label = hrs === 1 ? '1 hour' : `${hrs} hours`;
+        return `<option value="${hrs}" ${hrs === initialDuration ? 'selected' : ''} ${!available && hrs > 1 ? 'disabled' : ''}>
+          ${label} (€${provider.rateEur * hrs})${!available && hrs > 1 ? ' — overlaps busy slot' : ''}
+        </option>`;
+      }).join('');
 
       body.innerHTML = `
         <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex items-center justify-between gap-3">
           <div>
             <div class="text-xs font-semibold text-brand-600 uppercase">${matchType} • ${getCategoryLabel(provider.category)}</div>
             <div class="font-bold text-slate-900 text-base">${provider.name}</div>
-            <div class="text-xs text-slate-600 mt-0.5">📅 ${dateIso} at <strong>${timeSlot}</strong> • ${provider.mode}</div>
+            <div class="text-xs text-slate-600 mt-0.5">📅 ${dateIso} starting at <strong>${timeSlot}</strong> • ${provider.mode}</div>
           </div>
           <div class="text-right shrink-0">
-            <div class="text-lg font-extrabold text-slate-900">€${provider.rateEur}.00</div>
-            <div class="text-[11px] text-slate-500">Escrow Hold</div>
+            <div id="bk-total-display" class="text-lg font-extrabold text-slate-900">€${initialTotal}.00</div>
+            <div id="bk-rate-sub" class="text-[11px] text-slate-500">${initialDuration}h × €${provider.rateEur}/hr</div>
           </div>
         </div>
 
         <form onsubmit="confirmBooking(event, '${provider.id}', '${dateIso}', '${timeSlot}', '${matchType}')" class="space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Your Name</label>
               <input type="text" id="bk-name" required value="Alex Rivera" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email (for Calendar Invite)</label>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email (Calendar Invite)</label>
               <input type="email" id="bk-email" required value="alex.expat@example.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Duration</label>
+              <select id="bk-duration" onchange="updateBookingDurationPrice(${provider.rateEur})" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900">
+                ${durationOptions}
+              </select>
             </div>
           </div>
 
@@ -1778,8 +1798,8 @@
 
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" onclick="closeBookingModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm">
-              Confirm & Sync Calendar (€${provider.rateEur})
+            <button type="submit" id="bk-submit-btn" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm">
+              Confirm & Sync Calendar (€${initialTotal})
             </button>
           </div>
         </form>
@@ -1787,6 +1807,17 @@
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    function updateBookingDurationPrice(hourlyRate) {
+      const hrs = Number(document.getElementById('bk-duration')?.value || 1);
+      const total = hourlyRate * hrs;
+      const totalEl = document.getElementById('bk-total-display');
+      const subEl = document.getElementById('bk-rate-sub');
+      const btnEl = document.getElementById('bk-submit-btn');
+      if (totalEl) totalEl.textContent = `€${total}.00`;
+      if (subEl) subEl.textContent = `${hrs}h × €${hourlyRate}/hr`;
+      if (btnEl) btnEl.textContent = `Confirm & Sync Calendar (€${total})`;
     }
 
     function closeBookingModal() {
@@ -1802,6 +1833,8 @@
 
       const expatName = document.getElementById('bk-name').value.trim();
       const expatEmail = document.getElementById('bk-email').value.trim();
+      const durationHours = Number(document.getElementById('bk-duration')?.value || 1);
+      const totalEur = provider.rateEur * durationHours;
       const notes = document.getElementById('bk-notes').value.trim();
       const intake1 = document.getElementById('bk-intake-1')?.value.trim() || '';
       const intake2 = document.getElementById('bk-intake-2')?.value.trim() || '';
@@ -1815,7 +1848,8 @@
         expatEmail,
         date: dateIso,
         time: timeSlot,
-        rateEur: provider.rateEur,
+        durationHours,
+        rateEur: totalEur,
         status: 'confirmed',
         matchType,
         intakeSummary,
@@ -1824,9 +1858,9 @@
       };
 
       state.bookings.unshift(newBooking);
-      addLog('BOOKING_CONFIRMED', `${bookingId} (${matchType}): ${expatName} booked ${provider.name} on ${dateIso} at ${timeSlot}.`);
-      addLog('GCAL_SYNC', `2-Way Sync: Blocked ${dateIso} ${timeSlot} on ${provider.name}'s calendar & dispatched .ics invite.`);
-      addLog('STRIPE_HOLD', `Authorized €${provider.rateEur}.00 escrow hold (15% platform fee: €${(provider.rateEur * 0.15).toFixed(2)}).`);
+      addLog('BOOKING_CONFIRMED', `${bookingId} (${matchType}): ${expatName} booked ${provider.name} on ${dateIso} at ${timeSlot} (${durationHours}h).`);
+      addLog('GCAL_SYNC', `2-Way Sync: Blocked ${dateIso} ${timeSlot} (${durationHours}h) on ${provider.name}'s calendar & dispatched .ics invite.`);
+      addLog('STRIPE_HOLD', `Authorized €${totalEur}.00 escrow hold (${durationHours}h @ €${provider.rateEur}/hr, 15% fee: €${(totalEur * 0.15).toFixed(2)}).`);
 
       // Live Supabase DB Insert + Automation Webhook
       if (supabaseClient) {
@@ -1837,25 +1871,25 @@
           expat_email: expatEmail,
           booking_date: dateIso,
           booking_time: timeSlot,
-          rate_eur: provider.rateEur,
+          rate_eur: totalEur,
           status: 'confirmed',
           match_type: matchType,
-          intake_summary: intakeSummary,
+          intake_summary: `${durationHours}h • ${intakeSummary}`,
           notes
         }]).then(({ error }) => {
           if (error) addLog('SUPABASE_ERR', `Booking insert failed: ${error.message}`);
-          else addLog('SUPABASE_SAVED', `Booking ${bookingId} persisted to live PostgreSQL database.`);
+          else addLog('SUPABASE_SAVED', `Booking ${bookingId} (${durationHours}h) persisted to live PostgreSQL database.`);
         });
       }
       triggerAutomationWebhook('NEW_BOOKING', {
         booking: newBooking,
-        provider: { id: provider.id, name: provider.name, category: provider.category, mode: provider.mode }
+        provider: { id: provider.id, name: provider.name, category: provider.category, mode: provider.mode, hourlyRateEur: provider.rateEur }
       });
 
       saveState();
       closeBookingModal();
       renderAll();
-      showToast('Booking Confirmed & Synced!', `${provider.name} on ${dateIso} at ${timeSlot}. Calendar invite ready.`);
+      showToast('Booking Confirmed & Synced!', `${provider.name} on ${dateIso} at ${timeSlot} (${durationHours}h • €${totalEur}).`);
       setExpatTab('mybookings');
     }
 
@@ -1930,8 +1964,9 @@
                   ${isConfirmed ? '✓ Confirmed & Synced' : 'Cancelled (Slot Freed)'}
                 </span>
                 <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">${bk.matchType}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">${bk.durationHours || 1}h • €${bk.rateEur}</span>
               </div>
-              <div class="font-bold text-slate-900">${prov ? prov.name : 'Specialist'} — <span class="text-brand-600">${bk.date} at ${bk.time}</span></div>
+              <div class="font-bold text-slate-900">${prov ? prov.name : 'Specialist'} — <span class="text-brand-600">${bk.date} at ${bk.time} (${bk.durationHours || 1}h)</span></div>
               <div class="text-xs text-slate-600">Notes: "${bk.notes}"</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -1969,6 +2004,7 @@
       const lang = document.getElementById('am-language').value;
       const dateIso = document.getElementById('am-date').value;
       const timeSlot = document.getElementById('am-time').value;
+      const durationHours = Number(document.getElementById('am-duration')?.value || 1);
       const expatEmail = (document.getElementById('am-email')?.value || 'alex.expat@example.com').trim();
       const notes = (document.getElementById('am-notes')?.value || '').trim();
       const customService = (document.getElementById('am-custom-service')?.value || '').trim();
@@ -1988,12 +2024,12 @@
       trackCategorySearch(cat);
 
       // Find all verified, active providers matching category + language who have the exact slot open
+      // Find all verified, active providers matching category + language who have the full requested duration open
       const candidates = state.providers.filter(p => {
         if (!p.verified || !p.active) return false;
         if (p.category !== cat) return false;
         if (!p.languages.includes(lang)) return false;
-        const openSlots = getAvailableSlotsForProvider(p, dateIso);
-        return openSlots.includes(timeSlot);
+        return canBookDuration(p, dateIso, timeSlot, durationHours);
       });
 
       // Rank by highest rating
@@ -2005,7 +2041,8 @@
       if (candidates.length > 0) {
         const best = candidates[0];
         const combinedNotes = [subDetail, customService, notes].filter(Boolean).join(' | ');
-        addLog('AUTO_MATCH_HIT', `Smart Match routed ${cat} (${lang}) on ${dateIso} ${timeSlot} to ${best.name}.`);
+        const totalEst = best.rateEur * durationHours;
+        addLog('AUTO_MATCH_HIT', `Smart Match routed ${cat} (${lang}, ${durationHours}h) on ${dateIso} ${timeSlot} to ${best.name}.`);
         saveState();
 
         resultBox.innerHTML = `
@@ -2015,11 +2052,11 @@
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold mb-1.5">⚡ Instant Match Found!</span>
                 <h3 class="text-lg font-bold text-slate-900">${best.name}</h3>
                 <p class="text-xs text-slate-600 mt-0.5">${best.badge} • Speaks ${best.languages.join(', ')}</p>
-                <p class="text-xs text-slate-700 mt-2">Slot <strong>${dateIso} at ${timeSlot}</strong> is temporarily held for your confirmation (€${best.rateEur}/hr).</p>
+                <p class="text-xs text-slate-700 mt-2">Slot <strong>${dateIso} at ${timeSlot} (${durationHours}h)</strong> is available (€${totalEst} total • €${best.rateEur}/hr).</p>
               </div>
-              <button onclick="openBookingModal('${best.id}', '${dateIso}', '${timeSlot}', 'Smart Auto-Assign', '${combinedNotes.replace(/'/g, "\\'")}')"
+              <button onclick="openBookingModal('${best.id}', '${dateIso}', '${timeSlot}', 'Smart Auto-Assign', '${combinedNotes.replace(/'/g, "\\'")}', ${durationHours})"
                 class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm shrink-0">
-                Complete Booking →
+                Complete Booking (€${totalEst}) →
               </button>
             </div>
           </div>
@@ -2027,7 +2064,7 @@
       } else {
         // Capture Unmet Demand Lead for MVP Validation!
         const leadId = 'LEAD-' + Math.floor(100 + Math.random() * 900);
-        const requestedLabel = customService || subDetail || getCategoryLabel(cat, 'en');
+        const requestedLabel = `${customService || subDetail || getCategoryLabel(cat, 'en')} (${durationHours}h)`;
         const newLead = {
           id: leadId,
           category: cat,
@@ -2035,6 +2072,7 @@
           language: lang,
           date: dateIso,
           time: timeSlot,
+          durationHours,
           notes,
           expatEmail,
           timestamp: 'Just now'
@@ -2171,14 +2209,19 @@
       if (!prov) return;
 
       container.innerHTML = ALL_DAILY_SLOTS.map(slot => {
-        const booked = state.bookings.find(b => b.providerId === prov.id && b.date === dateIso && b.time === slot && b.status === 'confirmed');
+        const booked = state.bookings.find(b =>
+          b.providerId === prov.id &&
+          b.date === dateIso &&
+          b.status === 'confirmed' &&
+          getOccupiedSlotsForBooking(b.time, b.durationHours || 1).includes(slot)
+        );
         const busy = prov.busyBlocks.find(b => b.date === dateIso && b.time === slot);
 
         if (booked) {
           return `
             <div class="p-3 rounded-xl border border-indigo-200 bg-indigo-50 text-xs">
               <div class="font-bold text-indigo-950">${slot}</div>
-              <div class="text-indigo-700 font-medium mt-0.5">Booked (${booked.id})</div>
+              <div class="text-indigo-700 font-medium mt-0.5">Booked (${booked.id} • ${booked.durationHours || 1}h)</div>
               <div class="text-[11px] text-indigo-600 truncate">${booked.expatName}</div>
             </div>
           `;
@@ -2252,7 +2295,7 @@
           <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div>
               <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-900">${bk.date} at ${bk.time}</span>
+                <span class="font-bold text-slate-900">${bk.date} at ${bk.time} (${bk.durationHours || 1}h)</span>
                 <span class="px-2 py-0.5 rounded-full font-semibold ${bk.status === 'confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
                   ${bk.status.toUpperCase()}
                 </span>
