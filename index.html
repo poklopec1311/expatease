@@ -1950,16 +1950,42 @@
     }
 
     // ==================== SMART AUTO-MATCH & DEMAND CAPTURE ====================
+    function toggleAutoMatchCustomField() {
+      const catEl = document.getElementById('am-category');
+      if (!catEl) return;
+      const cat = catEl.value;
+      const customWrap = document.getElementById('am-custom-service-wrap');
+      const czechWrap = document.getElementById('am-czech-subwrap');
+      const psychWrap = document.getElementById('am-psych-subwrap');
+
+      if (customWrap) customWrap.classList.toggle('hidden', cat !== 'other');
+      if (czechWrap) czechWrap.classList.toggle('hidden', cat !== 'czech_courses');
+      if (psychWrap) psychWrap.classList.toggle('hidden', cat !== 'psychologist');
+    }
+
     function runAutoMatch(event) {
       event.preventDefault();
-      state.metrics.autoMatchAttempts += 1;
-      state.metrics.searches += 1;
-
       const cat = document.getElementById('am-category').value;
       const lang = document.getElementById('am-language').value;
       const dateIso = document.getElementById('am-date').value;
       const timeSlot = document.getElementById('am-time').value;
-      const notes = document.getElementById('am-notes').value.trim();
+      const expatEmail = (document.getElementById('am-email')?.value || 'alex.expat@example.com').trim();
+      const notes = (document.getElementById('am-notes')?.value || '').trim();
+      const customService = (document.getElementById('am-custom-service')?.value || '').trim();
+
+      let subDetail = '';
+      if (cat === 'czech_courses') {
+        const lvl = document.getElementById('am-czech-level')?.value || '';
+        const fmt = document.getElementById('am-czech-format')?.value || '';
+        subDetail = [lvl, fmt].filter(Boolean).join(' • ');
+      } else if (cat === 'psychologist') {
+        const sType = document.getElementById('am-psych-type')?.value || '';
+        const sFmt = document.getElementById('am-psych-format')?.value || '';
+        subDetail = [sType, sFmt].filter(Boolean).join(' • ');
+      }
+
+      state.metrics.autoMatchAttempts += 1;
+      trackCategorySearch(cat);
 
       // Find all verified, active providers matching category + language who have the exact slot open
       const candidates = state.providers.filter(p => {
@@ -1970,7 +1996,7 @@
         return openSlots.includes(timeSlot);
       });
 
-      // Rank by highest rating, then lowest existing bookings count (load balancing)
+      // Rank by highest rating
       candidates.sort((a, b) => b.rating - a.rating);
 
       const resultBox = document.getElementById('am-result');
@@ -1978,6 +2004,7 @@
 
       if (candidates.length > 0) {
         const best = candidates[0];
+        const combinedNotes = [subDetail, customService, notes].filter(Boolean).join(' | ');
         addLog('AUTO_MATCH_HIT', `Smart Match routed ${cat} (${lang}) on ${dateIso} ${timeSlot} to ${best.name}.`);
         saveState();
 
@@ -1990,7 +2017,7 @@
                 <p class="text-xs text-slate-600 mt-0.5">${best.badge} • Speaks ${best.languages.join(', ')}</p>
                 <p class="text-xs text-slate-700 mt-2">Slot <strong>${dateIso} at ${timeSlot}</strong> is temporarily held for your confirmation (€${best.rateEur}/hr).</p>
               </div>
-              <button onclick="openBookingModal('${best.id}', '${dateIso}', '${timeSlot}', 'Smart Auto-Assign', '${notes.replace(/'/g, "\\'")}')"
+              <button onclick="openBookingModal('${best.id}', '${dateIso}', '${timeSlot}', 'Smart Auto-Assign', '${combinedNotes.replace(/'/g, "\\'")}')"
                 class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm shrink-0">
                 Complete Booking →
               </button>
