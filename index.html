@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpatEase — Automated Expat Services Booking & Demand Validation MVP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .tab-active { border-bottom: 2px solid #4f46e5; color: #4f46e5; font-weight: 600; }
+    /* Custom scrollbar for clean logs */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation & Role Switcher -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+              E
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-lg tracking-tight text-slate-900">ExpatEase</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">MVP Validation</span>
+              </div>
+              <p class="text-xs text-slate-500 hidden sm:block" data-i18n="tagline">Verified Legal, Childcare & Translation Booking for Expats</p>
+            </div>
+          </div>
+
+          <!-- Mobile Language & Reset -->
+          <div class="flex items-center gap-2 md:hidden">
+            <button onclick="toggleLang()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700" id="lang-btn-mobile">EN / CZ</button>
+            <button onclick="confirmResetModal()" class="p-1.5 text-xs rounded-lg border border-slate-200 text-slate-500 hover:text-rose-600" title="Reset Demo Data">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Role Switcher Pills -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto">
+          <button onclick="switchRole('expat')" id="role-btn-expat" class="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            <span data-i18n="roleExpat">Expat Client</span>
+          </button>
+          <button onclick="switchRole('provider')" id="role-btn-provider" class="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span data-i18n="roleProvider">Service Provider</span>
+          </button>
+          <button onclick="switchRole('admin')" id="role-btn-admin" class="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span data-i18n="roleAdmin">Admin & Demand</span>
+            <span id="pending-badge" class="hidden ml-1 px-1.5 py-0.2 text-[10px] font-bold bg-rose-500 text-white rounded-full">0</span>
+          </button>
+        </div>
+
+        <!-- Desktop Controls -->
+        <div class="hidden md:flex items-center gap-2">
+          <span id="backend-status-pill" class="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+            ● Local Demo Mode
+          </span>
+          <button onclick="toggleLang()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs" id="lang-btn-desktop">
+            EN / CZ
+          </button>
+          <button onclick="confirmResetModal()" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span data-i18n="resetDemo">Reset Demo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- ==================== VIEW 1: EXPAT CLIENT ==================== -->
+    <section id="view-expat" class="space-y-6">
+      <!-- Hero / Value Prop Banner -->
+      <div class="bg-gradient-to-r from-brand-900 via-brand-700 to-indigo-600 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-medium mb-3 backdrop-blur-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="heroBadge">Prague & Online • Live Calendar Availability</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2" data-i18n="heroTitle">Book vetted local experts in your language — instantly.</h1>
+          <p class="text-indigo-100 text-sm sm:text-base" data-i18n="heroSubtitle">No endless phone calls or language barriers. Pick a verified lawyer, babysitter, or certified translator, or let our Smart Match assign the best available specialist automatically.</p>
+        </div>
+
+        <!-- Expat Sub-Navigation -->
+        <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-white/15">
+          <button onclick="setExpatTab('browse')" id="expat-tab-browse" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-brand-900 shadow-xs transition">
+            🔍 <span data-i18n="tabDirectBrowse">Browse & Book Specialist</span>
+          </button>
+          <button onclick="setExpatTab('automatch')" id="expat-tab-automatch" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition">
+            ⚡ <span data-i18n="tabAutoMatch">Smart Auto-Match (Instant)</span>
+          </button>
+          <button onclick="setExpatTab('mybookings')" id="expat-tab-mybookings" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition flex items-center gap-2">
+            📅 <span data-i18n="tabMyBookings">My Bookings</span>
+            <span id="my-bookings-count" class="px-2 py-0.5 text-xs rounded-full bg-white text-brand-900 font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- EXPAT TAB A: DIRECT BROWSE -->
+      <div id="expat-panel-browse" class="space-y-6">
+        <!-- Filters Bar -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+          <!-- Quick Category Pills -->
+          <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5" data-i18n="filterCategory">Service Category</label>
+              <select id="filter-category" onchange="handleSearchFilterChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                <option value="all" data-i18n="catAll">All Services (9 Categories)</option>
+                <option value="lawyer" data-i18n="catLawyer">⚖️ Lawyer & Immigration</option>
+                <option value="accountant" data-i18n="catAccountant">📊 Accountant & Tax Advisor</option>
+                <option value="cleaning" data-i18n="catCleaning">🧹 Cleaning (Flats & Clothes)</option>
+                <option value="translator" data-i18n="catTranslator">🌐 Translator & Interpreter</option>
+                <option value="babysitter" data-i18n="catBabysitter">🧸 Babysitter & Childcare</option>
+                <option value="moving" data-i18n="catMoving">🚚 Moving Service & Van</option>
+                <option value="czech_courses" data-i18n="catCzechCourses">🇨🇿 Czech Language Courses</option>
+                <option value="psychologist" data-i18n="catPsychologist">🧠 Psychologist / Therapist</option>
+                <option value="other" data-i18n="catOther">✨ Any Expat Service (Open Marketplace)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5" data-i18n="filterLanguage">Language Spoken</label>
+              <select id="filter-language" onchange="handleSearchFilterChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                <option value="all" data-i18n="langAll">Any Language</option>
+                <option value="English">English</option>
+                <option value="Czech">Czech (Čeština)</option>
+                <option value="French">French (Français)</option>
+                <option value="Arabic">Arabic (العربية)</option>
+                <option value="German">German (Deutsch)</option>
+                <option value="Spanish">Spanish (Español)</option>
+                <option value="Ukrainian">Ukrainian (Українська)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5" data-i18n="filterMode">Location / Mode</label>
+              <select id="filter-mode" onchange="handleSearchFilterChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                <option value="all" data-i18n="modeAll">Prague In-Person & Online</option>
+                <option value="Prague In-Person" data-i18n="modeInPerson">📍 Prague In-Person</option>
+                <option value="Online / Remote" data-i18n="modeOnline">💻 Online / Remote</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5" data-i18n="filterDate">Preferred Date</label>
+              <select id="filter-date" onchange="handleSearchFilterChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                <!-- Populated dynamically with next 5 days -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Providers Grid -->
+        <div id="providers-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Provider cards injected by JS -->
+        </div>
+      </div>
+
+      <!-- EXPAT TAB B: SMART AUTO-MATCH -->
+      <div id="expat-panel-automatch" class="hidden">
+        <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="flex items-start gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-xl">⚡</div>
+            <div>
+              <h2 class="text-xl font-bold text-slate-900" data-i18n="autoMatchTitle">Smart Auto-Match & Instant Assignment</h2>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="autoMatchDesc">Tell us what you need and when. Our routing engine checks live synced calendars across all verified providers and auto-assigns the best match. If nobody is free, we capture your request to expand supply.</p>
+            </div>
+          </div>
+
+          <form onsubmit="runAutoMatch(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="filterCategory">Service Category</label>
+                <select id="am-category" onchange="toggleAutoMatchCustomField()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                  <option value="lawyer" data-i18n="catLawyer">⚖️ Lawyer & Immigration</option>
+                  <option value="accountant" data-i18n="catAccountant">📊 Accountant & Tax Advisor</option>
+                  <option value="cleaning" data-i18n="catCleaning">🧹 Cleaning (Flats & Clothes)</option>
+                  <option value="translator" data-i18n="catTranslator">🌐 Translator & Interpreter</option>
+                  <option value="babysitter" data-i18n="catBabysitter">🧸 Babysitter & Childcare</option>
+                  <option value="moving" data-i18n="catMoving">🚚 Moving Service & Van</option>
+                  <option value="czech_courses" data-i18n="catCzechCourses">🇨🇿 Czech Language Courses</option>
+                  <option value="psychologist" data-i18n="catPsychologist">🧠 Psychologist / Therapist</option>
+                  <option value="other" data-i18n="catOther">✨ Any Expat Service (Open Marketplace)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="filterLanguage">Required Language</label>
+                <select id="am-language" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                  <option value="English">English</option>
+                  <option value="Czech">Czech (Čeština)</option>
+                  <option value="French">French (Français)</option>
+                  <option value="Arabic">Arabic (العربية)</option>
+                  <option value="German">German (Deutsch)</option>
+                  <option value="Spanish">Spanish (Español)</option>
+                  <option value="Ukrainian">Ukrainian (Українська)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="filterDate">Date</label>
+                <select id="am-date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="selectTimeSlot">Time Slot</label>
+                <select id="am-time" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                  <option value="09:00">09:00 - 10:00</option>
+                  <option value="10:30">10:30 - 11:30</option>
+                  <option value="13:00">13:00 - 14:00</option>
+                  <option value="15:00">15:00 - 16:00</option>
+                  <option value="17:30">17:30 - 18:30</option>
+                  <option value="19:00">19:00 - 20:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="am-custom-service-wrap" class="hidden">
+              <label class="block text-xs font-semibold text-brand-700 uppercase mb-1.5" data-i18n="customServiceRequestedLabel">Specific Service Requested (e.g. Handyman, Car Mechanic, Pet Sitter, Relocation)</label>
+              <input type="text" id="am-custom-service" placeholder="e.g., English-speaking handyman to mount TV & shelves in Prague 3" class="w-full rounded-xl border border-brand-300 bg-brand-50/30 px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <!-- Dynamic Auto-Match Sub-Options for Czech Courses & Psychologist -->
+            <div id="am-czech-subwrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-blue-950 uppercase mb-1">Czech Level / Goal</label>
+                <select id="am-czech-level" class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Beginner (A0 / A1 Survival Czech)">Beginner (A0 / A1 Survival Czech)</option>
+                  <option value="A2 Permanent Residence Exam Prep">A2 Permanent Residence Exam Prep</option>
+                  <option value="B1 / B2 Conversation & Citizenship">B1 / B2 Conversation & Citizenship</option>
+                  <option value="Business & Medical Czech">Business & Medical Czech</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-blue-950 uppercase mb-1">Lesson Format</label>
+                <select id="am-czech-format" class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="1-on-1 Online">1-on-1 Online</option>
+                  <option value="1-on-1 In-Person Prague">1-on-1 In-Person Prague</option>
+                  <option value="Small Group (2-4 Expats)">Small Group (2-4 Expats)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="am-psych-subwrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 bg-purple-50/70 border border-purple-200 rounded-xl p-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-purple-950 uppercase mb-1">Session Type</label>
+                <select id="am-psych-type" class="w-full rounded-xl border border-purple-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Individual Therapy">Individual Therapy</option>
+                  <option value="Relocation & Burnout Support">Relocation & Burnout Support</option>
+                  <option value="Couples Counseling">Couples Counseling</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-950 uppercase mb-1">Session Format</label>
+                <select id="am-psych-format" class="w-full rounded-xl border border-purple-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Online Video Session">Online Video Session</option>
+                  <option value="In-Person Office Prague">In-Person Office Prague</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="expatEmailLabel">Your Email (for Match & Waitlist Alerts)</label>
+                <input type="email" id="am-email" required value="alex.expat@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5" data-i18n="intakeNotesLabel">Brief Details / Intake Notes</label>
+                <input type="text" id="am-notes" required placeholder="e.g., 2-bedroom flat cleaning + laundry ironing, or van moving in Prague" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+              ⚡ <span data-i18n="findMatchBtn">Find & Auto-Assign Available Specialist</span>
+            </button>
+          </form>
+
+          <!-- Auto-match Result Area -->
+          <div id="am-result" class="mt-6 hidden"></div>
+        </div>
+      </div>
+
+      <!-- EXPAT TAB C: MY BOOKINGS -->
+      <div id="expat-panel-mybookings" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <h2 class="text-lg font-bold text-slate-900 mb-1" data-i18n="myBookingsTitle">Your Automated Bookings</h2>
+          <p class="text-sm text-slate-500 mb-5" data-i18n="myBookingsSubtitle">Rescheduling or cancelling automatically updates the provider's calendar and releases the slot.</p>
+          <div id="expat-bookings-list" class="space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SERVICE PROVIDER ==================== -->
+    <section id="view-provider" class="hidden space-y-6">
+      <!-- Provider Switcher & Onboarding Trigger -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex-1">
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" data-i18n="activeProviderProfile">Manage Provider Profile</label>
+          <select id="provider-selector" onchange="renderProviderDashboard()" class="w-full sm:max-w-md rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 bg-slate-50">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+        <button onclick="openOnboardingModal()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition flex items-center justify-center gap-2">
+          <span>+</span> <span data-i18n="registerNewProvider">Register New Provider (Onboarding)</span>
+        </button>
+      </div>
+
+      <div id="provider-dashboard-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left Column: Profile Status & Availability Rules -->
+        <div class="lg:col-span-1 space-y-6">
+          <div id="provider-profile-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <!-- Injected by JS -->
+          </div>
+
+          <div id="provider-availability-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Middle & Right Columns: Calendar Sync Slots + Incoming Bookings -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Simulated 2-Way Google Calendar Sync -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-bold text-slate-900" data-i18n="twoWaySyncTitle">2-Way Calendar Sync & Slot Control</h3>
+                  <button onclick="toggleProviderGcalSync()" id="gcal-sync-badge" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-100 text-emerald-800 hover:opacity-80 transition">
+                    ● Google Calendar Connected
+                  </button>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="twoWaySyncDesc">Click any open slot to block it as personal "Busy" time — it immediately disappears from Expat booking search.</p>
+              </div>
+              <select id="provider-cal-date" onchange="renderProviderSlots()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium bg-slate-50"></select>
+            </div>
+            <div id="provider-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- Slots injected by JS -->
+            </div>
+          </div>
+
+          <!-- Incoming Automated Bookings -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <h3 class="font-bold text-slate-900 mb-1" data-i18n="incomingBookingsTitle">Automated Bookings & Escrow Payouts</h3>
+            <p class="text-xs text-slate-500 mb-4" data-i18n="incomingBookingsDesc">Confirmed bookings are auto-added to your calendar with payment authorized.</p>
+            <div id="provider-bookings-list" class="space-y-3">
+              <!-- Bookings injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ADMIN & DEMAND VALIDATION ==================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <!-- Live Integration Config & Status Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-slate-900">Live MVP Backend Integration (Supabase + Make.com / n8n Webhook)</h3>
+              <span id="admin-backend-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Local Demo Storage</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Paste your Supabase credentials and Automation Webhook URL below (or directly into <code class="bg-slate-100 px-1 py-0.5 rounded">MVP_CONFIG</code> in <code class="bg-slate-100 px-1 py-0.5 rounded">index.html</code>) to persist bookings, providers, and leads live.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="syncFromSupabase(true)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+              ↻ Sync Database Now
+            </button>
+            <button onclick="testAutomationWebhook()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+              ⚡ Test Webhook
+            </button>
+          </div>
+        </div>
+        <form onsubmit="saveIntegrationConfig(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Supabase Project URL</label>
+            <input type="url" id="cfg-supabase-url" placeholder="https://xyzcompany.supabase.co" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Supabase Anon Public Key</label>
+            <input type="password" id="cfg-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Make / n8n Webhook URL</label>
+            <input type="url" id="cfg-webhook-url" placeholder="https://hook.eu2.make.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+          </div>
+          <div class="flex items-end gap-2">
+            <button type="submit" class="w-full py-2 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-xs">
+              Save & Connect Live
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- MVP Demand Validation Metrics Funnel -->
+      <div>
+        <div class="mb-3">
+          <h2 class="text-xl font-bold text-slate-900" data-i18n="adminMetricsTitle">MVP Demand Validation & Supply Funnel</h2>
+          <p class="text-sm text-slate-500" data-i18n="adminMetricsDesc">Real-time tracking of expat search intent, automated conversion, and unmet supply leads across all 9 categories.</p>
+        </div>
+        <div id="admin-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- KPI cards injected by JS -->
+        </div>
+      </div>
+
+      <!-- Category Demand Breakdown Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
+          <div>
+            <h3 class="font-bold text-slate-900" data-i18n="catDemandTitle">Demand Validation by Service Category</h3>
+            <p class="text-xs text-slate-500" data-i18n="catDemandDesc">Combines searches, confirmed bookings, and waitlist leads to show which vertical expats want most.</p>
+          </div>
+          <span class="text-xs font-medium text-slate-400">Live Funnel Breakdown</span>
+        </div>
+        <div id="admin-category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Category cards injected by JS -->
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Provider Verification Queue -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900" data-i18n="verificationQueueTitle">Provider Verification Queue</h3>
+              <p class="text-xs text-slate-500" data-i18n="verificationQueueDesc">Approve or reject credentials (bar ID, tax license, background check, custom expat services) before going live.</p>
+            </div>
+          </div>
+          <div id="admin-verification-list" class="space-y-3 flex-1">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Unmet Demand / Waitlist Leads -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900" data-i18n="unmetDemandTitle">Captured Unmet Demand (Waitlist Leads)</h3>
+              <p class="text-xs text-slate-500" data-i18n="unmetDemandDesc">High-intent expat requests where no provider was free — use this to recruit new supply.</p>
+            </div>
+          </div>
+          <div id="admin-leads-list" class="space-y-3 flex-1 max-h-80 overflow-y-auto">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Automated System Activity Log -->
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 shadow-md">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h3 class="font-semibold text-sm tracking-wide uppercase text-slate-300" data-i18n="automationLogTitle">Live Automation Engine Log (Webhooks, Calendar Sync & Stripe Escrow)</h3>
+          </div>
+          <span class="text-xs text-slate-400">Zero Manual Ops</span>
+        </div>
+        <div id="admin-automation-log" class="space-y-2 max-h-64 overflow-y-auto font-mono text-xs">
+          <!-- Logs injected by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Booking Checkout Modal -->
+  <div id="booking-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900" data-i18n="completeBookingTitle">Instant Automated Booking</h3>
+        <button onclick="closeBookingModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+      </div>
+      <div id="booking-modal-body" class="mt-4 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Provider Onboarding Modal -->
+  <div id="onboarding-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900" data-i18n="onboardingTitle">Register Any Service for Expats</h3>
+        <button onclick="closeOnboardingModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+      </div>
+      <form onsubmit="submitProviderOnboarding(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Provider / Company Name</label>
+          <input type="text" id="ob-name" required placeholder="e.g., Prague Sparkle Flats & Laundry / Mgr. Lukáš Král" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Service Category</label>
+            <select id="ob-category" onchange="toggleOnboardingSpecialty()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+              <option value="lawyer">⚖️ Lawyer & Immigration</option>
+              <option value="accountant">📊 Accountant & Tax Advisor</option>
+              <option value="cleaning">🧹 Cleaning (Flats & Clothes)</option>
+              <option value="translator">🌐 Translator & Interpreter</option>
+              <option value="babysitter">🧸 Babysitter & Childcare</option>
+              <option value="moving">🚚 Moving Service & Van</option>
+              <option value="czech_courses">🇨🇿 Czech Language Courses</option>
+              <option value="psychologist">🧠 Psychologist / Therapist</option>
+              <option value="other">✨ Any Expat Service (Custom)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Hourly / Base Rate (EUR)</label>
+            <input type="number" id="ob-rate" required min="10" max="500" value="35" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1" id="ob-specialty-label">Custom Service Specialty / Title</label>
+          <input type="text" id="ob-specialty" required placeholder="e.g., Flat Deep Cleaning + Wash & Iron Laundry, or Expat Handyman & IKEA Assembly" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+        </div>
+
+        <!-- Cleaning Sub-Options when Cleaning is selected -->
+        <div id="ob-cleaning-subwrap" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-1.5">
+          <div class="text-xs font-semibold text-sky-900">Cleaning Service Scope (Select what you offer):</div>
+          <div class="flex flex-wrap gap-3 text-xs text-sky-950">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-clean-flats" checked class="rounded text-brand-600" />
+              <span>🏠 Flat & Apartment Cleaning</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-clean-clothes" checked class="rounded text-brand-600" />
+              <span>👕 Clothes Laundry, Ironing & Dry-Clean</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Czech Courses Sub-Options -->
+        <div id="ob-czech-subwrap" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-1.5">
+          <div class="text-xs font-semibold text-blue-900">Czech Course Levels & Formats Offered:</div>
+          <div class="flex flex-wrap gap-3 text-xs text-blue-950">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-cz-a0" checked class="rounded text-brand-600" />
+              <span>🇨🇿 A0/A1 Survival Czech</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-cz-a2" checked class="rounded text-brand-600" />
+              <span>🛂 A2 Permanent Residence Exam</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-cz-b1" checked class="rounded text-brand-600" />
+              <span>💬 B1/B2 Conversation</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-cz-group" class="rounded text-brand-600" />
+              <span>👥 Small Group Courses</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Psychologist / Therapist Sub-Options -->
+        <div id="ob-psych-subwrap" class="hidden bg-purple-50 border border-purple-200 rounded-xl p-3 space-y-1.5">
+          <div class="text-xs font-semibold text-purple-900">Therapeutic Focus & Accreditation:</div>
+          <div class="flex flex-wrap gap-3 text-xs text-purple-950">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-psy-indiv" checked class="rounded text-brand-600" />
+              <span>🧠 Individual Therapy</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-psy-reloc" checked class="rounded text-brand-600" />
+              <span>🌍 Expat Relocation & Burnout</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="ob-psy-couples" class="rounded text-brand-600" />
+              <span>💑 Couples Counseling</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Languages Spoken (comma separated)</label>
+            <input type="text" id="ob-languages" required value="English, Czech" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Coverage / Mode</label>
+            <select id="ob-mode" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+              <option value="Prague In-Person">📍 Prague In-Person (All Districts)</option>
+              <option value="Online / Remote">💻 Online / Remote</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Credentials, Equipment & Short Bio</label>
+          <textarea id="ob-bio" rows="2" required placeholder="Briefly describe your experience, insurance, tools/van/certifications, and how you help expats..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
+          Your profile enters <strong>Pending Verification</strong> status. Switch to <strong>Admin & Demand</strong> to approve and publish it immediately in this MVP demo.
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeOnboardingModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Submit Service Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Reset Demo Data?</h3>
+      <p class="text-sm text-slate-600 mb-5">This will restore default providers, bookings, and validation analytics back to the initial state.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
+        <button onclick="executeResetDemo()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== LIVE MVP INTEGRATION CONFIG ====================
+    // Vyplňte zde své klíče před nasazením (nebo je uložte přímo v Admin panelu v prohlížeči)
+    const DEFAULT_MVP_CONFIG = {
+      supabaseUrl: '',      // např. 'https://abcdefg.supabase.co'
+      supabaseAnonKey: '',  // např. 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+      webhookUrl: ''        // např. 'https://hook.eu2.make.com/vas-webhook-klic'
+    };
+
+    function getMvpConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('expatease_mvp_config') || '{}');
+        return {
+          supabaseUrl: (saved.supabaseUrl || DEFAULT_MVP_CONFIG.supabaseUrl || '').trim(),
+          supabaseAnonKey: (saved.supabaseAnonKey || DEFAULT_MVP_CONFIG.supabaseAnonKey || '').trim(),
+          webhookUrl: (saved.webhookUrl || DEFAULT_MVP_CONFIG.webhookUrl || '').trim()
+        };
+      } catch (e) {
+        return { ...DEFAULT_MVP_CONFIG };
+      }
+    }
+
+    let supabaseClient = null;
+
+    function initBackendClients() {
+      const cfg = getMvpConfig();
+      const pill = document.getElementById('backend-status-pill');
+      const adminBadge = document.getElementById('admin-backend-badge');
+
+      if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+          if (pill) {
+            pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+            pill.textContent = '● Live Supabase DB';
+          }
+          if (adminBadge) {
+            adminBadge.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800';
+            adminBadge.textContent = cfg.webhookUrl ? 'Connected: Supabase + Webhook' : 'Connected: Supabase DB';
+          }
+        } catch (err) {
+          console.error('Supabase init error:', err);
+          supabaseClient = null;
+        }
+      } else {
+        supabaseClient = null;
+        if (pill) {
+          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-600 border border-slate-200';
+          pill.textContent = cfg.webhookUrl ? '● Webhook Only (Local DB)' : '● Local Demo Mode';
+        }
+        if (adminBadge) {
+          adminBadge.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800';
+          adminBadge.textContent = cfg.webhookUrl ? 'Webhook Active + Local Storage' : 'Local Demo Storage';
+        }
+      }
+    }
+
+    async function triggerAutomationWebhook(eventType, payload) {
+      const cfg = getMvpConfig();
+      if (!cfg.webhookUrl) return false;
+      try {
+        await fetch(cfg.webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event: eventType,
+            timestamp: new Date().toISOString(),
+            source: 'ExpatEase-MVP',
+            ...payload
+          })
+        });
+        addLog('WEBHOOK_SENT', `Dispatched ${eventType} payload to automation webhook.`);
+        return true;
+      } catch (err) {
+        console.error('Webhook error:', err);
+        addLog('WEBHOOK_ERR', `Failed to dispatch ${eventType}: ${err.message}`);
+        return false;
+      }
+    }
+
+    async function syncFromSupabase(notify = false) {
+      if (!supabaseClient) {
+        if (notify) showToast('Supabase Not Configured', 'Enter your Project URL & Anon Key first.', 'warning');
+        return;
+      }
+      try {
+        const [provRes, bkRes, leadRes] = await Promise.all([
+          supabaseClient.from('providers').select('*').order('created_at', { ascending: true }),
+          supabaseClient.from('bookings').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('waitlist_leads').select('*').order('created_at', { ascending: false })
+        ]);
+
+        if (provRes.error) throw provRes.error;
+        if (bkRes.error) throw bkRes.error;
+        if (leadRes.error) throw leadRes.error;
+
+        if (provRes.data && provRes.data.length > 0) {
+          state.providers = provRes.data.map(p => ({
+            id: p.id,
+            name: p.name,
+            category: p.category,
+            specialty: p.specialty || '',
+            subTags: p.sub_tags || [],
+            languages: p.languages || ['English'],
+            rateEur: Number(p.rate_eur || 40),
+            mode: p.mode || 'Prague In-Person',
+            rating: Number(p.rating || 5.0),
+            reviewsCount: Number(p.reviews_count || 0),
+            verified: Boolean(p.verified),
+            active: p.active !== false,
+            gcalConnected: p.gcal_connected !== false,
+            bufferMins: Number(p.buffer_mins || 30),
+            badge: p.badge || 'Verified Expat Specialist',
+            bio: p.bio || '',
+            busyBlocks: Array.isArray(p.busy_blocks) ? p.busy_blocks : []
+          }));
+        }
+
+        if (bkRes.data) {
+          state.bookings = bkRes.data.map(b => ({
+            id: b.id,
+            providerId: b.provider_id,
+            expatName: b.expat_name,
+            expatEmail: b.expat_email,
+            date: b.booking_date,
+            time: b.booking_time,
+            rateEur: Number(b.rate_eur || 0),
+            status: b.status || 'confirmed',
+            matchType: b.match_type || 'Direct Booking',
+            intakeSummary: b.intake_summary || '',
+            notes: b.notes || '',
+            createdAt: b.created_at ? new Date(b.created_at).toLocaleString() : 'Live DB'
+          }));
+        }
+
+        if (leadRes.data) {
+          state.unmetLeads = leadRes.data.map(l => ({
+            id: l.id,
+            category: l.category,
+            customService: l.custom_service || '',
+            language: l.language,
+            date: l.requested_date,
+            time: l.requested_time,
+            notes: l.notes || '',
+            expatEmail: l.expat_email,
+            timestamp: l.created_at ? new Date(l.created_at).toLocaleString() : 'Live DB'
+          }));
+        }
+
+        saveState();
+        renderAll();
+        addLog('SUPABASE_SYNC', `Synced ${state.providers.length} providers, ${state.bookings.length} bookings, ${state.unmetLeads.length} leads from Supabase.`);
+        if (notify) showToast('Database Synced!', 'Loaded latest live records from Supabase.');
+      } catch (err) {
+        console.error('Supabase sync failed:', err);
+        addLog('SUPABASE_ERR', `Sync error: ${err.message}`);
+        if (notify) showToast('Supabase Sync Error', err.message, 'warning');
+      }
+    }
+
+    function saveIntegrationConfig(event) {
+      event.preventDefault();
+      const cfg = {
+        supabaseUrl: document.getElementById('cfg-supabase-url').value.trim(),
+        supabaseAnonKey: document.getElementById('cfg-supabase-key').value.trim(),
+        webhookUrl: document.getElementById('cfg-webhook-url').value.trim()
+      };
+      localStorage.setItem('expatease_mvp_config', JSON.stringify(cfg));
+      initBackendClients();
+      renderAll();
+      if (supabaseClient) {
+        syncFromSupabase(true);
+      } else {
+        showToast('Integration Settings Saved', cfg.webhookUrl ? 'Webhook active with local fallback.' : 'Running in local demo mode.');
+      }
+    }
+
+    async function testAutomationWebhook() {
+      const cfg = getMvpConfig();
+      if (!cfg.webhookUrl) {
+        showToast('No Webhook URL Set', 'Enter your Make.com or n8n Webhook URL first.', 'warning');
+        return;
+      }
+      const ok = await triggerAutomationWebhook('TEST_PING', {
+        message: 'ExpatEase MVP live webhook verification test',
+        adminEmail: 'founder@expatease.cz'
+      });
+      renderAdminDashboard();
+      if (ok) {
+        showToast('Webhook Dispatched!', 'Check your Make.com / n8n scenario execution history.');
+      } else {
+        showToast('Webhook Request Failed', 'Verify CORS / URL in your webhook provider.', 'warning');
+      }
+    }
+
+    // ==================== I18N DICTIONARY (EN / CZ) ====================
+    const I18N = {
+      en: {
+        tagline: "Lawyers, Accountants, Cleaning (Flats & Clothes), Translators, Babysitters, Moving, Czech Courses, Therapists & More",
+        roleExpat: "Expat Client",
+        roleProvider: "Service Provider",
+        roleAdmin: "Admin & Demand",
+        resetDemo: "Reset Demo",
+        heroBadge: "Prague & Online • 9 Service Verticals • Live Calendar Sync",
+        heroTitle: "Book vetted local services in your language — instantly.",
+        heroSubtitle: "From lawyers, accountants, flat & clothes cleaning, translators, babysitters, moving vans, Czech language tutors, and English-speaking therapists to any specialized expat service.",
+        tabDirectBrowse: "Browse & Book Service",
+        tabAutoMatch: "Smart Auto-Match (Instant)",
+        tabMyBookings: "My Bookings",
+        filterCategory: "Service Category",
+        catAll: "All Services (9 Categories)",
+        catLawyer: "⚖️ Lawyer & Immigration",
+        catAccountant: "📊 Accountant & Tax Advisor",
+        catCleaning: "🧹 Cleaning (Flats & Clothes)",
+        catTranslator: "🌐 Translator & Interpreter",
+        catBabysitter: "🧸 Babysitter & Childcare",
+        catMoving: "🚚 Moving Service & Van",
+        catCzechCourses: "🇨🇿 Czech Language Courses",
+        catPsychologist: "🧠 Psychologist / Therapist",
+        catOther: "✨ Any Expat Service (Open Marketplace)",
+        filterLanguage: "Language Spoken",
+        langAll: "Any Language",
+        filterMode: "Location / Mode",
+        modeAll: "Prague In-Person & Online",
+        modeInPerson: "📍 Prague In-Person",
+        modeOnline: "💻 Online / Remote",
+        filterDate: "Preferred Date",
+        autoMatchTitle: "Smart Auto-Match & Instant Assignment",
+        autoMatchDesc: "Need a lawyer, accountant, flat & laundry cleaning, moving van, Czech tutor, therapist, or any custom expat service? Our engine checks live calendars and auto-assigns the best match — or captures your request as a validated waitlist lead.",
+        selectTimeSlot: "Time Slot",
+        customServiceRequestedLabel: "Specific Expat Service Requested",
+        expatEmailLabel: "Your Email (for Match & Waitlist Alerts)",
+        intakeNotesLabel: "Brief Details / Intake Notes",
+        findMatchBtn: "Find & Auto-Assign Available Specialist",
+        myBookingsTitle: "Your Automated Bookings",
+        myBookingsSubtitle: "Rescheduling or cancelling automatically updates the provider's calendar and releases the slot.",
+        activeProviderProfile: "Manage Provider Profile",
+        registerNewProvider: "Register Any Service for Expats",
+        twoWaySyncTitle: "2-Way Calendar Sync & Slot Control",
+        twoWaySyncDesc: "Click any open slot to block it as personal 'Busy' time — it immediately disappears from Expat booking search.",
+        incomingBookingsTitle: "Automated Bookings & Escrow Payouts",
+        incomingBookingsDesc: "Confirmed bookings are auto-added to your calendar with payment authorized and client intake details attached.",
+        adminMetricsTitle: "MVP Demand Validation & Supply Funnel",
+        adminMetricsDesc: "Real-time tracking of expat search intent, automated conversion, and unmet supply leads across all 9 categories.",
+        catDemandTitle: "Demand Validation by Service Category",
+        catDemandDesc: "Tracks searches, confirmed bookings, and waitlist leads per category to guide provider recruitment.",
+        verificationQueueTitle: "Provider Verification Queue",
+        verificationQueueDesc: "Approve or reject credentials (bar ID, tax license, teaching cert, therapy accreditation, custom expat services) before going live.",
+        unmetDemandTitle: "Captured Unmet Demand (Waitlist Leads)",
+        unmetDemandDesc: "High-intent expat requests where no provider was free — use this to recruit new supply.",
+        automationLogTitle: "Live Automation Engine Log (Webhooks, Calendar Sync & Stripe Escrow)",
+        completeBookingTitle: "Instant Automated Booking",
+        onboardingTitle: "Register Any Service for Expats"
+      },
+      cz: {
+        tagline: "Právníci, účetní, úklid bytů i prádla, překladatelé, hlídání dětí, stěhování, kurzy češtiny, psychologové a další",
+        roleExpat: "Expat Klient",
+        roleProvider: "Poskytovatel služeb",
+        roleAdmin: "Admin & Analytika",
+        resetDemo: "Resetovat demo",
+        heroBadge: "Praha & Online • 9 kategorií služeb • Živá synchronizace",
+        heroTitle: "Rezervujte si ověřené služby ve svém jazyce — okamžitě.",
+        heroSubtitle: "Právníci, účetní, úklid bytu i praní/žehlení prádla, překladatelé, hlídání dětí, stěhování, kurzy češtiny pro cizince, psycholog/terapeut i jakákoli další služba pro expaty.",
+        tabDirectBrowse: "Vybrat službu",
+        tabAutoMatch: "Chytré párování (Auto-Assign)",
+        tabMyBookings: "Moje rezervace",
+        filterCategory: "Kategorie služby",
+        catAll: "Všechny služby (9 kategorií)",
+        catLawyer: "⚖️ Právník & Imigrační právo",
+        catAccountant: "📊 Účetní & Daňový poradce",
+        catCleaning: "🧹 Úklid (Byty & Praní prádla)",
+        catTranslator: "🌐 Překladatel & Tlumočník",
+        catBabysitter: "🧸 Hlídání dětí & Chůva",
+        catMoving: "🚚 Stěhování & Dodávka",
+        catCzechCourses: "🇨🇿 Jazykové kurzy češtiny",
+        catPsychologist: "🧠 Psycholog / Terapeut",
+        catOther: "✨ Jakákoli služba pro expaty (Otevřený trh)",
+        filterLanguage: "Jazyk komunikace",
+        langAll: "Jakýkoli jazyk",
+        filterMode: "Místo / Forma",
+        modeAll: "Praha osobně i Online",
+        modeInPerson: "📍 Praha osobně",
+        modeOnline: "💻 Online / Na dálku",
+        filterDate: "Preferované datum",
+        autoMatchTitle: "Chytré automatické párování (Auto-Match)",
+        autoMatchDesc: "Hledáte právníka, účetní, úklid bytu a prádla, stěhování, lektora češtiny, terapeuta nebo jinou službu? Systém prověří volné kalendáře a okamžitě přiřadí specialistu.",
+        selectTimeSlot: "Časový slot",
+        customServiceRequestedLabel: "Konkrétní požadovaná služba",
+        expatEmailLabel: "Váš e-mail (pro potvrzení a upozornění)",
+        intakeNotesLabel: "Stručný popis požadavku (Intake poznámka)",
+        findMatchBtn: "Najít a automaticky přiřadit specialistu",
+        myBookingsTitle: "Vaše automatizované rezervace",
+        myBookingsSubtitle: "Zrušení nebo změna termínu okamžitě aktualizuje kalendář poskytovatele a uvolní slot ostatním.",
+        activeProviderProfile: "Správa profilu poskytovatele",
+        registerNewProvider: "Registrovat jakoukoli službu pro expaty",
+        twoWaySyncTitle: "Obousměrná synchronizace kalendáře a slotů",
+        twoWaySyncDesc: "Kliknutím na volný slot jej označíte jako soukromé 'Obsazeno' (Busy) — okamžitě zmizí z nabídky pro expaty.",
+        incomingBookingsTitle: "Automatické rezervace a platby (Escrow)",
+        incomingBookingsDesc: "Potvrzené rezervace se automaticky propisují do kalendáře s předautorizovanou platbou a zadáním klienta.",
+        adminMetricsTitle: "MVP Validace poptávky a konverzní trychtýř",
+        adminMetricsDesc: "Sledování vyhledávání expatů, automatických rezervací a neuspokojené poptávky napříč všemi 9 kategoriemi.",
+        catDemandTitle: "Validace poptávky podle kategorií služeb",
+        catDemandDesc: "Sleduje vyhledávání, rezervace a čekací listinu pro každou kategorii pro cílený nábor firem.",
+        verificationQueueTitle: "Fronta ke schválení poskytovatelů",
+        verificationQueueDesc: "Ověření oprávnění (ČAK, živnost, lektorská certifikace, terapeutická akreditace, vlastní expat služby) před spuštěním.",
+        unmetDemandTitle: "Zachycená neuspokojená poptávka (Waitlist Leads)",
+        unmetDemandDesc: "Konkrétní požadavky expatů, kde nebyl volný termín — podklad pro nábor nových poskytovatelů.",
+        automationLogTitle: "Log automatizačního enginu (Webhooky, Kalendář & Stripe Escrow)",
+        completeBookingTitle: "Dokončení okamžité rezervace",
+        onboardingTitle: "Registrace jakékoli služby pro expaty"
+      }
+    };
+
+    const CATEGORY_META = [
+      { id: 'lawyer', icon: '⚖️', en: 'Lawyer', cz: 'Právník' },
+      { id: 'accountant', icon: '📊', en: 'Accountant', cz: 'Účetní' },
+      { id: 'cleaning', icon: '🧹', en: 'Cleaning (Flats & Clothes)', cz: 'Úklid (Byty & Prádlo)' },
+      { id: 'translator', icon: '🌐', en: 'Translator', cz: 'Překladatel' },
+      { id: 'babysitter', icon: '🧸', en: 'Babysitter', cz: 'Hlídání dětí' },
+      { id: 'moving', icon: '🚚', en: 'Moving Service', cz: 'Stěhování' },
+      { id: 'czech_courses', icon: '🇨🇿', en: 'Czech Courses', cz: 'Kurzy češtiny' },
+      { id: 'psychologist', icon: '🧠', en: 'Psychologist / Therapist', cz: 'Psycholog / Terapeut' },
+      { id: 'other', icon: '✨', en: 'Any Expat Service', cz: 'Další služby' }
+    ];
+
+    // ==================== HELPER DATES ====================
+    function getUpcomingDates(count = 5) {
+      const dates = [];
+      const base = new Date();
+      for (let i = 1; i <= count; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = d.toISOString().split('T')[0];
+        const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        dates.push({ iso, label });
+      }
+      return dates;
+    }
+
+    const UPCOMING_DATES = getUpcomingDates(5);
+    const ALL_DAILY_SLOTS = ["09:00", "10:30", "13:00", "15:00", "17:30", "19:00"];
+
+    // ==================== INITIAL SEED STATE ====================
+    function getInitialState() {
+      const d1 = UPCOMING_DATES[0].iso;
+      const d2 = UPCOMING_DATES[1].iso;
+
+      return {
+        lang: 'en',
+        role: 'expat',
+        expatTab: 'browse',
+        metrics: {
+          searches: 84,
+          autoMatchAttempts: 24,
+          byCategory: {
+            lawyer: 16,
+            accountant: 14,
+            cleaning: 15,
+            translator: 8,
+            babysitter: 6,
+            moving: 5,
+            czech_courses: 9,
+            psychologist: 7,
+            other: 4
+          }
+        },
+        providers: [
+          {
+            id: 'prov-1',
+            name: 'JUDr. Petra Nováková',
+            category: 'lawyer',
+            specialty: 'Immigration, Visas & Czech Rental Contracts',
+            languages: ['English', 'Czech', 'German'],
+            rateEur: 85,
+            mode: 'Online / Remote',
+            rating: 4.9,
+            reviewsCount: 38,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 30,
+            badge: 'Czech Bar Assoc. #14829',
+            bio: 'Employee cards, residency permits, trade licenses (Živnostenský list) & bilingual apartment lease reviews.',
+            busyBlocks: [
+              { date: d1, time: '10:30', reason: 'Google Calendar: Client Court Hearing' },
+              { date: d1, time: '19:00', reason: 'Outside working hours' }
+            ]
+          },
+          {
+            id: 'prov-2',
+            name: 'Ing. Martin Kovář, CPA',
+            category: 'accountant',
+            specialty: 'Expat Taxes, OSVČ Freelance & S.R.O. Accounting',
+            languages: ['English', 'Czech', 'Ukrainian'],
+            rateEur: 60,
+            mode: 'Online / Remote',
+            rating: 4.9,
+            reviewsCount: 44,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 30,
+            badge: 'Certified Tax Advisor (KDP ČR)',
+            bio: 'Complete Czech tax returns for expats, flat-rate tax (Paušální daň), VAT registration, and double-taxation treaties.',
+            busyBlocks: [
+              { date: d1, time: '09:00', reason: 'Google Calendar: Tax Office Filing' }
+            ]
+          },
+          {
+            id: 'prov-3',
+            name: 'Prague FreshHome & Laundry Care',
+            category: 'cleaning',
+            specialty: 'Flat Deep Cleaning + Wash, Iron & Fold Clothes Service',
+            subTags: ['🏠 Flat & Apartment Cleaning', '👕 Clothes Laundry & Ironing'],
+            languages: ['English', 'Czech', 'Ukrainian', 'Spanish'],
+            rateEur: 26,
+            mode: 'Prague In-Person',
+            rating: 4.9,
+            reviewsCount: 62,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 30,
+            badge: 'Insured Team • Eco Supplies Included',
+            bio: 'Full apartment cleaning (regular, move-in/out) plus in-home or pickup/delivery washing, ironing, and delicate clothes care across Prague 1–10.',
+            busyBlocks: [
+              { date: d1, time: '13:00', reason: 'Google Calendar: Vinohrady 3+kk Cleaning' }
+            ]
+          },
+          {
+            id: 'prov-4',
+            name: 'Marek Dvořák',
+            category: 'translator',
+            specialty: 'Court-Appointed Sworn Interpreter & Document Translation',
+            languages: ['English', 'Czech', 'German', 'Spanish'],
+            rateEur: 40,
+            mode: 'Prague In-Person',
+            rating: 4.8,
+            reviewsCount: 29,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 15,
+            badge: 'Sworn Translator (Ministry of Justice)',
+            bio: 'Accompaniment to Foreign Police (OAMP), weddings, notary signings, and stamped official document translations.',
+            busyBlocks: [
+              { date: d2, time: '09:00', reason: 'Google Calendar: OAMP Accompaniment' }
+            ]
+          },
+          {
+            id: 'prov-5',
+            name: 'Amira Benali',
+            category: 'babysitter',
+            specialty: 'Multilingual Nanny & Evening Babysitting',
+            languages: ['English', 'French', 'Arabic'],
+            rateEur: 22,
+            mode: 'Prague In-Person',
+            rating: 5.0,
+            reviewsCount: 54,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 30,
+            badge: 'Pediatric First-Aid & Clean Criminal Record',
+            bio: 'Experienced trilingual nanny in Prague 1–6. Available for daytime care, hotel sitting, and evening date nights.',
+            busyBlocks: [
+              { date: d1, time: '09:00', reason: 'Google Calendar: School Drop-off' }
+            ]
+          },
+          {
+            id: 'prov-6',
+            name: 'ExpatMove Prague — Van & Crew',
+            category: 'moving',
+            specialty: 'Apartment Moving, IKEA/Store Pickup & Furniture Assembly',
+            languages: ['English', 'Czech', 'Ukrainian'],
+            rateEur: 48,
+            mode: 'Prague In-Person',
+            rating: 4.9,
+            reviewsCount: 41,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 60,
+            badge: '20m³ Box Van + 2 English-Speaking Movers',
+            bio: 'Stress-free flat relocations in Prague & EU, packing boxes, furniture disassembly/assembly, and heavy item transport.',
+            busyBlocks: [
+              { date: d1, time: '15:00', reason: 'Google Calendar: Karlín -> Žižkov Move' }
+            ]
+          },
+          {
+            id: 'prov-czech-1',
+            name: 'Mgr. Karolína Veselá — Czech for Expats',
+            category: 'czech_courses',
+            specialty: '1-on-1 Czech Lessons, A2 Permanent Residence Exam & Survival Czech',
+            subTags: ['🇨🇿 A0/A1 Survival Czech', '🛂 A2 Permanent Residence Exam', '💬 B1/B2 Conversation'],
+            languages: ['English', 'Czech', 'Spanish'],
+            rateEur: 32,
+            mode: 'Online / Remote',
+            rating: 5.0,
+            reviewsCount: 47,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 15,
+            badge: 'Charles University Philology • 98% A2 Exam Pass Rate',
+            bio: 'Practical, friendly Czech lessons tailored for busy expats. Specialized preparation for the Czech A2 permanent residence & B1 citizenship exams.',
+            busyBlocks: [
+              { date: d1, time: '17:30', reason: 'Google Calendar: A2 Exam Prep Group' }
+            ]
+          },
+          {
+            id: 'prov-psych-1',
+            name: 'Mgr. Daniel Horák, MSc.',
+            category: 'psychologist',
+            specialty: 'Expat Counseling, Relocation Stress, Burnout & Couples Therapy',
+            subTags: ['🧠 Individual Therapy', '🌍 Relocation & Burnout', '💑 Couples Counseling'],
+            languages: ['English', 'Czech', 'German'],
+            rateEur: 70,
+            mode: 'Prague In-Person',
+            rating: 5.0,
+            reviewsCount: 33,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 30,
+            badge: 'ČAP Accredited Psychotherapist • Vinohrady Office & Online',
+            bio: 'Confidential, evidence-based psychotherapy (CBT & Integrative) for expats navigating cultural transition, career burnout, anxiety, and relationships.',
+            busyBlocks: [
+              { date: d1, time: '10:30', reason: 'Google Calendar: Private Session' }
+            ]
+          },
+          {
+            id: 'prov-7',
+            name: 'Prague Expat Handyman & Home Setup',
+            category: 'other',
+            specialty: 'Handyman, TV/Curtain Mounting, Plumbing & Wi-Fi Setup',
+            languages: ['English', 'Czech'],
+            rateEur: 35,
+            mode: 'Prague In-Person',
+            rating: 5.0,
+            reviewsCount: 18,
+            verified: true,
+            active: true,
+            gcalConnected: true,
+            bufferMins: 30,
+            badge: 'Open Marketplace • Verified Expat Pro',
+            bio: 'Anything you need fixed in your Prague rental: drilling, IKEA assembly, leaky faucets, smart locks, and English landlord communication.',
+            busyBlocks: []
+          },
+          {
+            id: 'prov-8',
+            name: 'RelocateCZ — Car & Driver License Concierge',
+            category: 'other',
+            specialty: 'Czech Driver’s License Exchange & Vehicle Registration',
+            languages: ['English', 'Czech', 'French'],
+            rateEur: 45,
+            mode: 'Prague In-Person',
+            rating: 5.0,
+            reviewsCount: 0,
+            verified: false, // Pending Admin verification
+            active: true,
+            gcalConnected: true,
+            bufferMins: 30,
+            badge: 'Open Marketplace • Pending Review',
+            bio: 'We accompany expats to the Prague Transport Registry (Registr řidičů) to exchange foreign driver licenses and register cars smoothly.',
+            busyBlocks: []
+          }
+        ],
+        bookings: [
+          {
+            id: 'BK-9041',
+            providerId: 'prov-3',
+            expatName: 'Alex Rivera (You)',
+            expatEmail: 'alex.expat@example.com',
+            date: d1,
+            time: '10:30',
+            rateEur: 26,
+            status: 'confirmed',
+            matchType: 'Direct Booking',
+            intakeSummary: 'Scope: Both Flat Cleaning & Clothes Laundry/Ironing • Size: 2+kk (65 m²)',
+            notes: 'Please bring eco detergent; 2 baskets of shirts for washing & ironing + full apartment clean.',
+            createdAt: 'Today, 09:42'
+          }
+        ],
+        unmetLeads: [
+          {
+            id: 'LEAD-101',
+            category: 'accountant',
+            customService: 'US-Czech Dual Tax Filing',
+            language: 'English',
+            date: d1,
+            time: '17:30',
+            notes: 'Looking for an accountant familiar with both US IRS expat taxes and Czech OSVČ.',
+            expatEmail: 'sarah.nyc@example.com',
+            timestamp: 'Today, 08:15'
+          },
+          {
+            id: 'LEAD-102',
+            category: 'psychologist',
+            customService: 'French-speaking Expat Therapist',
+            language: 'French',
+            date: d2,
+            time: '15:00',
+            notes: 'Looking for a licensed therapist speaking French for individual relocation counseling.',
+            expatEmail: 'claire.lyon@example.com',
+            timestamp: 'Yesterday, 18:20'
+          }
+        ],
+        logs: [
+          { time: '09:42:10', type: 'STRIPE_HOLD', msg: 'Authorized €26.00 escrow hold for booking BK-9041 (Prague FreshHome & Laundry Care).' },
+          { time: '09:42:11', type: 'GCAL_SYNC', msg: '2-Way Sync: Created calendar event on Prague FreshHome calendar (Flat + Laundry Cleaning).' },
+          { time: '08:15:04', type: 'DEMAND_LEAD', msg: 'Unmet Demand Captured (LEAD-101): Accountant (US-Czech Dual Tax) — logged for supply onboarding.' }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('expatease_mvp_v3');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error('Failed to load state', e);
+      }
+      return getInitialState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('expatease_mvp_v3', JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state', e);
+      }
+    }
+
+    function addLog(type, msg) {
+      const now = new Date();
+      const time = now.toTimeString().split(' ')[0];
+      state.logs.unshift({ time, type, msg });
+      if (state.logs.length > 45) state.logs.pop();
+    }
+
+    // ==================== TOAST NOTIFICATIONS ====================
+    function showToast(title, subtitle = '', variant = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = variant === 'success'
+        ? 'bg-slate-900 text-white border-slate-700'
+        : variant === 'warning'
+        ? 'bg-amber-900 text-amber-50 border-amber-700'
+        : 'bg-rose-900 text-rose-50 border-rose-700';
+
+      el.className = `pointer-events-auto rounded-xl border p-3.5 shadow-lg transition-all transform translate-y-2 opacity-0 ${colors}`;
+      el.innerHTML = `
+        <div class="flex items-start gap-2.5">
+          <span class="text-base">${variant === 'success' ? '✅' : variant === 'warning' ? '⚡' : 'ℹ️'}</span>
+          <div class="flex-1 text-xs">
+            <div class="font-bold text-sm">${title}</div>
+            ${subtitle ? `<div class="opacity-85 mt-0.5">${subtitle}</div>` : ''}
+          </div>
+        </div>
+      `;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 4200);
+    }
+
+    // ==================== AVAILABILITY & CATEGORY HELPERS ====================
+    function getAvailableSlotsForProvider(provider, dateIso) {
+      if (!provider.verified || !provider.active) return [];
+      const busyTimes = new Set(
+        provider.busyBlocks.filter(b => b.date === dateIso).map(b => b.time)
+      );
+      const bookedTimes = new Set(
+        state.bookings
+          .filter(b => b.providerId === provider.id && b.date === dateIso && b.status === 'confirmed')
+          .map(b => b.time)
+      );
+      return ALL_DAILY_SLOTS.filter(slot => !busyTimes.has(slot) && !bookedTimes.has(slot));
+    }
+
+    function getCategoryLabel(cat, lang = state.lang) {
+      const meta = CATEGORY_META.find(c => c.id === cat);
+      if (!meta) return cat;
+      return `${meta.icon} ${lang === 'cz' ? meta.cz : meta.en}`;
+    }
+
+    function trackCategorySearch(cat) {
+      state.metrics.searches += 1;
+      if (cat && cat !== 'all') {
+        if (!state.metrics.byCategory) state.metrics.byCategory = {};
+        state.metrics.byCategory[cat] = (state.metrics.byCategory[cat] || 0) + 1;
+      }
+    }
+
+    // ==================== LANGUAGE & NAVIGATION ====================
+    function applyTranslations() {
+      const dict = I18N[state.lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const badgeText = state.lang === 'en' ? 'EN / CZ' : 'CZ / EN';
+      document.getElementById('lang-btn-desktop').textContent = badgeText;
+      document.getElementById('lang-btn-mobile').textContent = badgeText;
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'en' ? 'cz' : 'en';
+      saveState();
+      applyTranslations();
+      renderAll();
+    }
+
+    function switchRole(role) {
+      state.role = role;
+      saveState();
+
+      ['expat', 'provider', 'admin'].forEach(r => {
+        const view = document.getElementById(`view-${r}`);
+        const btn = document.getElementById(`role-btn-${r}`);
+        if (r === role) {
+          view.classList.remove('hidden');
+          btn.className = 'flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-xs transition whitespace-nowrap';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
+        }
+      });
+
+      renderAll();
+    }
+
+    function setExpatTab(tab) {
+      state.expatTab = tab;
+      saveState();
+
+      ['browse', 'automatch', 'mybookings'].forEach(t => {
+        const panel = document.getElementById(`expat-panel-${t}`);
+        const btn = document.getElementById(`expat-tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-white text-brand-900 shadow-xs transition flex items-center gap-2';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition flex items-center gap-2';
+        }
+      });
+
+      if (tab === 'mybookings') renderMyBookings();
+      if (tab === 'automatch') toggleAutoMatchCustomField();
+    }
+
+    // ==================== EXPAT CLIENT VIEW LOGIC ====================
+    function populateDateSelects() {
+      const selects = ['filter-date', 'am-date', 'provider-cal-date'];
+      selects.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const current = el.value;
+        el.innerHTML = UPCOMING_DATES.map(d => `<option value="${d.iso}">${d.label} (${d.iso})</option>`).join('');
+        if (current && UPCOMING_DATES.some(d => d.iso === current)) {
+          el.value = current;
+        }
+      });
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      if (!container) return;
+      const activeCat = document.getElementById('filter-category').value;
+
+      const pills = [
+        { id: 'all', icon: '🌟', label: state.lang === 'cz' ? 'Vše' : 'All' },
+        ...CATEGORY_META.map(c => ({ id: c.id, icon: c.icon, label: state.lang === 'cz' ? c.cz : c.en }))
+      ];
+
+      container.innerHTML = pills.map(p => {
+        const isSelected = activeCat === p.id;
+        return `
+          <button onclick="selectCategoryPill('${p.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1.5 ${
+              isSelected
+                ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }">
+            <span>${p.icon}</span>
+            <span>${p.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategoryPill(catId) {
+      document.getElementById('filter-category').value = catId;
+      handleSearchFilterChange();
+    }
+
+    function handleSearchFilterChange() {
+      const cat = document.getElementById('filter-category').value;
+      trackCategorySearch(cat);
+      saveState();
+      renderCategoryPills();
+      renderProvidersGrid();
+    }
+
+    function renderProvidersGrid() {
+      renderCategoryPills();
+      const cat = document.getElementById('filter-category').value;
+      const lang = document.getElementById('filter-language').value;
+      const mode = document.getElementById('filter-mode').value;
+      const dateIso = document.getElementById('filter-date').value || UPCOMING_DATES[0].iso;
+
+      const filtered = state.providers.filter(p => {
+        if (!p.verified) return false;
+        if (cat !== 'all' && p.category !== cat) return false;
+        if (lang !== 'all' && !p.languages.includes(lang)) return false;
+        if (mode !== 'all' && p.mode !== mode) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('providers-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+            <div class="text-3xl mb-2">🔍</div>
+            <h3 class="font-bold text-slate-900">No verified providers match this exact filter yet</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-4">Use Smart Auto-Match to capture your request so we can onboard a specialist for you.</p>
+            <button onclick="setExpatTab('automatch')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700">
+              Try Smart Auto-Match →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const slots = getAvailableSlotsForProvider(p, dateIso);
+        const czkRate = Math.round(p.rateEur * 25);
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-100">
+                      ${getCategoryLabel(p.category)}
+                    </span>
+                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      ✓ Verified
+                    </span>
+                  </div>
+                  <h3 class="text-lg font-bold text-slate-900 mt-2">${p.name}</h3>
+                  ${p.specialty ? `<div class="text-xs font-semibold text-indigo-700 mt-0.5">${p.specialty}</div>` : ''}
+                  <p class="text-xs text-slate-500 font-medium mt-0.5">${p.badge} • ${p.mode}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-lg font-extrabold text-slate-900">€${p.rateEur}<span class="text-xs font-normal text-slate-500">/hr</span></div>
+                  <div class="text-[11px] text-slate-400">~${czkRate} CZK</div>
+                  <div class="text-xs font-semibold text-amber-600 mt-1">★ ${p.rating.toFixed(1)} <span class="text-slate-400 font-normal">(${p.reviewsCount})</span></div>
+                </div>
+              </div>
+
+              ${p.subTags && p.subTags.length ? `
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  ${p.subTags.map(tag => `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-sky-50 text-sky-800 border border-sky-200">${tag}</span>`).join('')}
+                </div>
+              ` : ''}
+
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">${p.bio}</p>
+
+              <!-- Languages -->
+              <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                <span class="text-xs text-slate-400 mr-1">Speaks:</span>
+                ${p.languages.map(l => `<span class="px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700">${l}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- Live Synced Slots -->
+            <div class="mt-5 pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-700">Available Slots (${dateIso}):</span>
+                <span class="text-[11px] ${p.gcalConnected ? 'text-emerald-600' : 'text-slate-400'} font-medium">
+                  ${p.gcalConnected ? '● Live Calendar Sync' : '○ Manual Schedule'}
+                </span>
+              </div>
+              ${!p.active ? `
+                <div class="text-xs text-amber-700 bg-amber-50 rounded-xl p-2.5 border border-amber-200">Provider temporarily paused new bookings.</div>
+              ` : slots.length === 0 ? `
+                <div class="text-xs text-slate-500 bg-slate-50 rounded-xl p-2.5 border border-slate-200">Fully booked on this date. Try another date or Smart Auto-Match.</div>
+              ` : `
+                <div class="flex flex-wrap gap-2">
+                  ${slots.map(slot => `
+                    <button onclick="openBookingModal('${p.id}', '${dateIso}', '${slot}', 'Direct Booking')"
+                      class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white border border-brand-200 transition">
+                      ${slot}
+                    </button>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== DYNAMIC CATEGORY INTAKE & BOOKING MODAL ====================
+    function getCategoryIntakeFieldsHtml(category) {
+      if (category === 'cleaning') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-sky-50/70 p-3 rounded-xl border border-sky-200">
+            <div>
+              <label class="block text-xs font-semibold text-sky-950 uppercase mb-1">Cleaning Scope</label>
+              <select id="bk-intake-1" class="w-full rounded-xl border border-sky-300 bg-white px-3 py-2 text-xs font-medium">
+                <option value="Both Flat Cleaning & Clothes Laundry/Ironing">🏠 + 👕 Both Flat Cleaning & Clothes Care</option>
+                <option value="Flat / Apartment Cleaning Only">🏠 Flat / Apartment Cleaning Only</option>
+                <option value="Clothes Washing, Ironing & Dry-Cleaning Only">👕 Clothes Laundry & Ironing Only</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-sky-950 uppercase mb-1">Apartment Size & Prague District</label>
+              <input type="text" id="bk-intake-2" required value="2+kk (65 m²), Prague 2" class="w-full rounded-xl border border-sky-300 bg-white px-3 py-2 text-xs" />
+            </div>
+          </div>
+        `;
+      }
+      if (category === 'moving') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+            <div>
+              <label class="block text-xs font-semibold text-amber-950 uppercase mb-1">Pickup → Drop-off Districts</label>
+              <input type="text" id="bk-intake-1" required value="Prague 3 (Žižkov) → Prague 6 (Dejvice)" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-amber-950 uppercase mb-1">Van & Crew Size</label>
+              <select id="bk-intake-2" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-medium">
+                <option value="Standard Van + 2 Movers (1–2kk Flat)">🚚 Standard Van + 2 Movers (1–2kk)</option>
+                <option value="Large Box Truck + 3 Movers (3+kk / House)">🚛 Large Box Truck + 3 Movers</option>
+                <option value="Small Van + Driver (IKEA / Boxes)">🚐 Small Van + Driver Only</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }
+      if (category === 'accountant') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-indigo-50/70 p-3 rounded-xl border border-indigo-200">
+            <div>
+              <label class="block text-xs font-semibold text-indigo-950 uppercase mb-1">Tax / Entity Type</label>
+              <select id="bk-intake-1" class="w-full rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-medium">
+                <option value="OSVČ (Trade License / Freelancer)">OSVČ (Trade License / Freelancer)</option>
+                <option value="Employee Annual Tax Return">Employee Annual Tax Return</option>
+                <option value="Czech S.R.O. Company Accounting">Czech S.R.O. Company Accounting</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-indigo-950 uppercase mb-1">Main Topic</label>
+              <input type="text" id="bk-intake-2" required value="Annual Income Tax & Social/Health Insurance" class="w-full rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs" />
+            </div>
+          </div>
+        `;
+      }
+      if (category === 'lawyer') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-indigo-50/70 p-3 rounded-xl border border-indigo-200">
+            <div>
+              <label class="block text-xs font-semibold text-indigo-950 uppercase mb-1">Legal Area</label>
+              <select id="bk-intake-1" class="w-full rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-medium">
+                <option value="Visa / Residency / Employee Card">Visa / Residency / Employee Card</option>
+                <option value="Apartment Lease / Real Estate Contract">Apartment Lease / Real Estate Contract</option>
+                <option value="Employment or Corporate Law">Employment or Corporate Law</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-indigo-950 uppercase mb-1">Nationality / Visa Status</label>
+              <input type="text" id="bk-intake-2" required value="Non-EU Citizen (Employee Card)" class="w-full rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs" />
+            </div>
+          </div>
+        `;
+      }
+      if (category === 'babysitter') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-rose-50/70 p-3 rounded-xl border border-rose-200">
+            <div>
+              <label class="block text-xs font-semibold text-rose-950 uppercase mb-1">Number & Age of Kids</label>
+              <input type="text" id="bk-intake-1" required value="1 child (4 years old)" class="w-full rounded-xl border border-rose-300 bg-white px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-rose-950 uppercase mb-1">Prague District / Hotel</label>
+              <input type="text" id="bk-intake-2" required value="Prague 1 (Old Town)" class="w-full rounded-xl border border-rose-300 bg-white px-3 py-2 text-xs" />
+            </div>
+          </div>
+        `;
+      }
+      if (category === 'translator') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+            <div>
+              <label class="block text-xs font-semibold text-emerald-950 uppercase mb-1">Translation Type</label>
+              <select id="bk-intake-1" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-medium">
+                <option value="In-Person Interpreting (OAMP / Notary)">In-Person Interpreting (OAMP / Notary)</option>
+                <option value="Certified Sworn Document Translation">Certified Sworn Document Translation</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emerald-950 uppercase mb-1">Language Pair</label>
+              <input type="text" id="bk-intake-2" required value="English ↔ Czech" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs" />
+            </div>
+          </div>
+        `;
+      }
+      if (category === 'czech_courses') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-blue-50/70 p-3 rounded-xl border border-blue-200">
+            <div>
+              <label class="block text-xs font-semibold text-blue-950 uppercase mb-1">Czech Proficiency / Goal</label>
+              <select id="bk-intake-1" class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-medium">
+                <option value="Beginner (A0 / A1 Survival Czech)">🇨🇿 Beginner (A0 / A1 Survival Czech)</option>
+                <option value="A2 Permanent Residence Exam Prep">🛂 A2 Permanent Residence Exam Prep</option>
+                <option value="B1 / B2 Conversation & Citizenship">💬 B1 / B2 Conversation & Citizenship</option>
+                <option value="Business & Medical Czech">💼 Business & Medical Czech</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-blue-950 uppercase mb-1">Lesson Format</label>
+              <select id="bk-intake-2" class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-medium">
+                <option value="1-on-1 Online">💻 1-on-1 Online</option>
+                <option value="1-on-1 In-Person Prague">📍 1-on-1 In-Person Prague</option>
+                <option value="Small Group (2-4 Expats)">👥 Small Group (2-4 Expats)</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }
+      if (category === 'psychologist') {
+        return `
+          <div class="space-y-2.5 bg-purple-50/70 p-3 rounded-xl border border-purple-200">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-purple-950 uppercase mb-1">Session Type</label>
+                <select id="bk-intake-1" class="w-full rounded-xl border border-purple-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Individual Therapy">🧠 Individual Therapy</option>
+                  <option value="Relocation & Burnout Support">🌍 Relocation & Burnout Support</option>
+                  <option value="Couples Counseling">💑 Couples Counseling</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-950 uppercase mb-1">Session Format</label>
+                <select id="bk-intake-2" class="w-full rounded-xl border border-purple-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Online Video Session">💻 Online Video Session</option>
+                  <option value="In-Person Office Prague">📍 In-Person Office Prague</option>
+                </select>
+              </div>
+            </div>
+            <div class="text-[11px] text-purple-900 flex items-center gap-1.5 font-medium">
+              <span>🔒</span>
+              <span>100% Confidential • Protected by clinical ethics & GDPR privacy standards.</span>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Specific Expat Service & Prague District</label>
+          <input type="text" id="bk-intake-1" required value="Prague 2 — In-person assistance" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+        </div>
+      `;
+    }
+
+    function openBookingModal(providerId, dateIso, timeSlot, matchType = 'Direct Booking', prefillNotes = '') {
+      const provider = state.providers.find(p => p.id === providerId);
+      if (!provider) return;
+
+      const modal = document.getElementById('booking-modal');
+      const body = document.getElementById('booking-modal-body');
+
+      body.innerHTML = `
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold text-brand-600 uppercase">${matchType} • ${getCategoryLabel(provider.category)}</div>
+            <div class="font-bold text-slate-900 text-base">${provider.name}</div>
+            <div class="text-xs text-slate-600 mt-0.5">📅 ${dateIso} at <strong>${timeSlot}</strong> • ${provider.mode}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-extrabold text-slate-900">€${provider.rateEur}.00</div>
+            <div class="text-[11px] text-slate-500">Escrow Hold</div>
+          </div>
+        </div>
+
+        <form onsubmit="confirmBooking(event, '${provider.id}', '${dateIso}', '${timeSlot}', '${matchType}')" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Your Name</label>
+              <input type="text" id="bk-name" required value="Alex Rivera" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email (for Calendar Invite)</label>
+              <input type="email" id="bk-email" required value="alex.expat@example.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <!-- Dynamic Category-Specific Intake -->
+          ${getCategoryIntakeFieldsHtml(provider.category)}
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Additional Notes for Provider</label>
+            <textarea id="bk-notes" rows="2" required placeholder="Any extra instructions, entry code, or specific documents..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${prefillNotes}</textarea>
+          </div>
+
+          <!-- Simulated Stripe Escrow Box -->
+          <div class="bg-indigo-50/70 rounded-xl p-3.5 border border-indigo-100 text-xs text-slate-700 space-y-1">
+            <div class="flex items-center justify-between font-semibold text-indigo-950">
+              <span>💳 Automated Stripe Escrow Hold</span>
+              <span>Free cancellation up to 24h prior</span>
+            </div>
+            <p class="text-slate-600">Your card is authorized now and funds are released to the provider automatically upon completion.</p>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeBookingModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm">
+              Confirm & Sync Calendar (€${provider.rateEur})
+            </button>
+          </div>
+        </form>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmBooking(event, providerId, dateIso, timeSlot, matchType) {
+      event.preventDefault();
+      const provider = state.providers.find(p => p.id === providerId);
+      if (!provider) return;
+
+      const expatName = document.getElementById('bk-name').value.trim();
+      const expatEmail = document.getElementById('bk-email').value.trim();
+      const notes = document.getElementById('bk-notes').value.trim();
+      const intake1 = document.getElementById('bk-intake-1')?.value.trim() || '';
+      const intake2 = document.getElementById('bk-intake-2')?.value.trim() || '';
+      const intakeSummary = [intake1, intake2].filter(Boolean).join(' • ');
+
+      const bookingId = 'BK-' + Math.floor(1000 + Math.random() * 9000);
+      const newBooking = {
+        id: bookingId,
+        providerId: provider.id,
+        expatName,
+        expatEmail,
+        date: dateIso,
+        time: timeSlot,
+        rateEur: provider.rateEur,
+        status: 'confirmed',
+        matchType,
+        intakeSummary,
+        notes,
+        createdAt: 'Just now'
+      };
+
+      state.bookings.unshift(newBooking);
+      addLog('BOOKING_CONFIRMED', `${bookingId} (${matchType}): ${expatName} booked ${provider.name} on ${dateIso} at ${timeSlot}.`);
+      addLog('GCAL_SYNC', `2-Way Sync: Blocked ${dateIso} ${timeSlot} on ${provider.name}'s calendar & dispatched .ics invite.`);
+      addLog('STRIPE_HOLD', `Authorized €${provider.rateEur}.00 escrow hold (15% platform fee: €${(provider.rateEur * 0.15).toFixed(2)}).`);
+
+      // Live Supabase DB Insert + Automation Webhook
+      if (supabaseClient) {
+        supabaseClient.from('bookings').insert([{
+          id: bookingId,
+          provider_id: provider.id,
+          expat_name: expatName,
+          expat_email: expatEmail,
+          booking_date: dateIso,
+          booking_time: timeSlot,
+          rate_eur: provider.rateEur,
+          status: 'confirmed',
+          match_type: matchType,
+          intake_summary: intakeSummary,
+          notes
+        }]).then(({ error }) => {
+          if (error) addLog('SUPABASE_ERR', `Booking insert failed: ${error.message}`);
+          else addLog('SUPABASE_SAVED', `Booking ${bookingId} persisted to live PostgreSQL database.`);
+        });
+      }
+      triggerAutomationWebhook('NEW_BOOKING', {
+        booking: newBooking,
+        provider: { id: provider.id, name: provider.name, category: provider.category, mode: provider.mode }
+      });
+
+      saveState();
+      closeBookingModal();
+      renderAll();
+      showToast('Booking Confirmed & Synced!', `${provider.name} on ${dateIso} at ${timeSlot}. Calendar invite ready.`);
+      setExpatTab('mybookings');
+    }
+
+    function downloadIcsInvite(bookingId) {
+      const bk = state.bookings.find(b => b.id === bookingId);
+      if (!bk) return;
+      const prov = state.providers.find(p => p.id === bk.providerId);
+      const dtStart = bk.date.replace(/-/g, '') + 'T' + bk.time.replace(':', '') + '00';
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//ExpatEase MVP//Booking//EN',
+        'BEGIN:VEVENT',
+        `UID:${bk.id}@expatease.local`,
+        `DTSTART:${dtStart}`,
+        `SUMMARY:ExpatEase: ${prov ? prov.name : 'Specialist'} (${bk.id})`,
+        `DESCRIPTION:Notes: ${bk.notes}`,
+        `LOCATION:${prov ? prov.mode : 'Online'}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ExpatEase-${bk.id}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Calendar Invite Downloaded (.ics)', 'Import into Apple Calendar, Outlook, or Google Calendar.');
+    }
+
+    function cancelBooking(bookingId) {
+      const bk = state.bookings.find(b => b.id === bookingId);
+      if (!bk || bk.status !== 'confirmed') return;
+      const prov = state.providers.find(p => p.id === bk.providerId);
+
+      bk.status = 'cancelled';
+      addLog('AUTO_CANCEL', `Booking ${bk.id} cancelled by Expat. Slot ${bk.date} ${bk.time} immediately released on ${prov ? prov.name : 'provider'} calendar.`);
+      addLog('STRIPE_RELEASE', `Voided €${bk.rateEur}.00 escrow authorization for ${bk.id}.`);
+
+      if (supabaseClient) {
+        supabaseClient.from('bookings').update({ status: 'cancelled' }).eq('id', bk.id).then(({ error }) => {
+          if (error) addLog('SUPABASE_ERR', `Cancel update failed: ${error.message}`);
+        });
+      }
+      triggerAutomationWebhook('BOOKING_CANCELLED', { booking: bk, providerName: prov ? prov.name : '' });
+
+      saveState();
+      renderAll();
+      showToast('Booking Cancelled & Slot Released', 'Provider calendar updated automatically.', 'warning');
+    }
+
+    function renderMyBookings() {
+      const list = document.getElementById('expat-bookings-list');
+      document.getElementById('my-bookings-count').textContent = state.bookings.filter(b => b.status === 'confirmed').length;
+
+      if (state.bookings.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-500">No bookings yet. Browse specialists or use Smart Auto-Match to create one.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.bookings.map(bk => {
+        const prov = state.providers.find(p => p.id === bk.providerId);
+        const isConfirmed = bk.status === 'confirmed';
+        return `
+          <div class="rounded-xl border ${isConfirmed ? 'border-slate-200 bg-white' : 'border-slate-200 bg-slate-50 opacity-75'} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-xs font-bold text-slate-500">${bk.id}</span>
+                <span class="px-2 py-0.5 text-xs font-semibold rounded-full ${isConfirmed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                  ${isConfirmed ? '✓ Confirmed & Synced' : 'Cancelled (Slot Freed)'}
+                </span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">${bk.matchType}</span>
+              </div>
+              <div class="font-bold text-slate-900">${prov ? prov.name : 'Specialist'} — <span class="text-brand-600">${bk.date} at ${bk.time}</span></div>
+              <div class="text-xs text-slate-600">Notes: "${bk.notes}"</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${isConfirmed ? `
+                <button onclick="downloadIcsInvite('${bk.id}')" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                  📥 .ICS Invite
+                </button>
+                <button onclick="cancelBooking('${bk.id}')" class="px-3 py-2 rounded-xl border border-rose-200 hover:bg-rose-50 text-xs font-semibold text-rose-600">
+                  Cancel & Free Slot
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== SMART AUTO-MATCH & DEMAND CAPTURE ====================
+    function runAutoMatch(event) {
+      event.preventDefault();
+      state.metrics.autoMatchAttempts += 1;
+      state.metrics.searches += 1;
+
+      const cat = document.getElementById('am-category').value;
+      const lang = document.getElementById('am-language').value;
+      const dateIso = document.getElementById('am-date').value;
+      const timeSlot = document.getElementById('am-time').value;
+      const notes = document.getElementById('am-notes').value.trim();
+
+      // Find all verified, active providers matching category + language who have the exact slot open
+      const candidates = state.providers.filter(p => {
+        if (!p.verified || !p.active) return false;
+        if (p.category !== cat) return false;
+        if (!p.languages.includes(lang)) return false;
+        const openSlots = getAvailableSlotsForProvider(p, dateIso);
+        return openSlots.includes(timeSlot);
+      });
+
+      // Rank by highest rating, then lowest existing bookings count (load balancing)
+      candidates.sort((a, b) => b.rating - a.rating);
+
+      const resultBox = document.getElementById('am-result');
+      resultBox.classList.remove('hidden');
+
+      if (candidates.length > 0) {
+        const best = candidates[0];
+        addLog('AUTO_MATCH_HIT', `Smart Match routed ${cat} (${lang}) on ${dateIso} ${timeSlot} to ${best.name}.`);
+        saveState();
+
+        resultBox.innerHTML = `
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold mb-1.5">⚡ Instant Match Found!</span>
+                <h3 class="text-lg font-bold text-slate-900">${best.name}</h3>
+                <p class="text-xs text-slate-600 mt-0.5">${best.badge} • Speaks ${best.languages.join(', ')}</p>
+                <p class="text-xs text-slate-700 mt-2">Slot <strong>${dateIso} at ${timeSlot}</strong> is temporarily held for your confirmation (€${best.rateEur}/hr).</p>
+              </div>
+              <button onclick="openBookingModal('${best.id}', '${dateIso}', '${timeSlot}', 'Smart Auto-Assign', '${notes.replace(/'/g, "\\'")}')"
+                class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm shrink-0">
+                Complete Booking →
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        // Capture Unmet Demand Lead for MVP Validation!
+        const leadId = 'LEAD-' + Math.floor(100 + Math.random() * 900);
+        const requestedLabel = customService || subDetail || getCategoryLabel(cat, 'en');
+        const newLead = {
+          id: leadId,
+          category: cat,
+          customService: requestedLabel,
+          language: lang,
+          date: dateIso,
+          time: timeSlot,
+          notes,
+          expatEmail,
+          timestamp: 'Just now'
+        };
+        state.unmetLeads.unshift(newLead);
+        addLog('DEMAND_LEAD', `Unmet Demand Captured (${leadId}): ${getCategoryLabel(cat, 'en')} [${requestedLabel}] in ${lang} on ${dateIso} ${timeSlot}.`);
+
+        if (supabaseClient) {
+          supabaseClient.from('waitlist_leads').insert([{
+            id: leadId,
+            category: cat,
+            custom_service: requestedLabel,
+            language: lang,
+            requested_date: dateIso,
+            requested_time: timeSlot,
+            expat_email: expatEmail,
+            notes
+          }]).then(({ error }) => {
+            if (error) addLog('SUPABASE_ERR', `Lead insert failed: ${error.message}`);
+            else addLog('SUPABASE_SAVED', `Waitlist lead ${leadId} saved to Supabase.`);
+          });
+        }
+        triggerAutomationWebhook('WAITLIST_LEAD', { lead: newLead });
+
+        saveState();
+        renderAdminDashboard();
+
+        resultBox.innerHTML = `
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl">📊</span>
+              <div>
+                <h3 class="font-bold text-amber-950 text-base">No live slot free at ${timeSlot} — Demand Captured!</h3>
+                <p class="text-xs text-amber-900 mt-1 leading-relaxed">
+                  We logged your request (<strong>${leadId}</strong>: ${getCategoryLabel(cat)} in <strong>${lang}</strong> on ${dateIso} at ${timeSlot}) into our MVP Demand Validation tracker and alerted our supply team to match you manually within 2 hours.
+                </p>
+                <p class="text-xs text-amber-700 mt-2 font-medium">Tip: Switch to the "Admin & Demand" tab to see how this lead validates market demand.</p>
+              </div>
+            </div>
+          </div>
+        `;
+        showToast('Unmet Demand Captured!', 'Logged in Admin Validation Funnel for supply expansion.', 'warning');
+      }
+    }
+
+    // ==================== SERVICE PROVIDER VIEW LOGIC ====================
+    function renderProviderSelector() {
+      const sel = document.getElementById('provider-selector');
+      const current = sel.value;
+      sel.innerHTML = state.providers.map(p => `
+        <option value="${p.id}">
+          ${p.name} — ${getCategoryLabel(p.category)} ${p.verified ? '(Verified)' : '[Pending Approval]'}
+        </option>
+      `).join('');
+      if (current && state.providers.some(p => p.id === current)) {
+        sel.value = current;
+      }
+    }
+
+    function renderProviderDashboard() {
+      renderProviderSelector();
+      const provId = document.getElementById('provider-selector').value || state.providers[0].id;
+      const prov = state.providers.find(p => p.id === provId);
+      if (!prov) return;
+
+      // Profile Card
+      document.getElementById('provider-profile-card').innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Profile Status</span>
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full ${prov.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+            ${prov.verified ? '✓ Verified & Live' : '⏳ Pending Admin Verification'}
+          </span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">${prov.name}</h3>
+        <p class="text-xs text-slate-500 mt-0.5">${prov.badge}</p>
+        <div class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-slate-500">Hourly Rate:</span><span class="font-bold text-slate-900">€${prov.rateEur}/hr</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Mode:</span><span class="font-medium text-slate-800">${prov.mode}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Languages:</span><span class="font-medium text-slate-800">${prov.languages.join(', ')}</span></div>
+        </div>
+      `;
+
+      // Availability Rules Card
+      document.getElementById('provider-availability-card').innerHTML = `
+        <h4 class="font-bold text-slate-900 text-sm mb-3">Automated Availability Rules</h4>
+        <div class="space-y-3 text-xs">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <div class="font-semibold text-slate-800">Accepting Instant Bookings</div>
+              <div class="text-slate-500">Pause anytime without losing settings</div>
+            </div>
+            <button onclick="toggleProviderActive('${prov.id}')" class="px-3 py-1.5 rounded-lg font-semibold ${prov.active ? 'bg-emerald-600 text-white' : 'bg-slate-300 text-slate-700'}">
+              ${prov.active ? 'Active' : 'Paused'}
+            </button>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-600">Buffer between appointments:</span>
+            <select onchange="updateProviderBuffer('${prov.id}', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 font-medium">
+              <option value="15" ${prov.bufferMins === 15 ? 'selected' : ''}>15 mins</option>
+              <option value="30" ${prov.bufferMins === 30 ? 'selected' : ''}>30 mins</option>
+              <option value="60" ${prov.bufferMins === 60 ? 'selected' : ''}>60 mins</option>
+            </select>
+          </div>
+        </div>
+      `;
+
+      renderProviderSlots();
+      renderProviderBookings();
+    }
+
+    function toggleProviderActive(provId) {
+      const prov = state.providers.find(p => p.id === provId);
+      if (!prov) return;
+      prov.active = !prov.active;
+      addLog('PROVIDER_STATUS', `${prov.name} set availability status to ${prov.active ? 'ACTIVE' : 'PAUSED'}.`);
+      saveState();
+      renderAll();
+    }
+
+    function updateProviderBuffer(provId, mins) {
+      const prov = state.providers.find(p => p.id === provId);
+      if (!prov) return;
+      prov.bufferMins = Number(mins);
+      saveState();
+      showToast('Buffer Rule Updated', `Set to ${mins} minutes between appointments.`);
+    }
+
+    function renderProviderSlots() {
+      const provId = document.getElementById('provider-selector').value || state.providers[0].id;
+      const prov = state.providers.find(p => p.id === provId);
+      const dateIso = document.getElementById('provider-cal-date').value || UPCOMING_DATES[0].iso;
+      const container = document.getElementById('provider-slots-grid');
+
+      if (!prov) return;
+
+      container.innerHTML = ALL_DAILY_SLOTS.map(slot => {
+        const booked = state.bookings.find(b => b.providerId === prov.id && b.date === dateIso && b.time === slot && b.status === 'confirmed');
+        const busy = prov.busyBlocks.find(b => b.date === dateIso && b.time === slot);
+
+        if (booked) {
+          return `
+            <div class="p-3 rounded-xl border border-indigo-200 bg-indigo-50 text-xs">
+              <div class="font-bold text-indigo-950">${slot}</div>
+              <div class="text-indigo-700 font-medium mt-0.5">Booked (${booked.id})</div>
+              <div class="text-[11px] text-indigo-600 truncate">${booked.expatName}</div>
+            </div>
+          `;
+        }
+
+        if (busy) {
+          return `
+            <button onclick="toggleBusySlot('${prov.id}', '${dateIso}', '${slot}')" class="p-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-left text-xs transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-rose-900">${slot}</span>
+                <span class="text-[10px] font-bold uppercase text-rose-600">Busy</span>
+              </div>
+              <div class="text-[11px] text-rose-700 mt-0.5 truncate">${busy.reason}</div>
+              <div class="text-[10px] text-rose-500 mt-1">Click to unblock</div>
+            </button>
+          `;
+        }
+
+        return `
+          <button onclick="toggleBusySlot('${prov.id}', '${dateIso}', '${slot}')" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100 text-left text-xs transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-emerald-950">${slot}</span>
+              <span class="text-[10px] font-bold uppercase text-emerald-700">Open</span>
+            </div>
+            <div class="text-[11px] text-emerald-700 mt-0.5">Visible to Expats</div>
+            <div class="text-[10px] text-emerald-600 mt-1">Click to block busy</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleBusySlot(provId, dateIso, timeSlot) {
+      const prov = state.providers.find(p => p.id === provId);
+      if (!prov) return;
+
+      const idx = prov.busyBlocks.findIndex(b => b.date === dateIso && b.time === timeSlot);
+      if (idx >= 0) {
+        prov.busyBlocks.splice(idx, 1);
+        addLog('GCAL_SYNC', `2-Way Sync: Unblocked ${dateIso} ${timeSlot} for ${prov.name}. Slot is live again.`);
+        showToast('Slot Opened', `${dateIso} at ${timeSlot} is now bookable by expats.`);
+      } else {
+        prov.busyBlocks.push({ date: dateIso, time: timeSlot, reason: 'Google Calendar: Busy Block' });
+        addLog('GCAL_SYNC', `2-Way Sync: ${prov.name} blocked ${dateIso} ${timeSlot} as Busy.`);
+        showToast('Slot Blocked (2-Way Sync)', `${dateIso} at ${timeSlot} removed from expat availability.`, 'warning');
+      }
+
+      if (supabaseClient) {
+        supabaseClient.from('providers').update({ busy_blocks: prov.busyBlocks }).eq('id', prov.id).then(({ error }) => {
+          if (error) addLog('SUPABASE_ERR', `Busy blocks sync failed: ${error.message}`);
+        });
+      }
+
+      saveState();
+      renderProviderSlots();
+      renderProvidersGrid();
+    }
+
+    function renderProviderBookings() {
+      const provId = document.getElementById('provider-selector').value || state.providers[0].id;
+      const list = document.getElementById('provider-bookings-list');
+      const provBookings = state.bookings.filter(b => b.providerId === provId);
+
+      if (provBookings.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500">No bookings assigned to this provider yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = provBookings.map(bk => {
+        const netPayout = (bk.rateEur * 0.85).toFixed(2);
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900">${bk.date} at ${bk.time}</span>
+                <span class="px-2 py-0.5 rounded-full font-semibold ${bk.status === 'confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                  ${bk.status.toUpperCase()}
+                </span>
+              </div>
+              <div class="text-slate-700 mt-1">Client: <strong>${bk.expatName}</strong> (${bk.expatEmail})</div>
+              <div class="text-slate-600 mt-0.5">Intake: "${bk.notes}"</div>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <div class="font-bold text-slate-900 text-sm">Net Payout: €${netPayout}</div>
+              <div class="text-[11px] text-slate-500">${bk.status === 'confirmed' ? 'Escrow Held (85%)' : 'Escrow Voided'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== PROVIDER ONBOARDING ====================
+    function openOnboardingModal() {
+      const m = document.getElementById('onboarding-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeOnboardingModal() {
+      const m = document.getElementById('onboarding-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitProviderOnboarding(event) {
+      event.preventDefault();
+      const name = document.getElementById('ob-name').value.trim();
+      const category = document.getElementById('ob-category').value;
+      const rateEur = Number(document.getElementById('ob-rate').value);
+      const languages = document.getElementById('ob-languages').value.split(',').map(s => s.trim()).filter(Boolean);
+      const mode = document.getElementById('ob-mode').value;
+      const bio = document.getElementById('ob-bio').value.trim();
+
+      const newProv = {
+        id: 'prov-' + Date.now(),
+        name,
+        category,
+        languages: languages.length ? languages : ['English'],
+        rateEur,
+        mode,
+        rating: 5.0,
+        reviewsCount: 0,
+        verified: false,
+        active: true,
+        bufferMins: 30,
+        badge: 'Submitted Credentials (ID & Certs)',
+        bio,
+        busyBlocks: []
+      };
+
+      state.providers.push(newProv);
+      addLog('ONBOARDING', `New provider application submitted: ${name} (${getCategoryLabel(category, 'en')} — ${specialty}). Queued for Admin verification.`);
+
+      if (supabaseClient) {
+        supabaseClient.from('providers').insert([{
+          name,
+          category,
+          specialty,
+          sub_tags: subTags,
+          languages: newProv.languages,
+          rate_eur: rateEur,
+          mode,
+          bio,
+          verified: false,
+          active: true,
+          gcal_connected: true,
+          busy_blocks: []
+        }]).select().then(({ data, error }) => {
+          if (error) addLog('SUPABASE_ERR', `Provider insert failed: ${error.message}`);
+          else if (data && data[0]) {
+            newProv.id = data[0].id;
+            saveState();
+            renderAll();
+          }
+        });
+      }
+      triggerAutomationWebhook('NEW_PROVIDER', { provider: newProv });
+
+      saveState();
+      closeOnboardingModal();
+      renderAll();
+      document.getElementById('provider-selector').value = newProv.id;
+      renderProviderDashboard();
+      showToast('Application Submitted!', 'Switch to Admin & Demand tab to verify and publish profile.');
+    }
+
+    // ==================== ADMIN & DEMAND VALIDATION VIEW ====================
+    function renderAdminDashboard() {
+      const cfg = getMvpConfig();
+      const urlInput = document.getElementById('cfg-supabase-url');
+      const keyInput = document.getElementById('cfg-supabase-key');
+      const hookInput = document.getElementById('cfg-webhook-url');
+      if (urlInput && !urlInput.value) urlInput.value = cfg.supabaseUrl;
+      if (keyInput && !keyInput.value) keyInput.value = cfg.supabaseAnonKey;
+      if (hookInput && !hookInput.value) hookInput.value = cfg.webhookUrl;
+
+      const confirmedBookings = state.bookings.filter(b => b.status === 'confirmed');
+      const totalSearches = state.metrics.searches;
+      const totalBookings = confirmedBookings.length;
+      const unmetCount = state.unmetLeads.length;
+      const conversionRate = totalSearches > 0 ? ((totalBookings / totalSearches) * 100).toFixed(1) : '0.0';
+      const gmvEur = confirmedBookings.reduce((sum, b) => sum + b.rateEur, 0);
+
+      // Update pending badge in header
+      const pendingProviders = state.providers.filter(p => !p.verified);
+      const badge = document.getElementById('pending-badge');
+      if (pendingProviders.length > 0) {
+        badge.textContent = pendingProviders.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // KPI Grid
+      document.getElementById('admin-kpi-grid').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Expat Search Intent</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${totalSearches}</div>
+          <div class="text-xs text-slate-400 mt-1">Filter & Smart Match queries</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Confirmed Bookings</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${totalBookings}</div>
+          <div class="text-xs text-slate-400 mt-1">Auto-synced & paid</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Unmet Demand Leads</div>
+          <div class="text-2xl font-extrabold text-amber-600 mt-1">${unmetCount}</div>
+          <div class="text-xs text-slate-400 mt-1">Waitlist supply opportunities</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Search → Book Conv.</div>
+          <div class="text-2xl font-extrabold text-brand-600 mt-1">${conversionRate}%</div>
+          <div class="text-xs text-slate-400 mt-1">MVP validation benchmark</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Validated GMV</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">€${gmvEur}</div>
+          <div class="text-xs text-emerald-600 font-medium mt-1">Est. Fee (15%): €${(gmvEur * 0.15).toFixed(2)}</div>
+        </div>
+      `;
+
+      // Verification Queue
+      const verList = document.getElementById('admin-verification-list');
+      if (pendingProviders.length === 0) {
+        verList.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">All registered providers are currently verified. Register a new provider in the Service Provider tab to test approval flow.</div>`;
+      } else {
+        verList.innerHTML = pendingProviders.map(p => `
+          <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs">
+              <div class="font-bold text-slate-900 text-sm">${p.name}</div>
+              <div class="text-slate-600">${getCategoryLabel(p.category)} • €${p.rateEur}/hr • ${p.languages.join(', ')}</div>
+              <div class="text-slate-500 mt-1">${p.bio}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="approveProvider('${p.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs">
+                ✓ Approve & Publish
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Unmet Demand Leads
+      const leadsList = document.getElementById('admin-leads-list');
+      if (state.unmetLeads.length === 0) {
+        leadsList.innerHTML = `<p class="text-xs text-slate-500">No unmet demand leads yet.</p>`;
+      } else {
+        leadsList.innerHTML = state.unmetLeads.map(l => `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-800">${l.id} • ${getCategoryLabel(l.category)} (${l.language})</span>
+              <span class="text-slate-400">${l.timestamp}</span>
+            </div>
+            <div class="text-slate-700 mt-1">Requested: <strong>${l.date} at ${l.time}</strong> (${l.expatEmail})</div>
+            <div class="text-slate-500 mt-0.5">"${l.notes}"</div>
+          </div>
+        `).join('');
+      }
+
+      // Automation Logs
+      document.getElementById('admin-automation-log').innerHTML = state.logs.map(log => `
+        <div class="flex items-start gap-2.5 border-b border-slate-800 pb-1.5">
+          <span class="text-slate-500 shrink-0">[${log.time}]</span>
+          <span class="px-1.5 py-0.2 rounded bg-slate-800 text-emerald-400 font-semibold shrink-0">${log.type}</span>
+          <span class="text-slate-200">${log.msg}</span>
+        </div>
+      `).join('');
+    }
+
+    function approveProvider(provId) {
+      const prov = state.providers.find(p => p.id === provId);
+      if (!prov) return;
+      prov.verified = true;
+      addLog('ADMIN_VERIFY', `Verified credentials for ${prov.name} (${getCategoryLabel(prov.category, 'en')}). Profile is now live in Expat search & Auto-Match.`);
+
+      if (supabaseClient) {
+        supabaseClient.from('providers').update({ verified: true }).eq('id', prov.id).then(({ error }) => {
+          if (error) addLog('SUPABASE_ERR', `Approve update failed: ${error.message}`);
+        });
+      }
+      triggerAutomationWebhook('PROVIDER_VERIFIED', { provider: prov });
+
+      saveState();
+      renderAll();
+      showToast('Provider Verified & Live!', `${prov.name} can now receive automated bookings.`);
+    }
+
+    function rejectProvider(provId) {
+      const idx = state.providers.findIndex(p => p.id === provId);
+      if (idx === -1) return;
+      const removed = state.providers[idx];
+      state.providers.splice(idx, 1);
+      addLog('ADMIN_REJECT', `Rejected application from ${removed.name}.`);
+
+      if (supabaseClient) {
+        supabaseClient.from('providers').delete().eq('id', removed.id).then(({ error }) => {
+          if (error) addLog('SUPABASE_ERR', `Reject delete failed: ${error.message}`);
+        });
+      }
+
+      saveState();
+      renderAll();
+      showToast('Application Rejected', `${removed.name} was removed from the queue.`, 'warning');
+    }
+
+    // ==================== RESET DEMO ====================
+    function confirmResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function executeResetDemo() {
+      localStorage.removeItem('expatease_mvp_v3');
+      state = getInitialState();
+      saveState();
+      closeResetModal();
+      switchRole('expat');
+      setExpatTab('browse');
+      showToast('Demo Reset Complete', 'Restored all 9 service categories, providers, and validation analytics.');
+    }
+
+    // ==================== MASTER RENDER ====================
+    function renderAll() {
+      applyTranslations();
+      populateDateSelects();
+      renderProvidersGrid();
+      renderMyBookings();
+      renderProviderDashboard();
+      renderAdminDashboard();
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initBackendClients();
+      populateDateSelects();
+      switchRole(state.role || 'expat');
+      setExpatTab(state.expatTab || 'browse');
+      if (supabaseClient) {
+        syncFromSupabase(false);
+      }
+    });
+  </script>
+</body>
+</html>
