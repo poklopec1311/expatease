@@ -78,7 +78,7 @@
         <!-- Desktop Controls -->
         <div class="hidden md:flex items-center gap-2">
           <span id="backend-status-pill" class="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            ● SMS Gateway Ready
+            ● WhatsApp 2FA Ready
           </span>
           <button onclick="toggleLang()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs" id="lang-btn-desktop">
             EN / CZ
@@ -362,29 +362,29 @@
         </div>
 
         <p class="text-xs text-slate-600 leading-relaxed">
-          Sign in with your registered mobile phone number or email to manage <strong>only your own</strong> profile, live Google Calendar slots, and client bookings.
+          Sign in with your registered WhatsApp phone number or email to manage <strong>only your own</strong> profile, live Google Calendar slots, and client bookings.
         </p>
 
         <form onsubmit="handleProviderLoginSubmit(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Registered Phone or Email</label>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Registered WhatsApp Number or Email</label>
             <input type="text" id="prov-login-identifier" required placeholder="e.g. +420 777 100 001 or petra@expatease.cz" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">MFA SMS Code</label>
-              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit SMS code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">WhatsApp 2FA Code</label>
+              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit WhatsApp code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
             <div class="flex items-end">
-              <button type="button" onclick="sendProviderLoginOtp()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
-                📲 Send SMS Code
+              <button type="button" onclick="sendProviderLoginOtp()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                💬 Send WhatsApp Code
               </button>
             </div>
           </div>
 
           <p id="prov-login-hint" class="text-[11px] text-slate-500">
-            A 6-digit one-time verification code will be sent via SMS to your registered phone number.
+            A 6-digit one-time verification code will be sent directly to your WhatsApp via webhook.
           </p>
 
           <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition">
@@ -433,10 +433,10 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Production Infrastructure</span>
-              <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">SMS Gateway Active</span>
+              <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">WhatsApp Webhook Active</span>
             </div>
-            <h2 class="text-base font-bold text-slate-900 mt-0.5">Live Database, SMS Gateway & Automation Webhook</h2>
-            <p class="text-xs text-slate-500">Configure Supabase (PostgreSQL + Phone SMS Auth) and your Make.com / n8n Webhook URL for live SMS OTP delivery, Google Calendar sync, and email notifications.</p>
+            <h2 class="text-base font-bold text-slate-900 mt-0.5">Live Database & Make.com Webhook (WhatsApp 2FA, Calendar & Email)</h2>
+            <p class="text-xs text-slate-500">Connect your Make.com / n8n Webhook URL to dispatch 6-digit WhatsApp 2FA codes (event: SEND_WHATSAPP_OTP), sync Google Calendar, and send email invites.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button onclick="syncFromSupabase(true)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
@@ -450,7 +450,7 @@
             </button>
           </div>
         </div>
-        <form onsubmit="saveIntegrationConfig(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3 mt-4 pt-4 border-t border-slate-100">
+        <form onsubmit="saveIntegrationConfig(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100">
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Supabase Project URL</label>
             <input type="url" id="cfg-supabase-url" placeholder="https://xyzcompany.supabase.co" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
@@ -460,16 +460,8 @@
             <input type="password" id="cfg-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL</label>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL (WhatsApp + GCal)</label>
             <input type="url" id="cfg-webhook-url" placeholder="https://hook.eu2.make.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">SMS Gateway Mode</label>
-            <select id="cfg-sms-provider" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
-              <option value="auto">Auto (Supabase Auth + Webhook SMS)</option>
-              <option value="supabase">Supabase Phone Auth (Twilio/Vonage)</option>
-              <option value="webhook">Make.com / Twilio SMS Webhook</option>
-            </select>
           </div>
           <div class="flex items-end gap-2">
             <button type="submit" class="w-full py-2 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-xs transition">
@@ -478,20 +470,53 @@
           </div>
         </form>
       </div>
+        <!-- Anti-Spam & Scam Protection + WhatsApp 2FA Verification -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800">🛡️ Anti-Spam Guard & WhatsApp 2FA Verification</span>
+            <span id="mfa-status-pill" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">WhatsApp Unverified</span>
+          </div>
 
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpi-cards">
-        <!-- Rendered by JS -->
-      </div>
+          <!-- Honeypot anti-bot field (hidden from real users) -->
+          <div class="hidden" aria-hidden="true">
+            <label>Website URL</label>
+            <input type="text" id="ob-hp-website" tabindex="-1" autocomplete="off" />
+          </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Pending Provider Approvals -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-          <div class="flex items-center justify-between mb-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Provider Verification Queue</h2>
-              <p class="text-xs text-slate-500">Approve new specialists before they appear in Expat search.</p>
+              <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">WhatsApp Number (2FA)</label>
+              <input type="tel" id="ob-phone" required placeholder="+420 777 123 456" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
             </div>
+            <div class="flex items-end">
+              <button type="button" onclick="sendOnboardingSmsOtp()" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                💬 Send WhatsApp 2FA Code
+              </button>
+            </div>
+          </div>
+
+          <div id="ob-otp-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">Enter WhatsApp Code</label>
+              <input type="text" id="ob-otp-input" maxlength="6" placeholder="6-digit code" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-mono tracking-widest" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="verifyOnboardingSmsOtp()" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                ✓ Verify WhatsApp Code
+              </button>
+            </div>
+          </div>
+          <p id="ob-otp-hint" class="text-[11px] text-slate-500">A 6-digit code is sent straight to your WhatsApp via webhook to block fake/spam listings.</p>
+
+          <label class="inline-flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer pt-1">
+            <input type="checkbox" id="ob-anti-scam-agree" required class="mt-0.5 rounded text-brand-600" />
+            <span>I confirm all credentials, pricing, and identity details are authentic and comply with Anti-Spam & Terms of Use.</span>
+          </label>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
+          Your profile enters <strong>Pending Verification</strong> status. Admin review verifies your credentials and WhatsApp 2FA before publishing.
+        </div>
             <span id="pending-count-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">0 Pending</span>
           </div>
           <div id="admin-pending-providers" class="space-y-3">
@@ -830,8 +855,7 @@
     const DEFAULT_MVP_CONFIG = {
       supabaseUrl: '',
       supabaseAnonKey: '',
-      webhookUrl: '',
-      smsProvider: 'auto'
+      webhookUrl: ''
     };
 
     const CONFIG_STORAGE_KEY = 'expatease_mvp_config_v1';
@@ -843,8 +867,7 @@
         return {
           supabaseUrl: saved.supabaseUrl || DEFAULT_MVP_CONFIG.supabaseUrl,
           supabaseAnonKey: saved.supabaseAnonKey || DEFAULT_MVP_CONFIG.supabaseAnonKey,
-          webhookUrl: saved.webhookUrl || DEFAULT_MVP_CONFIG.webhookUrl,
-          smsProvider: saved.smsProvider || DEFAULT_MVP_CONFIG.smsProvider
+          webhookUrl: saved.webhookUrl || DEFAULT_MVP_CONFIG.webhookUrl
         };
       } catch (e) {
         return { ...DEFAULT_MVP_CONFIG };
@@ -857,11 +880,9 @@
       const urlInput = document.getElementById('cfg-supabase-url');
       const keyInput = document.getElementById('cfg-supabase-key');
       const hookInput = document.getElementById('cfg-webhook-url');
-      const smsInput = document.getElementById('cfg-sms-provider');
       if (urlInput) urlInput.value = integrationConfig.supabaseUrl || '';
       if (keyInput) keyInput.value = integrationConfig.supabaseAnonKey || '';
       if (hookInput) hookInput.value = integrationConfig.webhookUrl || '';
-      if (smsInput) smsInput.value = integrationConfig.smsProvider || 'auto';
 
       if (integrationConfig.supabaseUrl && integrationConfig.supabaseAnonKey && window.supabase) {
         try {
@@ -884,29 +905,29 @@
       if (hasSupa && hasHook) {
         if (pill) {
           pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-          pill.textContent = '● Live DB + SMS Gateway';
+          pill.textContent = '● Live DB + WhatsApp 2FA';
         }
         if (badge) {
           badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800';
-          badge.textContent = 'Live Supabase + SMS Gateway Active';
+          badge.textContent = 'Live Supabase + WhatsApp Webhook Active';
         }
-      } else if (hasSupa || hasHook) {
+      } else if (hasHook) {
         if (pill) {
-          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
-          pill.textContent = hasSupa ? '● Supabase + SMS Auth' : '● SMS Webhook Gateway';
+          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          pill.textContent = '● WhatsApp 2FA Webhook';
         }
         if (badge) {
-          badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-100 text-indigo-800';
-          badge.textContent = hasSupa ? 'Supabase SMS Connected' : 'SMS Webhook Connected';
+          badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800';
+          badge.textContent = 'WhatsApp Webhook Connected';
         }
       } else {
         if (pill) {
           pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-amber-50 text-amber-800 border border-amber-200';
-          pill.textContent = '● Configure SMS Gateway';
+          pill.textContent = '● Set Webhook URL';
         }
         if (badge) {
           badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800';
-          badge.textContent = 'Awaiting Gateway Credentials';
+          badge.textContent = 'Awaiting Make.com Webhook URL';
         }
       }
     }
@@ -916,19 +937,18 @@
       const supabaseUrl = document.getElementById('cfg-supabase-url').value.trim();
       const supabaseAnonKey = document.getElementById('cfg-supabase-key').value.trim();
       const webhookUrl = document.getElementById('cfg-webhook-url').value.trim();
-      const smsProvider = document.getElementById('cfg-sms-provider')?.value || 'auto';
 
-      integrationConfig = { supabaseUrl, supabaseAnonKey, webhookUrl, smsProvider };
+      integrationConfig = { supabaseUrl, supabaseAnonKey, webhookUrl };
       localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(integrationConfig));
       initBackendClients();
-      addLog('INFRA_CONFIG', `Updated live settings (Supabase: ${supabaseUrl ? 'ON' : 'OFF'}, Webhook/SMS: ${webhookUrl ? 'ON' : 'OFF'}, SMS Mode: ${smsProvider}).`);
-      showToast('Configuration Saved', 'Live database and SMS gateway updated.');
+      addLog('INFRA_CONFIG', `Updated live settings (Supabase: ${supabaseUrl ? 'ON' : 'OFF'}, WhatsApp/Automation Webhook: ${webhookUrl ? 'ON' : 'OFF'}).`);
+      showToast('Configuration Saved', 'Live database and WhatsApp 2FA webhook updated.');
       if (supabaseClient) {
         await syncFromSupabase(true);
       }
     }
 
-    // ==================== PRODUCTION SMS GATEWAY DISPATCH & VERIFY ====================
+    // ==================== WHATSAPP 2FA WEBHOOK DISPATCH & VERIFY ====================
     function normalizePhoneE164(rawPhone) {
       const cleaned = (rawPhone || '').trim().replace(/[^\d+]/g, '');
       if (!cleaned) return '';
@@ -947,78 +967,50 @@
     async function dispatchRealSmsOtp(rawPhone, purpose = 'provider_verification') {
       const phoneE164 = normalizePhoneE164(rawPhone);
       if (!/^\+[1-9]\d{7,14}$/.test(phoneE164)) {
-        throw new Error('Enter a valid international mobile number (e.g. +420 777 123 456).');
+        throw new Error('Enter a valid international WhatsApp number (e.g. +420 777 123 456).');
       }
 
-      const mode = integrationConfig.smsProvider || 'auto';
-
-      // 1. Primary: Supabase Phone Auth (Twilio / Vonage / MessageBird configured in Supabase)
-      if ((mode === 'supabase' || mode === 'auto') && supabaseClient) {
-        const { error } = await supabaseClient.auth.signInWithOtp({
-          phone: phoneE164,
-          options: { channel: 'sms', shouldCreateUser: true }
-        });
-        if (!error) {
-          addLog('SMS_GATEWAY', `Dispatched live SMS OTP via Supabase Phone Auth to ${phoneE164} (${purpose}).`);
-          return { channel: 'supabase', phoneE164, codeHash: '' };
-        }
-        if (mode === 'supabase') {
-          throw new Error(`Supabase SMS Gateway error: ${error.message}`);
-        }
+      if (!integrationConfig.webhookUrl) {
+        throw new Error('Webhook URL is not configured yet. Add your Make.com Webhook URL in Admin settings.');
       }
 
-      // 2. Secondary: Make.com / n8n / Twilio SMS Webhook
-      if ((mode === 'webhook' || mode === 'auto') && integrationConfig.webhookUrl) {
-        const array = new Uint32Array(1);
-        crypto.getRandomValues(array);
-        const otpCode = String(100000 + (array[0] % 900000));
-        const codeHash = await sha256Hex(`${phoneE164}:${otpCode}`);
+      const array = new Uint32Array(1);
+      crypto.getRandomValues(array);
+      const otpCode = String(100000 + (array[0] % 900000));
+      const codeHash = await sha256Hex(`${phoneE164}:${otpCode}`);
 
-        const res = await fetch(integrationConfig.webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            event: 'SEND_SMS_OTP',
-            timestamp: new Date().toISOString(),
-            source: 'ExpatEase-Production',
-            sms: {
-              to: phoneE164,
-              code: otpCode,
-              purpose,
-              message: `ExpatEase verification code: ${otpCode}. Valid for 10 minutes.`
-            }
-          })
-        });
+      const res = await fetch(integrationConfig.webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: 'SEND_WHATSAPP_OTP',
+          timestamp: new Date().toISOString(),
+          source: 'ExpatEase-Production',
+          whatsapp: {
+            to: phoneE164,
+            toDigits: phoneE164.replace(/\D/g, ''),
+            code: otpCode,
+            purpose,
+            message: `ExpatEase 2FA code: ${otpCode} (valid for 10 minutes).`
+          }
+        })
+      });
 
-        if (!res.ok) {
-          throw new Error(`SMS Webhook responded with HTTP ${res.status}`);
-        }
-
-        addLog('SMS_GATEWAY', `Dispatched live SMS OTP via SMS Gateway Webhook to ${phoneE164}.`);
-        return { channel: 'webhook', phoneE164, codeHash };
+      if (!res.ok) {
+        throw new Error(`WhatsApp Webhook responded with HTTP ${res.status}`);
       }
 
-      throw new Error('SMS Gateway is not connected yet. Configure Supabase Phone Auth or an SMS Webhook URL in Admin settings.');
+      addLog('WHATSAPP_2FA', `Dispatched 6-digit WhatsApp 2FA code via webhook to ${phoneE164} (${purpose}).`);
+      return { channel: 'whatsapp_webhook', phoneE164, codeHash };
     }
 
     async function verifyRealSmsOtp(challenge, enteredCode) {
       const cleanCode = (enteredCode || '').trim();
       if (!/^\d{6}$/.test(cleanCode)) return false;
-
-      if (challenge.channel === 'supabase' && supabaseClient) {
-        const { data, error } = await supabaseClient.auth.verifyOtp({
-          phone: challenge.phoneE164,
-          token: cleanCode,
-          type: 'sms'
-        });
-        return !error && Boolean(data?.session || data?.user);
-      }
-
-      if (challenge.channel === 'webhook' && challenge.codeHash) {
+      if (challenge.codeHash) {
         const candidateHash = await sha256Hex(`${challenge.phoneE164}:${cleanCode}`);
         return candidateHash === challenge.codeHash;
       }
-
       return false;
     }
 
@@ -2417,17 +2409,17 @@
       const identifier = document.getElementById('prov-login-identifier')?.value || '';
       const matched = findProviderByIdentifier(identifier);
       if (!matched) {
-        showToast('Account Not Found', 'No specialist profile matches this phone number or email.', 'warning');
+        showToast('Account Not Found', 'No specialist profile matches this WhatsApp number or email.', 'warning');
         return;
       }
       if (!matched.phone) {
-        showToast('Missing Phone Number', 'This specialist profile has no SMS phone configured.', 'warning');
+        showToast('Missing WhatsApp Number', 'This specialist profile has no WhatsApp number configured.', 'warning');
         return;
       }
 
       const hint = document.getElementById('prov-login-hint');
       try {
-        if (hint) hint.textContent = 'Dispatching SMS verification code via SMS gateway...';
+        if (hint) hint.textContent = 'Sending 6-digit 2FA code to your WhatsApp via webhook...';
         const challenge = await dispatchRealSmsOtp(matched.phone, 'provider_login');
         providerLoginChallenge = {
           providerId: matched.id,
@@ -2437,12 +2429,12 @@
           expiresAt: Date.now() + 10 * 60 * 1000
         };
         if (hint) {
-          hint.textContent = `A 6-digit SMS code was sent to your registered number ending in ${challenge.phoneE164.slice(-4)}.`;
+          hint.textContent = `A 6-digit code was sent to your WhatsApp ending in ${challenge.phoneE164.slice(-4)}.`;
         }
-        showToast('SMS Code Sent', `Check your mobile phone (${challenge.phoneE164.slice(0, 4)}••••${challenge.phoneE164.slice(-3)}) for the 6-digit code.`);
+        showToast('WhatsApp Code Sent', `Check WhatsApp (${challenge.phoneE164.slice(0, 4)}••••${challenge.phoneE164.slice(-3)}) for the 6-digit code.`);
       } catch (err) {
         if (hint) hint.textContent = err.message;
-        showToast('SMS Gateway Error', err.message, 'warning');
+        showToast('WhatsApp Webhook Error', err.message, 'warning');
       }
     }
 
@@ -2453,28 +2445,28 @@
       const matched = findProviderByIdentifier(identifier);
 
       if (!matched) {
-        showToast('Account Not Found', 'Check your registered phone number or email.', 'warning');
+        showToast('Account Not Found', 'Check your registered WhatsApp number or email.', 'warning');
         return;
       }
       if (!providerLoginChallenge.channel || providerLoginChallenge.providerId !== matched.id) {
-        showToast('Send SMS First', 'Click "Send SMS Code" to receive your 6-digit login code.', 'warning');
+        showToast('Send Code First', 'Click "Send WhatsApp Code" to receive your 6-digit login code.', 'warning');
         return;
       }
       if (Date.now() > providerLoginChallenge.expiresAt) {
-        showToast('Code Expired', 'Your SMS code expired. Request a new one.', 'warning');
+        showToast('Code Expired', 'Your WhatsApp code expired. Request a new one.', 'warning');
         return;
       }
 
       const isValid = await verifyRealSmsOtp(providerLoginChallenge, enteredOtp);
       if (!isValid) {
-        showToast('Invalid SMS Code', 'The 6-digit SMS code is incorrect.', 'warning');
+        showToast('Invalid Code', 'The 6-digit WhatsApp code is incorrect.', 'warning');
         return;
       }
 
       state.loggedInProviderId = matched.id;
       providerLoginChallenge = { providerId: null, phoneE164: '', channel: '', codeHash: '', expiresAt: 0 };
       saveState();
-      addLog('PROVIDER_LOGIN', `Specialist ${matched.name} authenticated via SMS MFA.`);
+      addLog('PROVIDER_LOGIN', `Specialist ${matched.name} authenticated via WhatsApp 2FA.`);
       renderProviderDashboard();
       showToast('Welcome Back!', `Signed in as ${matched.name}.`);
     }
@@ -2666,8 +2658,78 @@
       const hint = document.getElementById('ob-otp-hint');
       if (pill) {
         pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800';
-        pill.textContent = 'SMS Unverified';
+        pill.textContent = 'WhatsApp Unverified';
       }
+      if (otpRow) otpRow.classList.add('hidden');
+      if (otpInp) otpInp.value = '';
+      if (hint) hint.textContent = 'A 6-digit code is sent straight to your WhatsApp via webhook to block fake/spam listings.';
+    }
+
+    async function sendOnboardingSmsOtp() {
+      const phoneRaw = (document.getElementById('ob-phone')?.value || '').trim();
+      const phoneE164 = normalizePhoneE164(phoneRaw);
+      if (!/^\+[1-9]\d{7,14}$/.test(phoneE164)) {
+        showToast('Invalid WhatsApp Number', 'Enter a valid WhatsApp number with country code (e.g. +420 777 123 456).', 'warning');
+        return;
+      }
+      const now = Date.now();
+      if (now - onboardingSmsState.lastSentAt < 15000) {
+        showToast('Please Wait', 'Wait 15 seconds before requesting another WhatsApp code.', 'warning');
+        return;
+      }
+
+      const otpRow = document.getElementById('ob-otp-row');
+      const hint = document.getElementById('ob-otp-hint');
+      try {
+        if (hint) hint.textContent = `Sending 6-digit verification code to WhatsApp ${phoneE164}...`;
+        const challenge = await dispatchRealSmsOtp(phoneE164, 'provider_onboarding');
+        onboardingSmsState = {
+          phoneE164: challenge.phoneE164,
+          channel: challenge.channel,
+          codeHash: challenge.codeHash,
+          verified: false,
+          lastSentAt: now,
+          expiresAt: now + 10 * 60 * 1000
+        };
+        if (otpRow) otpRow.classList.remove('hidden');
+        if (hint) hint.textContent = `6-digit code sent via WhatsApp to ${challenge.phoneE164}. Enter it above.`;
+        showToast('WhatsApp Code Sent', `Check WhatsApp (${challenge.phoneE164}) for your 6-digit code.`);
+      } catch (err) {
+        if (hint) hint.textContent = err.message;
+        showToast('WhatsApp Webhook Error', err.message, 'warning');
+      }
+    }
+
+    async function verifyOnboardingSmsOtp() {
+      const currentPhoneE164 = normalizePhoneE164(document.getElementById('ob-phone')?.value || '');
+      const enteredCode = (document.getElementById('ob-otp-input')?.value || '').trim();
+
+      if (!onboardingSmsState.channel || currentPhoneE164 !== onboardingSmsState.phoneE164) {
+        showToast('Send Code First', 'Request a WhatsApp code for this number first.', 'warning');
+        return;
+      }
+      if (Date.now() > onboardingSmsState.expiresAt) {
+        showToast('Code Expired', 'WhatsApp code expired. Request a new code.', 'warning');
+        return;
+      }
+
+      const isValid = await verifyRealSmsOtp(onboardingSmsState, enteredCode);
+      if (!isValid) {
+        showToast('Incorrect Code', 'The 6-digit WhatsApp code does not match.', 'warning');
+        return;
+      }
+
+      onboardingSmsState.verified = true;
+      const pill = document.getElementById('mfa-status-pill');
+      const hint = document.getElementById('ob-otp-hint');
+      if (pill) {
+        pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800';
+        pill.textContent = '✓ WhatsApp Verified';
+      }
+      if (hint) hint.textContent = `WhatsApp ${currentPhoneE164} verified via webhook.`;
+      addLog('WHATSAPP_2FA_VERIFIED', `Verified WhatsApp ${currentPhoneE164} via webhook.`);
+      showToast('WhatsApp 2FA Verified!', 'Phone number confirmed.');
+    }
       if (otpRow) otpRow.classList.add('hidden');
       if (otpInp) otpInp.value = '';
       if (hint) hint.textContent = 'SMS verification prevents fake/spam listings and protects expats from scam accounts.';
