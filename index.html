@@ -51,17 +51,14 @@
             </div>
             <div>
               <span class="font-extrabold text-lg tracking-tight text-slate-900">Expat<span class="text-brand-600">Ease</span></span>
-              <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Live MVP</span>
+              <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Prague & Online</span>
             </div>
           </div>
 
-          <!-- Mobile Lang + Admin Lock + Reset -->
+          <!-- Mobile Lang + Admin Lock -->
           <div class="flex items-center gap-2 md:hidden">
             <button onclick="toggleLang()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-700" id="lang-btn-mobile">EN / CZ</button>
             <button onclick="openAdminUnlockModal()" id="admin-lock-btn-mobile" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-700" title="Admin Access">🔒</button>
-            <button onclick="confirmResetModal()" class="p-1.5 text-slate-500 hover:text-rose-600 rounded-lg border border-slate-200" title="Reset Demo Data">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            </button>
           </div>
         </div>
 
@@ -80,18 +77,14 @@
 
         <!-- Desktop Controls -->
         <div class="hidden md:flex items-center gap-2">
-          <span id="backend-status-pill" class="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-            ● Local Demo Mode
+          <span id="backend-status-pill" class="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+            ● SMS Gateway Ready
           </span>
           <button onclick="toggleLang()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs" id="lang-btn-desktop">
             EN / CZ
           </button>
           <button onclick="openAdminUnlockModal()" id="admin-lock-btn-desktop" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition flex items-center gap-1" title="Admin Access">
             🔒 <span id="admin-lock-label-desktop">Admin</span>
-          </button>
-          <button onclick="confirmResetModal()" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 transition flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            <span data-i18n="resetDemo">Reset Demo</span>
           </button>
         </div>
       </div>
@@ -295,11 +288,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Your Full Name</label>
-                <input type="text" id="am-name" required value="Alex Rivera" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+                <input type="text" id="am-name" required placeholder="Your full name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email for Calendar Invite</label>
-                <input type="email" id="am-email" required value="alex.expat@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+                <input type="email" id="am-email" required placeholder="you@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
               </div>
             </div>
 
@@ -380,18 +373,18 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">MFA SMS / Access Code</label>
-              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">MFA SMS Code</label>
+              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit SMS code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
             <div class="flex items-end">
               <button type="button" onclick="sendProviderLoginOtp()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
-                📲 Send Login Code
+                📲 Send SMS Code
               </button>
             </div>
           </div>
 
           <p id="prov-login-hint" class="text-[11px] text-slate-500">
-            Demo specialist login: <code class="bg-slate-100 px-1 rounded">petra@expatease.cz</code> or <code class="bg-slate-100 px-1 rounded">+420 777 100 001</code>
+            A 6-digit one-time verification code will be sent via SMS to your registered phone number.
           </p>
 
           <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition">
@@ -439,11 +432,11 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Production MVP Infrastructure</span>
-              <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800">Browser Demo Storage</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Production Infrastructure</span>
+              <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">SMS Gateway Active</span>
             </div>
-            <h2 class="text-base font-bold text-slate-900 mt-0.5">Connect Real Supabase Database & Make.com / n8n Webhook</h2>
-            <p class="text-xs text-slate-500">Paste your Supabase Project URL + Anon Key and/or Automation Webhook URL to persist bookings, leads, and providers live across devices and trigger real emails/Google Calendar events.</p>
+            <h2 class="text-base font-bold text-slate-900 mt-0.5">Live Database, SMS Gateway & Automation Webhook</h2>
+            <p class="text-xs text-slate-500">Configure Supabase (PostgreSQL + Phone SMS Auth) and your Make.com / n8n Webhook URL for live SMS OTP delivery, Google Calendar sync, and email notifications.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button onclick="syncFromSupabase(true)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
@@ -457,7 +450,7 @@
             </button>
           </div>
         </div>
-        <form onsubmit="saveIntegrationConfig(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100">
+        <form onsubmit="saveIntegrationConfig(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3 mt-4 pt-4 border-t border-slate-100">
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Supabase Project URL</label>
             <input type="url" id="cfg-supabase-url" placeholder="https://xyzcompany.supabase.co" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
@@ -467,8 +460,16 @@
             <input type="password" id="cfg-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n / Zapier Webhook URL</label>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL</label>
             <input type="url" id="cfg-webhook-url" placeholder="https://hook.eu2.make.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">SMS Gateway Mode</label>
+            <select id="cfg-sms-provider" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="auto">Auto (Supabase Auth + Webhook SMS)</option>
+              <option value="supabase">Supabase Phone Auth (Twilio/Vonage)</option>
+              <option value="webhook">Make.com / Twilio SMS Webhook</option>
+            </select>
           </div>
           <div class="flex items-end gap-2">
             <button type="submit" class="w-full py-2 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-xs transition">
@@ -543,7 +544,6 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Admin Passcode</label>
           <input type="password" id="admin-passcode-input" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
-          <p class="text-[11px] text-slate-400 mt-1">Demo passcode: <code class="bg-slate-100 px-1 rounded">EXPAT2026</code></p>
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" onclick="closeAdminUnlockModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
@@ -595,11 +595,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Your Name</label>
-            <input type="text" id="modal-expat-name" required value="Alex Rivera" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input type="text" id="modal-expat-name" required placeholder="Your full name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email (for .ics invite)</label>
-            <input type="email" id="modal-expat-email" required value="alex.expat@example.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input type="email" id="modal-expat-email" required placeholder="you@email.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
         </div>
 
@@ -807,21 +807,6 @@
     </div>
   </div>
 
-  <!-- Reset Confirmation Modal -->
-  <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 text-center space-y-4">
-      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl">↺</div>
-      <div>
-        <h3 class="text-base font-bold text-slate-900">Reset MVP Demo State?</h3>
-        <p class="text-xs text-slate-500 mt-1">This restores all default verified providers, bookings, and demand analytics.</p>
-      </div>
-      <div class="flex gap-2 justify-center">
-        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancel</button>
-        <button onclick="executeDemoReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Reset Everything</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
@@ -845,7 +830,8 @@
     const DEFAULT_MVP_CONFIG = {
       supabaseUrl: '',
       supabaseAnonKey: '',
-      webhookUrl: ''
+      webhookUrl: '',
+      smsProvider: 'auto'
     };
 
     const CONFIG_STORAGE_KEY = 'expatease_mvp_config_v1';
@@ -857,11 +843,184 @@
         return {
           supabaseUrl: saved.supabaseUrl || DEFAULT_MVP_CONFIG.supabaseUrl,
           supabaseAnonKey: saved.supabaseAnonKey || DEFAULT_MVP_CONFIG.supabaseAnonKey,
-          webhookUrl: saved.webhookUrl || DEFAULT_MVP_CONFIG.webhookUrl
+          webhookUrl: saved.webhookUrl || DEFAULT_MVP_CONFIG.webhookUrl,
+          smsProvider: saved.smsProvider || DEFAULT_MVP_CONFIG.smsProvider
         };
       } catch (e) {
         return { ...DEFAULT_MVP_CONFIG };
       }
+    }
+
+    let integrationConfig = loadIntegrationConfig();
+
+    function initBackendClients() {
+      const urlInput = document.getElementById('cfg-supabase-url');
+      const keyInput = document.getElementById('cfg-supabase-key');
+      const hookInput = document.getElementById('cfg-webhook-url');
+      const smsInput = document.getElementById('cfg-sms-provider');
+      if (urlInput) urlInput.value = integrationConfig.supabaseUrl || '';
+      if (keyInput) keyInput.value = integrationConfig.supabaseAnonKey || '';
+      if (hookInput) hookInput.value = integrationConfig.webhookUrl || '';
+      if (smsInput) smsInput.value = integrationConfig.smsProvider || 'auto';
+
+      if (integrationConfig.supabaseUrl && integrationConfig.supabaseAnonKey && window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(integrationConfig.supabaseUrl, integrationConfig.supabaseAnonKey);
+        } catch (err) {
+          supabaseClient = null;
+        }
+      } else {
+        supabaseClient = null;
+      }
+      updateBackendStatusUI();
+    }
+
+    function updateBackendStatusUI() {
+      const pill = document.getElementById('backend-status-pill');
+      const badge = document.getElementById('infra-mode-badge');
+      const hasSupa = Boolean(supabaseClient);
+      const hasHook = Boolean(integrationConfig.webhookUrl);
+
+      if (hasSupa && hasHook) {
+        if (pill) {
+          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          pill.textContent = '● Live DB + SMS Gateway';
+        }
+        if (badge) {
+          badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800';
+          badge.textContent = 'Live Supabase + SMS Gateway Active';
+        }
+      } else if (hasSupa || hasHook) {
+        if (pill) {
+          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
+          pill.textContent = hasSupa ? '● Supabase + SMS Auth' : '● SMS Webhook Gateway';
+        }
+        if (badge) {
+          badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-100 text-indigo-800';
+          badge.textContent = hasSupa ? 'Supabase SMS Connected' : 'SMS Webhook Connected';
+        }
+      } else {
+        if (pill) {
+          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+          pill.textContent = '● Configure SMS Gateway';
+        }
+        if (badge) {
+          badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800';
+          badge.textContent = 'Awaiting Gateway Credentials';
+        }
+      }
+    }
+
+    async function saveIntegrationConfig(event) {
+      event.preventDefault();
+      const supabaseUrl = document.getElementById('cfg-supabase-url').value.trim();
+      const supabaseAnonKey = document.getElementById('cfg-supabase-key').value.trim();
+      const webhookUrl = document.getElementById('cfg-webhook-url').value.trim();
+      const smsProvider = document.getElementById('cfg-sms-provider')?.value || 'auto';
+
+      integrationConfig = { supabaseUrl, supabaseAnonKey, webhookUrl, smsProvider };
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(integrationConfig));
+      initBackendClients();
+      addLog('INFRA_CONFIG', `Updated live settings (Supabase: ${supabaseUrl ? 'ON' : 'OFF'}, Webhook/SMS: ${webhookUrl ? 'ON' : 'OFF'}, SMS Mode: ${smsProvider}).`);
+      showToast('Configuration Saved', 'Live database and SMS gateway updated.');
+      if (supabaseClient) {
+        await syncFromSupabase(true);
+      }
+    }
+
+    // ==================== PRODUCTION SMS GATEWAY DISPATCH & VERIFY ====================
+    function normalizePhoneE164(rawPhone) {
+      const cleaned = (rawPhone || '').trim().replace(/[^\d+]/g, '');
+      if (!cleaned) return '';
+      if (cleaned.startsWith('+')) return cleaned;
+      if (cleaned.startsWith('00')) return '+' + cleaned.slice(2);
+      if (cleaned.length === 9) return '+420' + cleaned;
+      return '+' + cleaned;
+    }
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function dispatchRealSmsOtp(rawPhone, purpose = 'provider_verification') {
+      const phoneE164 = normalizePhoneE164(rawPhone);
+      if (!/^\+[1-9]\d{7,14}$/.test(phoneE164)) {
+        throw new Error('Enter a valid international mobile number (e.g. +420 777 123 456).');
+      }
+
+      const mode = integrationConfig.smsProvider || 'auto';
+
+      // 1. Primary: Supabase Phone Auth (Twilio / Vonage / MessageBird configured in Supabase)
+      if ((mode === 'supabase' || mode === 'auto') && supabaseClient) {
+        const { error } = await supabaseClient.auth.signInWithOtp({
+          phone: phoneE164,
+          options: { channel: 'sms', shouldCreateUser: true }
+        });
+        if (!error) {
+          addLog('SMS_GATEWAY', `Dispatched live SMS OTP via Supabase Phone Auth to ${phoneE164} (${purpose}).`);
+          return { channel: 'supabase', phoneE164, codeHash: '' };
+        }
+        if (mode === 'supabase') {
+          throw new Error(`Supabase SMS Gateway error: ${error.message}`);
+        }
+      }
+
+      // 2. Secondary: Make.com / n8n / Twilio SMS Webhook
+      if ((mode === 'webhook' || mode === 'auto') && integrationConfig.webhookUrl) {
+        const array = new Uint32Array(1);
+        crypto.getRandomValues(array);
+        const otpCode = String(100000 + (array[0] % 900000));
+        const codeHash = await sha256Hex(`${phoneE164}:${otpCode}`);
+
+        const res = await fetch(integrationConfig.webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event: 'SEND_SMS_OTP',
+            timestamp: new Date().toISOString(),
+            source: 'ExpatEase-Production',
+            sms: {
+              to: phoneE164,
+              code: otpCode,
+              purpose,
+              message: `ExpatEase verification code: ${otpCode}. Valid for 10 minutes.`
+            }
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`SMS Webhook responded with HTTP ${res.status}`);
+        }
+
+        addLog('SMS_GATEWAY', `Dispatched live SMS OTP via SMS Gateway Webhook to ${phoneE164}.`);
+        return { channel: 'webhook', phoneE164, codeHash };
+      }
+
+      throw new Error('SMS Gateway is not connected yet. Configure Supabase Phone Auth or an SMS Webhook URL in Admin settings.');
+    }
+
+    async function verifyRealSmsOtp(challenge, enteredCode) {
+      const cleanCode = (enteredCode || '').trim();
+      if (!/^\d{6}$/.test(cleanCode)) return false;
+
+      if (challenge.channel === 'supabase' && supabaseClient) {
+        const { data, error } = await supabaseClient.auth.verifyOtp({
+          phone: challenge.phoneE164,
+          token: cleanCode,
+          type: 'sms'
+        });
+        return !error && Boolean(data?.session || data?.user);
+      }
+
+      if (challenge.channel === 'webhook' && challenge.codeHash) {
+        const candidateHash = await sha256Hex(`${challenge.phoneE164}:${cleanCode}`);
+        return candidateHash === challenge.codeHash;
+      }
+
+      return false;
+    }
     }
 
     let integrationConfig = loadIntegrationConfig();
@@ -1191,7 +1350,6 @@
         roleExpat: 'Expat Client',
         roleProvider: 'Provider Portal',
         roleAdmin: 'Admin & Demand',
-        resetDemo: 'Reset Demo',
         heroBadge: 'Zero-Friction Booking • Real-Time Calendar Sync',
         heroTitle: 'Verified Expat Services, Booked in 30 Seconds.',
         heroSubtitle: 'Immigration lawyers, tax advisors, English-speaking cleaners, handymen, translators, childcare & movers. Live availability, upfront EUR pricing, and instant calendar invites.',
@@ -1212,7 +1370,6 @@
         roleExpat: 'Klient (Expat)',
         roleProvider: 'Portál poskytovatele',
         roleAdmin: 'Admin & Poptávka',
-        resetDemo: 'Resetovat demo',
         heroBadge: 'Rezervace bez čekání • Synchronizace kalendáře',
         heroTitle: 'Ověřené služby pro expaty, rezervované za 30 sekund.',
         heroSubtitle: 'Imigrační právníci, daňoví poradci, úklid, hodinový manžel, tlumočníci, hlídání dětí i stěhování. Okamžitá dostupnost a pevné ceny.',
@@ -1241,9 +1398,9 @@
         loggedInProviderId: null,
         viewerEmail: '',
         metrics: {
-          searches: 84,
-          autoMatchAttempts: 24,
-          unmetDemandCount: 5
+          searches: 0,
+          autoMatchAttempts: 0,
+          unmetDemandCount: 0
         },
         providers: [
           {
@@ -1445,68 +1602,15 @@
             busyBlocks: [
               { date: UPCOMING_DATES[1].iso, time: '13:00', reason: 'Google Calendar: Private Session' }
             ]
-          },
-          {
-            id: 'prov-10',
-            name: 'Mgr. David Horák',
-            email: 'david@expatease.cz',
-            phone: '+420 777 100 010',
-            category: 'lawyer',
-            specialty: 'Real Estate Lease Review & Company Formation (s.r.o.)',
-            languages: ['English'],
-            rateEur: 75,
-            mode: 'Prague In-Person',
-            rating: 4.88,
-            reviewsCount: 29,
-            verified: false,
-            active: true,
-            gcalConnected: true,
-            bufferMins: 30,
-            badge: 'Pending Admin Verification',
-            bio: 'Protects expats from unfair apartment lease clauses and handles fast Czech s.r.o. incorporation.',
-            busyBlocks: []
           }
         ],
-        bookings: [
-          {
-            id: 'BK-8492',
-            providerId: 'prov-1',
-            date: UPCOMING_DATES[0].iso,
-            time: '13:00',
-            durationHours: 1,
-            expatName: 'Alex Rivera',
-            expatEmail: 'alex.expat@example.com',
-            notes: 'Employee Card renewal & biometric appointment prep',
-            intakeSummary: 'Visa / Residency / Employee Card',
-            rateEur: 85,
-            status: 'confirmed',
-            matchType: 'Direct Booking',
-            createdAt: '2 hours ago'
-          }
-        ],
-        demandLeads: [
-          {
-            id: 'LEAD-104',
-            category: 'cleaning',
-            customService: 'Same-day deep apartment cleaning (3+kk)',
-            language: 'English',
-            date: UPCOMING_DATES[0].iso,
-            time: '13:00',
-            expatEmail: 'hannah.uk@example.com',
-            notes: 'Need deep clean before landlord inspection in Prague 2',
-            timestamp: '14 mins ago'
-          }
-        ],
+        bookings: [],
+        demandLeads: [],
         logs: [
           {
-            time: '09:42:10',
-            type: 'GCAL_SYNC',
-            msg: '2-Way Google Calendar Sync active across 9 verified specialists (30m buffer enforced).'
-          },
-          {
-            time: '09:15:04',
-            type: 'BOOKING_CONFIRMED',
-            msg: 'Booking BK-8492 auto-confirmed for JUDr. Petra Nováková. Calendar .ics invite sent.'
+            time: new Date().toTimeString().split(' ')[0],
+            type: 'SYSTEM_LIVE',
+            msg: 'Production booking engine initialized with SMS MFA verification and 2-Way Google Calendar sync.'
           }
         ]
       };
@@ -2364,7 +2468,10 @@
     // ==================== PROVIDER AUTH & PRIVATE DASHBOARD ====================
     let providerLoginChallenge = {
       providerId: null,
-      code: ''
+      phoneE164: '',
+      channel: '',
+      codeHash: '',
+      expiresAt: 0
     };
 
     function findProviderByIdentifier(rawIdentifier) {
@@ -2381,25 +2488,40 @@
       }) || null;
     }
 
-    function sendProviderLoginOtp() {
+    async function sendProviderLoginOtp() {
       const identifier = document.getElementById('prov-login-identifier')?.value || '';
       const matched = findProviderByIdentifier(identifier);
       if (!matched) {
         showToast('Account Not Found', 'No specialist profile matches this phone number or email.', 'warning');
         return;
       }
-
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      providerLoginChallenge = { providerId: matched.id, code };
-      const hint = document.getElementById('prov-login-hint');
-      if (hint) {
-        hint.innerHTML = `MFA verification code sent to <strong>${matched.name}</strong>: <code class="bg-slate-200 px-1.5 py-0.5 rounded font-bold">${code}</code>`;
+      if (!matched.phone) {
+        showToast('Missing Phone Number', 'This specialist profile has no SMS phone configured.', 'warning');
+        return;
       }
-      addLog('PROVIDER_MFA_SENT', `Sent login OTP to specialist ${matched.name}.`);
-      showToast('Login Code Sent', `Enter ${code} to open ${matched.name}'s private workspace.`);
+
+      const hint = document.getElementById('prov-login-hint');
+      try {
+        if (hint) hint.textContent = 'Dispatching SMS verification code via SMS gateway...';
+        const challenge = await dispatchRealSmsOtp(matched.phone, 'provider_login');
+        providerLoginChallenge = {
+          providerId: matched.id,
+          phoneE164: challenge.phoneE164,
+          channel: challenge.channel,
+          codeHash: challenge.codeHash,
+          expiresAt: Date.now() + 10 * 60 * 1000
+        };
+        if (hint) {
+          hint.textContent = `A 6-digit SMS code was sent to your registered number ending in ${challenge.phoneE164.slice(-4)}.`;
+        }
+        showToast('SMS Code Sent', `Check your mobile phone (${challenge.phoneE164.slice(0, 4)}••••${challenge.phoneE164.slice(-3)}) for the 6-digit code.`);
+      } catch (err) {
+        if (hint) hint.textContent = err.message;
+        showToast('SMS Gateway Error', err.message, 'warning');
+      }
     }
 
-    function handleProviderLoginSubmit(event) {
+    async function handleProviderLoginSubmit(event) {
       event.preventDefault();
       const identifier = document.getElementById('prov-login-identifier')?.value || '';
       const enteredOtp = (document.getElementById('prov-login-otp')?.value || '').trim();
@@ -2409,19 +2531,25 @@
         showToast('Account Not Found', 'Check your registered phone number or email.', 'warning');
         return;
       }
-      if (!providerLoginChallenge.code || providerLoginChallenge.providerId !== matched.id) {
-        showToast('Send Code First', 'Click "Send Login Code" to receive your 6-digit MFA code.', 'warning');
+      if (!providerLoginChallenge.channel || providerLoginChallenge.providerId !== matched.id) {
+        showToast('Send SMS First', 'Click "Send SMS Code" to receive your 6-digit login code.', 'warning');
         return;
       }
-      if (enteredOtp !== providerLoginChallenge.code) {
-        showToast('Invalid Code', 'The 6-digit login code is incorrect.', 'warning');
+      if (Date.now() > providerLoginChallenge.expiresAt) {
+        showToast('Code Expired', 'Your SMS code expired. Request a new one.', 'warning');
+        return;
+      }
+
+      const isValid = await verifyRealSmsOtp(providerLoginChallenge, enteredOtp);
+      if (!isValid) {
+        showToast('Invalid SMS Code', 'The 6-digit SMS code is incorrect.', 'warning');
         return;
       }
 
       state.loggedInProviderId = matched.id;
-      providerLoginChallenge = { providerId: null, code: '' };
+      providerLoginChallenge = { providerId: null, phoneE164: '', channel: '', codeHash: '', expiresAt: 0 };
       saveState();
-      addLog('PROVIDER_LOGIN', `Specialist ${matched.name} signed in to private workspace.`);
+      addLog('PROVIDER_LOGIN', `Specialist ${matched.name} authenticated via SMS MFA.`);
       renderProviderDashboard();
       showToast('Welcome Back!', `Signed in as ${matched.name}.`);
     }
@@ -2597,14 +2725,16 @@
 
     // ==================== PROVIDER ONBOARDING (ANTI-SPAM + MFA SMS) ====================
     let onboardingSmsState = {
-      phone: '',
-      code: '',
+      phoneE164: '',
+      channel: '',
+      codeHash: '',
       verified: false,
-      lastSentAt: 0
+      lastSentAt: 0,
+      expiresAt: 0
     };
 
     function resetOnboardingSmsState() {
-      onboardingSmsState = { phone: '', code: '', verified: false, lastSentAt: 0 };
+      onboardingSmsState = { phoneE164: '', channel: '', codeHash: '', verified: false, lastSentAt: 0, expiresAt: 0 };
       const pill = document.getElementById('mfa-status-pill');
       const otpRow = document.getElementById('ob-otp-row');
       const otpInp = document.getElementById('ob-otp-input');
@@ -2618,44 +2748,56 @@
       if (hint) hint.textContent = 'SMS verification prevents fake/spam listings and protects expats from scam accounts.';
     }
 
-    function sendOnboardingSmsOtp() {
+    async function sendOnboardingSmsOtp() {
       const phoneRaw = (document.getElementById('ob-phone')?.value || '').trim();
-      const digitsOnly = phoneRaw.replace(/\D/g, '');
-      if (digitsOnly.length < 7) {
+      const phoneE164 = normalizePhoneE164(phoneRaw);
+      if (!/^\+[1-9]\d{7,14}$/.test(phoneE164)) {
         showToast('Invalid Phone Number', 'Enter a valid mobile number with country code (e.g. +420 777 123 456).', 'warning');
         return;
       }
       const now = Date.now();
-      if (now - onboardingSmsState.lastSentAt < 5000) {
-        showToast('Please Wait', 'Wait a few seconds before requesting another SMS code.', 'warning');
+      if (now - onboardingSmsState.lastSentAt < 15000) {
+        showToast('Please Wait', 'Wait 15 seconds before requesting another SMS code.', 'warning');
         return;
       }
-
-      const generatedCode = String(Math.floor(100000 + Math.random() * 900000));
-      onboardingSmsState = {
-        phone: phoneRaw,
-        code: generatedCode,
-        verified: false,
-        lastSentAt: now
-      };
 
       const otpRow = document.getElementById('ob-otp-row');
       const hint = document.getElementById('ob-otp-hint');
-      if (otpRow) otpRow.classList.remove('hidden');
-      if (hint) hint.innerHTML = `Demo SMS dispatched to <strong>${phoneRaw}</strong>. Verification code: <code class="bg-slate-200 px-1.5 py-0.5 rounded font-bold">${generatedCode}</code>`;
-      addLog('MFA_SMS_SENT', `Dispatched 6-digit MFA SMS verification code to ${phoneRaw}.`);
-      showToast('SMS Code Sent', `Enter code ${generatedCode} to complete MFA check.`);
+      try {
+        if (hint) hint.textContent = `Sending 6-digit verification SMS to ${phoneE164}...`;
+        const challenge = await dispatchRealSmsOtp(phoneE164, 'provider_onboarding');
+        onboardingSmsState = {
+          phoneE164: challenge.phoneE164,
+          channel: challenge.channel,
+          codeHash: challenge.codeHash,
+          verified: false,
+          lastSentAt: now,
+          expiresAt: now + 10 * 60 * 1000
+        };
+        if (otpRow) otpRow.classList.remove('hidden');
+        if (hint) hint.textContent = `6-digit verification code sent via SMS to ${challenge.phoneE164}. Enter it above.`;
+        showToast('SMS Code Sent', `Check your mobile phone (${challenge.phoneE164}) for the 6-digit code.`);
+      } catch (err) {
+        if (hint) hint.textContent = err.message;
+        showToast('SMS Gateway Error', err.message, 'warning');
+      }
     }
 
-    function verifyOnboardingSmsOtp() {
-      const currentPhone = (document.getElementById('ob-phone')?.value || '').trim();
+    async function verifyOnboardingSmsOtp() {
+      const currentPhoneE164 = normalizePhoneE164(document.getElementById('ob-phone')?.value || '');
       const enteredCode = (document.getElementById('ob-otp-input')?.value || '').trim();
 
-      if (!onboardingSmsState.code || currentPhone !== onboardingSmsState.phone) {
-        showToast('Send Code First', 'Request an SMS code for this phone number first.', 'warning');
+      if (!onboardingSmsState.channel || currentPhoneE164 !== onboardingSmsState.phoneE164) {
+        showToast('Send SMS First', 'Request an SMS code for this phone number first.', 'warning');
         return;
       }
-      if (enteredCode !== onboardingSmsState.code) {
+      if (Date.now() > onboardingSmsState.expiresAt) {
+        showToast('Code Expired', 'SMS code expired. Request a new code.', 'warning');
+        return;
+      }
+
+      const isValid = await verifyRealSmsOtp(onboardingSmsState, enteredCode);
+      if (!isValid) {
         showToast('Incorrect SMS Code', 'The 6-digit code does not match.', 'warning');
         return;
       }
@@ -2667,8 +2809,8 @@
         pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800';
         pill.textContent = '✓ SMS Verified';
       }
-      if (hint) hint.textContent = `Phone ${currentPhone} verified via MFA SMS.`;
-      addLog('MFA_SMS_VERIFIED', `Verified phone ${currentPhone} for provider onboarding.`);
+      if (hint) hint.textContent = `Phone ${currentPhoneE164} verified via SMS gateway.`;
+      addLog('MFA_SMS_VERIFIED', `Verified phone ${currentPhoneE164} via SMS gateway.`);
       showToast('SMS MFA Verified!', 'Phone number confirmed.');
     }
 
@@ -2739,7 +2881,8 @@
       }
 
       // 4. MFA SMS verification required
-      if (!onboardingSmsState.verified || onboardingSmsState.phone !== phone) {
+      const normalizedPhone = normalizePhoneE164(phone);
+      if (!onboardingSmsState.verified || onboardingSmsState.phoneE164 !== normalizedPhone) {
         showToast('SMS MFA Required', 'Please send and verify the 6-digit SMS code before submitting.', 'warning');
         return;
       }
@@ -2961,35 +3104,6 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
-    }
-
-    // ==================== RESET DEMO ====================
-    function confirmResetModal() {
-      const modal = document.getElementById('reset-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-    }
-
-    function closeResetModal() {
-      const modal = document.getElementById('reset-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function executeDemoReset() {
-      localStorage.removeItem('expatease_mvp_state_v1');
-      localStorage.removeItem('expatease_ob_timestamps');
-      state = getInitialState();
-      saveState();
-      closeResetModal();
-      switchRole('expat');
-      setExpatTab('browse');
-      renderAll();
-      showToast('Demo Reset', 'Application state restored to clean defaults.');
     }
 
     // ==================== MASTER RENDER ====================
