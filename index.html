@@ -356,28 +356,79 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: SERVICE PROVIDER ==================== -->
+    <!-- ==================== VIEW 2: SERVICE PROVIDER (PRIVATE LOGIN) ==================== -->
     <section id="view-provider" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Supply-Side Workspace</span>
-          <h1 class="text-2xl font-bold text-slate-900 mt-0.5">Provider Calendar & Availability Control</h1>
-          <p class="text-sm text-slate-500">Simulate real-time Google Calendar sync, toggle instant-book availability, or add new specialists.</p>
+      <!-- Provider Login Gate (Shown until logged in as a specific provider) -->
+      <div id="provider-login-gate" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center text-xl">💼</div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Private Specialist Workspace</span>
+            <h1 class="text-lg font-bold text-slate-900">Provider Portal Sign In</h1>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Sign in with your registered mobile phone number or email to manage <strong>only your own</strong> profile, live Google Calendar slots, and client bookings.
+        </p>
+
+        <form onsubmit="handleProviderLoginSubmit(event)" class="space-y-4">
           <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400">Managing Profile</label>
-            <select id="provider-selector" onchange="renderProviderDashboard()" class="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Registered Phone or Email</label>
+            <input type="text" id="prov-login-identifier" required placeholder="e.g. +420 777 100 001 or petra@expatease.cz" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
           </div>
-          <button onclick="openOnboardingModal()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition">
-            + Add New Service Provider
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">MFA SMS / Access Code</label>
+              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="sendProviderLoginOtp()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
+                📲 Send Login Code
+              </button>
+            </div>
+          </div>
+
+          <p id="prov-login-hint" class="text-[11px] text-slate-500">
+            Demo specialist login: <code class="bg-slate-100 px-1 rounded">petra@expatease.cz</code> or <code class="bg-slate-100 px-1 rounded">+420 777 100 001</code>
+          </p>
+
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition">
+            Sign In to My Provider Dashboard
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span class="text-slate-500">Not listed as a specialist yet?</span>
+          <button type="button" onclick="openOnboardingModal()" class="font-semibold text-brand-600 hover:text-brand-700">
+            + Apply as Provider
           </button>
         </div>
       </div>
 
-      <div id="provider-dashboard-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Rendered by JS -->
+      <!-- Authenticated Provider Header + Own Data Dashboard -->
+      <div id="provider-authenticated-workspace" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Authenticated Provider Session</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Private Data Only</span>
+            </div>
+            <h1 id="auth-provider-heading" class="text-2xl font-bold text-slate-900 mt-0.5">My Calendar & Availability</h1>
+            <p class="text-sm text-slate-500">Only your own schedule, profile status, and client appointments are visible here.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="logoutProvider()" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold transition">
+              🚪 Sign Out
+            </button>
+          </div>
+        </div>
+
+        <div id="provider-dashboard-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS strictly for loggedInProviderId -->
+        </div>
       </div>
     </section>
 
@@ -667,13 +718,19 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Service Delivery Mode</label>
-          <select id="ob-mode" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
-            <option value="Home / On-Site Visit">At Client's Home / On-Site (Prague)</option>
-            <option value="Prague In-Person">Prague Office / In-Person</option>
-            <option value="Online Video">Online Video</option>
-          </select>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Service Delivery Mode</label>
+            <select id="ob-mode" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              <option value="Home / On-Site Visit">At Client's Home / On-Site (Prague)</option>
+              <option value="Prague In-Person">Prague Office / In-Person</option>
+              <option value="Online Video">Online Video</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Portal Login Email</label>
+            <input type="email" id="ob-email" required placeholder="you@domain.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
         </div>
 
         <div>
@@ -785,7 +842,6 @@
 
   <script>
     // ==================== PRODUCTION BACKEND & WEBHOOK CONFIG ====================
-    // Fill in your Supabase & Make.com/n8n URLs here before deploying publicly so all users share live data:
     const DEFAULT_MVP_CONFIG = {
       supabaseUrl: '',
       supabaseAnonKey: '',
@@ -941,6 +997,8 @@
           state.providers = provRes.data.map(row => ({
             id: row.id,
             name: row.name,
+            email: row.email || '',
+            phone: row.phone || '',
             category: row.category,
             specialty: row.specialty || '',
             subTags: row.sub_tags || [],
@@ -1180,6 +1238,7 @@
         expatTab: 'browse',
         isAdminAuthenticated: false,
         adminPasscode: 'EXPAT2026',
+        loggedInProviderId: null,
         viewerEmail: '',
         metrics: {
           searches: 84,
@@ -1190,6 +1249,8 @@
           {
             id: 'prov-1',
             name: 'JUDr. Petra Nováková',
+            email: 'petra@expatease.cz',
+            phone: '+420 777 100 001',
             category: 'lawyer',
             specialty: 'Employee Cards, Blue Cards & Citizenship',
             languages: ['English', 'German'],
@@ -1211,6 +1272,8 @@
           {
             id: 'prov-2',
             name: 'Ing. Martin Kovář, CPA',
+            email: 'martin@expatease.cz',
+            phone: '+420 777 100 002',
             category: 'accountant',
             specialty: 'Živnostenský list, Flat-Rate Tax & VAT',
             languages: ['English', 'Spanish'],
@@ -1231,6 +1294,8 @@
           {
             id: 'prov-3',
             name: 'CleanPrague Home & Eco Care',
+            email: 'clean@expatease.cz',
+            phone: '+420 777 100 003',
             category: 'cleaning',
             specialty: 'Deep Apartment Cleaning, Move-Out & Eco Care',
             subTags: ['Standard Apartment Cleaning', 'Deep Cleaning & Move-Out', 'Window & Balcony Washing', 'Office & Studio Cleaning'],
@@ -1252,6 +1317,8 @@
           {
             id: 'prov-4',
             name: 'Tomáš Veselý — FixIt Handyman',
+            email: 'tomas@expatease.cz',
+            phone: '+420 777 100 004',
             category: 'handyman',
             specialty: 'IKEA Assembly, Mounting, Plumbing & Electrical',
             languages: ['English', 'German'],
@@ -1272,6 +1339,8 @@
           {
             id: 'prov-5',
             name: 'Elena Rostova',
+            email: 'elena@expatease.cz',
+            phone: '+420 777 100 005',
             category: 'translator',
             specialty: 'Certified Court Interpreter & Police/Hospital Escort',
             languages: ['English', 'Ukrainian', 'French'],
@@ -1292,6 +1361,8 @@
           {
             id: 'prov-6',
             name: 'Clara Lindqvist',
+            email: 'clara@expatease.cz',
+            phone: '+420 777 100 006',
             category: 'childcare',
             specialty: 'Bilingual Nanny, Hotel Sitting & School Pickups',
             languages: ['English', 'German', 'French'],
@@ -1310,6 +1381,8 @@
           {
             id: 'prov-7',
             name: 'PragueMove Van & Relocation',
+            email: 'move@expatease.cz',
+            phone: '+420 777 100 007',
             category: 'relocation',
             specialty: 'Apartment Moving, Airport Pickup & Furniture Haul',
             languages: ['English', 'Spanish'],
@@ -1330,6 +1403,8 @@
           {
             id: 'prov-8',
             name: 'Mgr. Lukáš Dvořák — CzechPro',
+            email: 'lukas@expatease.cz',
+            phone: '+420 777 100 008',
             category: 'czech_courses',
             specialty: 'Permanent Residency A2/B1 Exam & Survival Czech',
             subTags: ['Survival Czech for Beginners', 'Permanent Residency Exam (A2/B1)', '1-on-1 Conversational Czech', 'Business & Medical Czech'],
@@ -1351,6 +1426,8 @@
           {
             id: 'prov-9',
             name: 'PhDr. Sofia Benitez',
+            email: 'sofia@expatease.cz',
+            phone: '+420 777 100 009',
             category: 'psychologist',
             specialty: 'Expat Relocation Stress, Anxiety & Couples Therapy',
             subTags: ['Expat Relocation & Burnout Therapy', 'Anxiety & Stress Counseling (CBT)', 'Couples & Family Therapy'],
@@ -1372,6 +1449,8 @@
           {
             id: 'prov-10',
             name: 'Mgr. David Horák',
+            email: 'david@expatease.cz',
+            phone: '+420 777 100 010',
             category: 'lawyer',
             specialty: 'Real Estate Lease Review & Company Formation (s.r.o.)',
             languages: ['English'],
@@ -2282,21 +2361,105 @@
       showToast('Booking Cancelled', 'Slot released back to live marketplace availability.', 'info');
     }
 
-    // ==================== PROVIDER DASHBOARD ====================
-    function renderProviderDashboard() {
-      const selector = document.getElementById('provider-selector');
-      if (!selector) return;
+    // ==================== PROVIDER AUTH & PRIVATE DASHBOARD ====================
+    let providerLoginChallenge = {
+      providerId: null,
+      code: ''
+    };
 
-      const currentVal = selector.value;
-      selector.innerHTML = state.providers.map(p => `<option value="${p.id}">${p.name} (${CATEGORY_META[p.category]?.label || p.category})</option>`).join('');
-      if (currentVal && state.providers.some(p => p.id === currentVal)) {
-        selector.value = currentVal;
+    function findProviderByIdentifier(rawIdentifier) {
+      const clean = (rawIdentifier || '').trim().toLowerCase();
+      const digits = clean.replace(/\D/g, '');
+      if (!clean) return null;
+
+      return state.providers.find(p => {
+        const pEmail = (p.email || '').trim().toLowerCase();
+        const pPhoneDigits = (p.phone || '').replace(/\D/g, '');
+        if (pEmail && pEmail === clean) return true;
+        if (digits.length >= 7 && pPhoneDigits && pPhoneDigits === digits) return true;
+        return false;
+      }) || null;
+    }
+
+    function sendProviderLoginOtp() {
+      const identifier = document.getElementById('prov-login-identifier')?.value || '';
+      const matched = findProviderByIdentifier(identifier);
+      if (!matched) {
+        showToast('Account Not Found', 'No specialist profile matches this phone number or email.', 'warning');
+        return;
       }
 
-      const provider = state.providers.find(p => p.id === selector.value) || state.providers[0];
-      if (!provider) return;
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      providerLoginChallenge = { providerId: matched.id, code };
+      const hint = document.getElementById('prov-login-hint');
+      if (hint) {
+        hint.innerHTML = `MFA verification code sent to <strong>${matched.name}</strong>: <code class="bg-slate-200 px-1.5 py-0.5 rounded font-bold">${code}</code>`;
+      }
+      addLog('PROVIDER_MFA_SENT', `Sent login OTP to specialist ${matched.name}.`);
+      showToast('Login Code Sent', `Enter ${code} to open ${matched.name}'s private workspace.`);
+    }
 
+    function handleProviderLoginSubmit(event) {
+      event.preventDefault();
+      const identifier = document.getElementById('prov-login-identifier')?.value || '';
+      const enteredOtp = (document.getElementById('prov-login-otp')?.value || '').trim();
+      const matched = findProviderByIdentifier(identifier);
+
+      if (!matched) {
+        showToast('Account Not Found', 'Check your registered phone number or email.', 'warning');
+        return;
+      }
+      if (!providerLoginChallenge.code || providerLoginChallenge.providerId !== matched.id) {
+        showToast('Send Code First', 'Click "Send Login Code" to receive your 6-digit MFA code.', 'warning');
+        return;
+      }
+      if (enteredOtp !== providerLoginChallenge.code) {
+        showToast('Invalid Code', 'The 6-digit login code is incorrect.', 'warning');
+        return;
+      }
+
+      state.loggedInProviderId = matched.id;
+      providerLoginChallenge = { providerId: null, code: '' };
+      saveState();
+      addLog('PROVIDER_LOGIN', `Specialist ${matched.name} signed in to private workspace.`);
+      renderProviderDashboard();
+      showToast('Welcome Back!', `Signed in as ${matched.name}.`);
+    }
+
+    function logoutProvider() {
+      const prev = state.providers.find(p => p.id === state.loggedInProviderId);
+      state.loggedInProviderId = null;
+      providerLoginChallenge = { providerId: null, code: '' };
+      saveState();
+      if (prev) addLog('PROVIDER_LOGOUT', `Specialist ${prev.name} signed out.`);
+      renderProviderDashboard();
+      showToast('Signed Out', 'Provider workspace locked.', 'info');
+    }
+
+    function renderProviderDashboard() {
+      const gateEl = document.getElementById('provider-login-gate');
+      const authedEl = document.getElementById('provider-authenticated-workspace');
       const container = document.getElementById('provider-dashboard-content');
+      if (!gateEl || !authedEl || !container) return;
+
+      const provider = state.loggedInProviderId
+        ? state.providers.find(p => p.id === state.loggedInProviderId)
+        : null;
+
+      if (!provider) {
+        gateEl.classList.remove('hidden');
+        authedEl.classList.add('hidden');
+        return;
+      }
+
+      gateEl.classList.add('hidden');
+      authedEl.classList.remove('hidden');
+
+      const headingEl = document.getElementById('auth-provider-heading');
+      if (headingEl) {
+        headingEl.textContent = `${provider.name} — My Calendar & Bookings`;
+      }
+
       const todayIso = UPCOMING_DATES[0].iso;
       const confirmedBookings = state.bookings.filter(b => b.providerId === provider.id && b.status === 'confirmed');
 
@@ -2332,7 +2495,7 @@
       }).join('');
 
       container.innerHTML = `
-        <!-- Left Col: Profile & Sync Status -->
+        <!-- Left Col: Own Profile & Sync Status -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-1 rounded-full text-xs font-bold ${provider.verified ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
@@ -2347,6 +2510,7 @@
           <div>
             <h2 class="text-lg font-bold text-slate-900">${provider.name}</h2>
             <p class="text-xs text-slate-500 mt-0.5">${provider.badge} • €${provider.rateEur}/hr</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${provider.email || ''} ${provider.phone ? `• ${provider.phone}` : ''}</p>
             <p class="text-xs text-slate-600 mt-2 leading-relaxed">${provider.bio}</p>
           </div>
 
@@ -2370,21 +2534,21 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
           <div>
             <h3 class="text-base font-bold text-slate-900">Today's Live Slots (${todayIso})</h3>
-            <p class="text-xs text-slate-500">Click "Simulate GCal Busy" to see real-time slot blocking in Expat search.</p>
+            <p class="text-xs text-slate-500">Block or open your own slots in real time.</p>
           </div>
           <div class="space-y-2.5">
             ${slotsControlHtml}
           </div>
         </div>
 
-        <!-- Right Col: Upcoming Confirmed Bookings -->
+        <!-- Right Col: Own Upcoming Confirmed Bookings -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
           <div>
-            <h3 class="text-base font-bold text-slate-900">Confirmed Client Appointments</h3>
-            <p class="text-xs text-slate-500">Automatically synced with client & provider calendars.</p>
+            <h3 class="text-base font-bold text-slate-900">My Client Appointments</h3>
+            <p class="text-xs text-slate-500">Only bookings assigned to your profile appear here.</p>
           </div>
           ${confirmedBookings.length === 0
-            ? `<p class="text-xs text-slate-400 py-6 text-center">No active bookings yet for this profile.</p>`
+            ? `<p class="text-xs text-slate-400 py-6 text-center">No active bookings yet for your profile.</p>`
             : confirmedBookings.map(b => `
                 <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1 text-xs">
                   <div class="flex justify-between font-bold text-slate-900">
@@ -2402,6 +2566,7 @@
     }
 
     function toggleProviderSlotBlock(providerId, dateIso, slot) {
+      if (state.loggedInProviderId !== providerId) return;
       const provider = state.providers.find(p => p.id === providerId);
       if (!provider) return;
       const idx = provider.busyBlocks.findIndex(b => b.date === dateIso && b.time === slot);
@@ -2420,6 +2585,7 @@
     }
 
     function toggleProviderActive(providerId) {
+      if (state.loggedInProviderId !== providerId) return;
       const provider = state.providers.find(p => p.id === providerId);
       if (!provider) return;
       provider.active = !provider.active;
@@ -2556,6 +2722,7 @@
       const rateEur = Number(document.getElementById('ob-rate').value);
       const languages = document.getElementById('ob-languages').value.split(',').map(s => s.trim()).filter(Boolean);
       const mode = document.getElementById('ob-mode').value;
+      const email = (document.getElementById('ob-email')?.value || '').trim().toLowerCase();
       const bio = document.getElementById('ob-bio').value.trim();
       const phone = (document.getElementById('ob-phone')?.value || '').trim();
       const agreed = Boolean(document.getElementById('ob-anti-scam-agree')?.checked);
@@ -2597,6 +2764,8 @@
       const newProv = {
         id: 'prov-' + Date.now(),
         name,
+        email,
+        phone,
         category,
         specialty,
         subTags,
@@ -2616,6 +2785,7 @@
       };
 
       state.providers.push(newProv);
+      state.loggedInProviderId = newProv.id;
       addLog('ONBOARDING', `New provider application submitted: ${name} (${CATEGORY_META[category]?.icon || ''} ${CATEGORY_META[category]?.label || category} — ${specialty || 'General'}). Queued for Admin verification.`);
 
       persistProviderToSupabase(newProv);
@@ -2624,7 +2794,7 @@
       saveState();
       closeOnboardingModal();
       renderAll();
-      showToast('Application Submitted!', 'Submitted for Admin credential verification.');
+      showToast('Application Submitted!', 'Signed in to your private Provider Portal while Admin reviews your credentials.');
     }
 
     // ==================== ADMIN & DEMAND VALIDATION ====================
