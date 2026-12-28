@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExpatEase — Instant Expat Services & Verified Specialists</title>
+  <title>ExpatEase — Verified Expat Services & Top-Rated Specialists</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -100,14 +100,14 @@
       <div class="bg-gradient-to-br from-brand-900 via-brand-700 to-indigo-600 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
         <div class="max-w-3xl relative z-10">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-medium mb-3">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-i18n="heroBadge">Zero-Friction Booking • Real-Time Calendar Sync</span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span data-i18n="heroBadge">Verified Expat Reviews • Weighted Ranking (Top Providers First)</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2" data-i18n="heroTitle">
-            Verified Expat Services, Booked in 30 Seconds.
+            Top-Rated Expat Services, Ranked by Real Reviews.
           </h1>
           <p class="text-indigo-100 text-sm sm:text-base max-w-2xl" data-i18n="heroSubtitle">
-            Immigration lawyers, tax advisors, English-speaking cleaners, handymen, translators, childcare & movers. Live availability, upfront EUR pricing, and instant calendar invites.
+            Immigration lawyers, tax advisors, cleaners, handymen, translators, childcare, movers, Czech tutors & therapists. Browse 1–5★ expat reviews, contact providers directly, and leave feedback.
           </p>
         </div>
       </div>
@@ -116,14 +116,14 @@
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
         <div class="flex flex-wrap gap-2">
           <button onclick="setExpatTab('browse')" id="expat-tab-browse" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-xs transition">
-            🔍 <span data-i18n="tabBrowse">Browse Verified Specialists</span>
+            🔍 <span data-i18n="tabBrowse">Browse Top-Rated Specialists</span>
           </button>
           <button onclick="setExpatTab('automatch')" id="expat-tab-automatch" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
             ⚡ <span data-i18n="tabAutoMatch">Smart Auto-Match</span>
           </button>
-          <button onclick="setExpatTab('mybookings')" id="expat-tab-mybookings" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
-            📅 <span data-i18n="tabMyBookings">My Bookings</span>
-            <span id="my-bookings-count" class="px-2 py-0.5 text-xs rounded-full bg-brand-100 text-brand-700 font-bold">0</span>
+          <button onclick="setExpatTab('myrequests')" id="expat-tab-myrequests" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+            📩 <span data-i18n="tabMyRequests">My Requests</span>
+            <span id="my-requests-count" class="px-2 py-0.5 text-xs rounded-full bg-brand-100 text-brand-700 font-bold">0</span>
           </button>
         </div>
 
@@ -149,7 +149,7 @@
         </div>
 
         <!-- Filters Bar -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
             <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" data-i18n="filterCategory">Service Category</label>
             <select id="filter-category" onchange="handleFilterChange()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
@@ -186,11 +186,6 @@
           </div>
 
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" data-i18n="filterDate">Preferred Date</label>
-            <select id="filter-date" onchange="renderProvidersGrid()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
-          </div>
-
-          <div>
             <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" data-i18n="filterMode">Service Location</label>
             <select id="filter-mode" onchange="renderProvidersGrid()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
               <option value="all">Online & In-Person / Home</option>
@@ -206,6 +201,15 @@
           </div>
         </div>
 
+        <!-- Ranking Info Banner -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-semibold">★ Bayesian Ranking Active</span>
+            <span>Sorted by weighted score <code class="bg-slate-200/70 px-1 rounded text-[11px]">(v·R + m·C)/(v + m)</code> with m = 3</span>
+          </div>
+          <span id="global-rating-summary" class="font-semibold text-slate-700">Platform avg: —</span>
+        </div>
+
         <!-- Providers Grid -->
         <div id="providers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <!-- Rendered by JS -->
@@ -218,8 +222,8 @@
           <div class="flex items-center gap-3 mb-4">
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold">⚡</div>
             <div>
-              <h2 class="text-lg font-bold text-slate-900" data-i18n="autoMatchTitle">Instant Auto-Match Booking</h2>
-              <p class="text-xs text-slate-500" data-i18n="autoMatchDesc">Pick what you need and when — we immediately assign the highest-rated available specialist.</p>
+              <h2 class="text-lg font-bold text-slate-900" data-i18n="autoMatchTitle">Smart Top-Rated Auto-Match</h2>
+              <p class="text-xs text-slate-500" data-i18n="autoMatchDesc">Pick what you need — we immediately match your request with the highest-ranked specialist by Bayesian review score.</p>
             </div>
           </div>
 
@@ -257,30 +261,22 @@
               <input type="text" id="am-custom-service" placeholder="e.g. Dog walker, Czech driving school, Pediatrician escort..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Date</label>
-                <select id="am-date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Start Time</label>
-                <select id="am-time" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
-                  <option value="09:00">09:00</option>
-                  <option value="10:30">10:30</option>
-                  <option value="13:00">13:00</option>
-                  <option value="15:00">15:00</option>
-                  <option value="17:30">17:30</option>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Preferred Timeframe</label>
+                <select id="am-timeframe" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                  <option value="ASAP (within 48h)">ASAP (within 48h)</option>
+                  <option value="This week" selected>This week</option>
+                  <option value="Next week">Next week</option>
+                  <option value="Flexible">Flexible</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Duration</label>
-                <select id="am-duration" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
-                  <option value="1" selected>1 hour</option>
-                  <option value="2">2 hours</option>
-                  <option value="3">3 hours</option>
-                  <option value="4">4 hours</option>
-                  <option value="6">6 hours</option>
-                  <option value="8">8 hours (Full day)</option>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Preferred Contact Method</label>
+                <select id="am-contact-method" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Email">Email</option>
+                  <option value="Phone Call">Phone Call</option>
                 </select>
               </div>
             </div>
@@ -291,7 +287,7 @@
                 <input type="text" id="am-name" required placeholder="Your full name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email for Calendar Invite</label>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email Address</label>
                 <input type="email" id="am-email" required placeholder="you@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
               </div>
             </div>
@@ -302,7 +298,7 @@
             </div>
 
             <button type="submit" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
-              <span>⚡ Match & Confirm Instant Booking</span>
+              <span>⚡ Match With Top-Rated Specialist</span>
             </button>
           </form>
 
@@ -311,9 +307,9 @@
             <div class="flex items-start gap-2.5">
               <span class="text-lg">⚠️</span>
               <div>
-                <h4 class="text-sm font-bold text-amber-900">No Verified Specialist Free at That Exact Slot</h4>
+                <h4 class="text-sm font-bold text-amber-900">No Verified Specialist Found for That Criteria</h4>
                 <p class="text-xs text-amber-800 mt-0.5" id="fallback-reason-text">
-                  We logged this unmet demand signal for our operations team and can dispatch a priority SMS/email alert to our standby network.
+                  We logged this unmet demand signal for our operations team and can dispatch a priority alert to our standby network.
                 </p>
               </div>
             </div>
@@ -322,27 +318,27 @@
                 🔔 Notify Me First (Priority Waitlist)
               </button>
               <button type="button" onclick="setExpatTab('browse')" class="px-3.5 py-2 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-semibold hover:bg-amber-100/50 transition">
-                View Alternative Times
+                Browse All Specialists
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- EXPAT TAB C: MY BOOKINGS -->
-      <div id="expat-panel-mybookings" class="hidden space-y-4">
+      <!-- EXPAT TAB C: MY REQUESTS -->
+      <div id="expat-panel-myrequests" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-lg font-bold text-slate-900 mb-1" data-i18n="myBookingsTitle">Your Automated Bookings</h2>
-              <p class="text-sm text-slate-500" data-i18n="myBookingsSubtitle">Rescheduling or cancelling automatically updates the provider's calendar and releases the slot.</p>
+              <h2 class="text-lg font-bold text-slate-900 mb-1" data-i18n="myRequestsTitle">Your Service Requests</h2>
+              <p class="text-sm text-slate-500" data-i18n="myRequestsSubtitle">Contact your matched specialist directly via WhatsApp or Email, or leave a review once completed.</p>
             </div>
             <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
               <span class="text-[11px] font-semibold text-slate-500 uppercase whitespace-nowrap">Your Email:</span>
-              <input type="email" id="my-bookings-email-filter" onchange="updateViewerEmail(this.value)" class="bg-transparent text-xs font-semibold text-slate-800 outline-none w-44 sm:w-52" placeholder="your@email.com" />
+              <input type="email" id="my-requests-email-filter" onchange="updateViewerEmail(this.value)" class="bg-transparent text-xs font-semibold text-slate-800 outline-none w-44 sm:w-52" placeholder="your@email.com" />
             </div>
           </div>
-          <div id="expat-bookings-list" class="space-y-4">
+          <div id="expat-requests-list" class="space-y-4">
             <!-- Rendered by JS -->
           </div>
         </div>
@@ -351,7 +347,7 @@
 
     <!-- ==================== VIEW 2: SERVICE PROVIDER (PRIVATE LOGIN) ==================== -->
     <section id="view-provider" class="hidden space-y-6">
-      <!-- Provider Login Gate (Shown until logged in as a specific provider) -->
+      <!-- Provider Login Gate -->
       <div id="provider-login-gate" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center text-xl">💼</div>
@@ -362,7 +358,7 @@
         </div>
 
         <p class="text-xs text-slate-600 leading-relaxed">
-          Sign in with your registered WhatsApp phone number or email to manage <strong>only your own</strong> profile, live Google Calendar slots, and client bookings.
+          Sign in with your registered WhatsApp phone number or email to manage <strong>only your own</strong> profile status, client feedback & reviews, and incoming service requests.
         </p>
 
         <form onsubmit="handleProviderLoginSubmit(event)" class="space-y-4">
@@ -400,7 +396,7 @@
         </div>
       </div>
 
-      <!-- Authenticated Provider Header + Own Data Dashboard -->
+      <!-- Authenticated Provider Workspace -->
       <div id="provider-authenticated-workspace" class="hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -408,8 +404,8 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Authenticated Provider Session</span>
               <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Private Data Only</span>
             </div>
-            <h1 id="auth-provider-heading" class="text-2xl font-bold text-slate-900 mt-0.5">My Calendar & Availability</h1>
-            <p class="text-sm text-slate-500">Only your own schedule, profile status, and client appointments are visible here.</p>
+            <h1 id="auth-provider-heading" class="text-2xl font-bold text-slate-900 mt-0.5">My Reviews & Requests</h1>
+            <p class="text-sm text-slate-500">Only your own client reviews, profile status, and incoming service requests are visible here.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
@@ -435,8 +431,8 @@
               <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Production Infrastructure</span>
               <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">WhatsApp Webhook Active</span>
             </div>
-            <h2 class="text-base font-bold text-slate-900 mt-0.5">Live Database & Make.com Webhook (WhatsApp 2FA, Calendar & Email)</h2>
-            <p class="text-xs text-slate-500">Connect your Make.com / n8n Webhook URL to dispatch 6-digit WhatsApp 2FA codes (event: SEND_WHATSAPP_OTP), sync Google Calendar, and send email invites.</p>
+            <h2 class="text-base font-bold text-slate-900 mt-0.5">Live Database & Make.com Webhook (WhatsApp 2FA, Requests & Reviews)</h2>
+            <p class="text-xs text-slate-500">Connect your Make.com / n8n Webhook URL to dispatch 6-digit WhatsApp 2FA codes (event: SEND_WHATSAPP_OTP), notify providers of new requests, and sync reviews.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button onclick="syncFromSupabase(true)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
@@ -460,7 +456,7 @@
             <input type="password" id="cfg-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL (WhatsApp + GCal)</label>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL (WhatsApp + Alerts)</label>
             <input type="url" id="cfg-webhook-url" placeholder="https://hook.eu2.make.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
           </div>
           <div class="flex items-end gap-2">
@@ -496,7 +492,7 @@
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-base font-bold text-slate-900">Captured Demand & Waitlist Leads</h2>
-              <p class="text-xs text-slate-500">Real-time demand validation when expats request unfilled slots or custom services.</p>
+              <p class="text-xs text-slate-500">Real-time demand validation when expats request custom or unfilled services.</p>
             </div>
             <span id="leads-count-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-700">0 Leads</span>
           </div>
@@ -511,7 +507,7 @@
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <h3 class="text-sm font-bold tracking-wide uppercase text-slate-200">Live Automation Engine Log (Webhooks, Calendar Sync & Stripe Escrow)</h3>
+            <h3 class="text-sm font-bold tracking-wide uppercase text-slate-200">Live Automation Engine Log (Requests, Reviews & Webhooks)</h3>
           </div>
           <span class="text-xs text-slate-400">Zero Manual Ops</span>
         </div>
@@ -545,38 +541,37 @@
     </div>
   </div>
 
-  <!-- Booking Checkout Modal -->
-  <div id="booking-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+  <!-- Direct Service Request Modal -->
+  <div id="request-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between pb-4 border-b border-slate-100">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Instant Calendar Reservation</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Direct Service Request</span>
           <h3 id="modal-provider-name" class="text-lg font-bold text-slate-900 mt-0.5">Provider Name</h3>
           <p id="modal-provider-meta" class="text-xs text-slate-500">Category • Rate</p>
         </div>
-        <button onclick="closeBookingModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+        <button onclick="closeRequestModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
       </div>
 
-      <form id="confirm-booking-form" onsubmit="submitDirectBooking(event)" class="mt-4 space-y-4">
+      <form id="confirm-request-form" onsubmit="submitDirectRequest(event)" class="mt-4 space-y-4">
         <input type="hidden" id="modal-provider-id" />
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Date</label>
-            <select id="modal-date" onchange="refreshModalSlots()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium"></select>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Preferred Timeframe</label>
+            <select id="modal-timeframe" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+              <option value="ASAP (within 48h)">ASAP (within 48h)</option>
+              <option value="This week" selected>This week</option>
+              <option value="Next week">Next week</option>
+              <option value="Flexible">Flexible</option>
+            </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Start Time</label>
-            <select id="modal-slot" onchange="updateModalDurationOptions()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Duration</label>
-            <select id="modal-duration" onchange="updateModalPriceBreakdown()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
-              <option value="1">1 hour</option>
-              <option value="2">2 hours</option>
-              <option value="3">3 hours</option>
-              <option value="4">4 hours</option>
-              <option value="6">6 hours</option>
-              <option value="8">8 hours</option>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Preferred Contact</label>
+            <select id="modal-contact-method" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Email">Email</option>
+              <option value="Phone Call">Phone Call</option>
             </select>
           </div>
         </div>
@@ -590,36 +585,71 @@
             <input type="text" id="modal-expat-name" required placeholder="Your full name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email (for .ics invite)</label>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email Address</label>
             <input type="email" id="modal-expat-email" required placeholder="you@email.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Additional Notes / Address</label>
-          <textarea id="modal-notes" rows="2" placeholder="Optional details, apartment size, documents to review, or meeting link preference..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Message / Task Details</label>
+          <textarea id="modal-notes" rows="3" required placeholder="Briefly describe what you need, your Prague district (if on-site), and any helpful details..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
         </div>
 
-        <!-- Payment Hold Simulation -->
-        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
-          <div class="flex justify-between text-slate-600">
-            <span id="modal-rate-formula">Service Fee (1h × €50/hr)</span>
-            <span id="modal-fee-amount" class="font-semibold text-slate-900">€50.00</span>
-          </div>
-          <div class="flex justify-between text-slate-500">
-            <span>Platform Escrow & Calendar Guarantee</span>
-            <span class="text-emerald-600 font-medium">Included (0€ extra)</span>
-          </div>
-          <div class="border-t border-slate-200 pt-1.5 flex justify-between font-bold text-slate-900 text-sm">
-            <span>Total Escrow Hold</span>
-            <span id="modal-total-amount">€50.00</span>
-          </div>
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex items-center justify-between text-xs">
+          <span class="text-slate-600">Indicative Rate</span>
+          <span id="modal-rate-display" class="font-bold text-slate-900 text-sm">€50 / hour</span>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closeBookingModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50">Cancel</button>
+          <button type="button" onclick="closeRequestModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50">Cancel</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
-            Confirm & Sync Calendar
+            Send Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Leave a Review Modal -->
+  <div id="review-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-start justify-between pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Share Expat Feedback</span>
+          <h3 id="review-modal-provider-name" class="text-lg font-bold text-slate-900 mt-0.5">Provider Name</h3>
+        </div>
+        <button onclick="closeReviewModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+      </div>
+
+      <form onsubmit="submitReviewForm(event)" class="mt-4 space-y-4">
+        <input type="hidden" id="review-modal-provider-id" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Your Rating (1–5 Stars)</label>
+          <div class="flex items-center gap-1.5" id="review-star-picker">
+            <button type="button" onclick="setReviewRating(1)" data-star="1" class="review-star-btn text-3xl leading-none text-amber-400 transition hover:scale-110" aria-label="1 star">★</button>
+            <button type="button" onclick="setReviewRating(2)" data-star="2" class="review-star-btn text-3xl leading-none text-amber-400 transition hover:scale-110" aria-label="2 stars">★</button>
+            <button type="button" onclick="setReviewRating(3)" data-star="3" class="review-star-btn text-3xl leading-none text-amber-400 transition hover:scale-110" aria-label="3 stars">★</button>
+            <button type="button" onclick="setReviewRating(4)" data-star="4" class="review-star-btn text-3xl leading-none text-amber-400 transition hover:scale-110" aria-label="4 stars">★</button>
+            <button type="button" onclick="setReviewRating(5)" data-star="5" class="review-star-btn text-3xl leading-none text-amber-400 transition hover:scale-110" aria-label="5 stars">★</button>
+            <span id="review-rating-label" class="ml-2 text-xs font-bold text-slate-700">5 / 5</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Your Name / Nationality</label>
+          <input type="text" id="review-author-input" required placeholder="e.g. Marco (IT) or Sarah, UK" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Your Review Comment</label>
+          <textarea id="review-comment-input" rows="3" required placeholder="How was your experience? Would you recommend this specialist to other expats?" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeReviewModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 text-sm font-bold shadow-sm transition">
+            Submit Review
           </button>
         </div>
       </form>
@@ -737,7 +767,6 @@
             <span id="mfa-status-pill" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">WhatsApp Unverified</span>
           </div>
 
-          <!-- Honeypot anti-bot field (hidden from real users) -->
           <div class="hidden" aria-hidden="true">
             <label>Website URL</label>
             <input type="text" id="ob-hp-website" tabindex="-1" autocomplete="off" />
@@ -825,8 +854,10 @@
       webhookUrl: ''
     };
 
-    const CONFIG_STORAGE_KEY = 'expatease_mvp_config_v1';
+    const CONFIG_STORAGE_KEY = 'expatease_mvp_config_v2';
+    const BAYESIAN_M = 3; // minimum review weight constant (m)
     let supabaseClient = null;
+    const expandedReviewIds = new Set();
 
     function loadIntegrationConfig() {
       try {
@@ -1008,7 +1039,8 @@
       await dispatchAutomationWebhook('TEST_PING', {
         message: 'ExpatEase live automation test successful',
         activeProviders: state.providers.length,
-        totalBookings: state.bookings.length
+        totalReviews: getTotalReviewsCount(),
+        totalRequests: state.requests.length
       });
       showToast('Webhook Dispatched', 'Check your Make.com / n8n scenario execution log.');
     }
@@ -1030,13 +1062,27 @@
     async function syncFromSupabase(notify = false) {
       if (!supabaseClient) return;
       try {
-        const [provRes, bookRes, leadRes] = await Promise.all([
+        const [provRes, revRes, leadRes] = await Promise.all([
           supabaseClient.from('providers').select('*').order('created_at', { ascending: true }),
-          supabaseClient.from('bookings').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('reviews').select('*').order('created_at', { ascending: false }),
           supabaseClient.from('demand_leads').select('*').order('created_at', { ascending: false })
         ]);
 
         if (!provRes.error && Array.isArray(provRes.data) && provRes.data.length > 0) {
+          const reviewsByProvider = {};
+          if (!revRes.error && Array.isArray(revRes.data)) {
+            revRes.data.forEach(r => {
+              if (!reviewsByProvider[r.provider_id]) reviewsByProvider[r.provider_id] = [];
+              reviewsByProvider[r.provider_id].push({
+                id: r.id,
+                author: r.author_name || 'Expat Client',
+                rating: Number(r.rating || 5),
+                comment: r.comment || '',
+                date: r.created_at ? r.created_at.slice(0, 10) : new Date().toISOString().slice(0, 10)
+              });
+            });
+          }
+
           state.providers = provRes.data.map(row => ({
             id: row.id,
             name: row.name,
@@ -1048,34 +1094,11 @@
             languages: row.languages || ['English'],
             rateEur: Number(row.rate_eur || 40),
             mode: row.mode || 'Prague In-Person',
-            rating: Number(row.rating || 5.0),
-            reviewsCount: Number(row.reviews_count || 0),
             verified: Boolean(row.verified),
             active: row.active !== false,
-            gcalConnected: row.gcal_connected !== false,
-            bufferMins: Number(row.buffer_mins || 30),
             badge: row.badge || 'Verified Specialist',
             bio: row.bio || '',
-            busyBlocks: row.busy_blocks || []
-          }));
-        }
-
-        if (!bookRes.error && Array.isArray(bookRes.data)) {
-          state.bookings = bookRes.data.map(row => ({
-            id: row.booking_code || row.id,
-            dbId: row.id,
-            providerId: row.provider_id,
-            date: row.booking_date,
-            time: row.booking_time,
-            durationHours: Number(row.duration_hours || 1),
-            expatName: row.expat_name,
-            expatEmail: row.expat_email,
-            notes: row.notes || '',
-            intakeSummary: row.intake_summary || '',
-            rateEur: Number(row.rate_eur || 0),
-            status: row.status || 'confirmed',
-            matchType: row.match_type || 'Direct Booking',
-            createdAt: row.created_at ? new Date(row.created_at).toLocaleString() : 'Synced'
+            reviews: reviewsByProvider[row.id] || []
           }));
         }
 
@@ -1085,8 +1108,7 @@
             category: row.category,
             customService: row.custom_service || '',
             language: row.language || 'English',
-            date: row.preferred_date || '',
-            time: row.preferred_time || '',
+            timeframe: row.timeframe || 'Flexible',
             expatEmail: row.expat_email || '',
             notes: row.notes || '',
             timestamp: row.created_at ? new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
@@ -1095,7 +1117,7 @@
 
         saveState();
         renderAll();
-        addLog('SUPABASE_SYNC', `Synced ${state.providers.length} providers, ${state.bookings.length} bookings, ${state.demandLeads.length} leads from Supabase.`);
+        addLog('SUPABASE_SYNC', `Synced ${state.providers.length} providers, ${getTotalReviewsCount()} reviews, ${state.demandLeads.length} leads from Supabase.`);
         if (notify) showToast('Database Synced', 'Live records loaded from Supabase.');
       } catch (err) {
         addLog('SUPABASE_ERR', `Sync failed: ${err.message}`);
@@ -1113,45 +1135,35 @@
       const { error } = await supabaseClient.from('providers').upsert({
         id: dbId,
         name: prov.name,
+        email: prov.email,
+        phone: prov.phone,
         category: prov.category,
         specialty: prov.specialty || '',
         sub_tags: prov.subTags || [],
         languages: prov.languages,
         rate_eur: prov.rateEur,
         mode: prov.mode,
-        rating: prov.rating,
-        reviews_count: prov.reviewsCount,
         verified: prov.verified,
         active: prov.active,
-        gcal_connected: prov.gcalConnected,
-        buffer_mins: prov.bufferMins,
         badge: prov.badge,
-        bio: prov.bio,
-        busy_blocks: prov.busyBlocks
+        bio: prov.bio
       });
       if (error) addLog('SUPABASE_ERR', `Provider save failed: ${error.message}`);
       else addLog('SUPABASE_SAVED', `Provider "${prov.name}" saved to Supabase.`);
     }
 
-    async function persistBookingToSupabase(booking) {
+    async function persistReviewToSupabase(providerId, review) {
       if (!supabaseClient) return;
-      const providerUuid = isValidUuid(booking.providerId) ? booking.providerId : null;
-      const { error } = await supabaseClient.from('bookings').upsert({
-        booking_code: booking.id,
+      const providerUuid = isValidUuid(providerId) ? providerId : null;
+      if (!providerUuid) return;
+      const { error } = await supabaseClient.from('reviews').insert({
         provider_id: providerUuid,
-        booking_date: booking.date,
-        booking_time: booking.time,
-        duration_hours: booking.durationHours || 1,
-        expat_name: booking.expatName,
-        expat_email: booking.expatEmail,
-        notes: booking.notes,
-        intake_summary: booking.intakeSummary || '',
-        rate_eur: booking.rateEur,
-        status: booking.status,
-        match_type: booking.matchType
-      }, { onConflict: 'booking_code' });
-      if (error) addLog('SUPABASE_ERR', `Booking insert failed: ${error.message}`);
-      else addLog('SUPABASE_SAVED', `Booking ${booking.id} persisted to live PostgreSQL database.`);
+        author_name: review.author,
+        rating: review.rating,
+        comment: review.comment
+      });
+      if (error) addLog('SUPABASE_ERR', `Review save failed: ${error.message}`);
+      else addLog('SUPABASE_SAVED', `Review by ${review.author} (${review.rating}★) saved to Supabase.`);
     }
 
     async function persistLeadToSupabase(lead) {
@@ -1161,8 +1173,6 @@
         category: lead.category,
         custom_service: lead.customService || '',
         language: lead.language,
-        preferred_date: lead.date,
-        preferred_time: lead.time,
         expat_email: lead.expatEmail,
         notes: lead.notes
       });
@@ -1170,28 +1180,50 @@
       else addLog('SUPABASE_SAVED', `Waitlist lead ${lead.id} saved to Supabase.`);
     }
 
-    // ==================== DATA & STATE ====================
-    const STANDARD_SLOTS = ['09:00', '10:30', '13:00', '15:00', '17:30'];
-    const STORAGE_KEY = 'expatease_mvp_state_v1';
-
-    function getUpcomingDates(days = 5) {
-      const list = [];
-      const base = new Date();
-      for (let i = 0; i < days; i++) {
-        const d = new Date(base);
-        d.setDate(base.getDate() + i);
-        const iso = d.toISOString().split('T')[0];
-        const label = i === 0
-          ? `Today (${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`
-          : i === 1
-          ? `Tomorrow (${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`
-          : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-        list.push({ iso, label });
-      }
-      return list;
+    // ==================== BAYESIAN WEIGHTED RANKING ENGINE ====================
+    function getGlobalAverageRating() {
+      const allReviews = state.providers.flatMap(p => Array.isArray(p.reviews) ? p.reviews : []);
+      if (allReviews.length === 0) return 4.2;
+      const sum = allReviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+      return sum / allReviews.length;
     }
 
-    const UPCOMING_DATES = getUpcomingDates(5);
+    function getTotalReviewsCount() {
+      return state.providers.reduce((sum, p) => sum + (Array.isArray(p.reviews) ? p.reviews.length : 0), 0);
+    }
+
+    function getProviderStats(provider, globalAvg) {
+      const reviews = Array.isArray(provider.reviews) ? provider.reviews : [];
+      const count = reviews.length;
+      if (count === 0) {
+        return { avg: 0, count: 0, weightedScore: globalAvg * 0.5 };
+      }
+      const sum = reviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+      const avg = sum / count;
+      // Bayesian weighted average: (v * R + m * C) / (v + m)
+      const weightedScore = (count * avg + BAYESIAN_M * globalAvg) / (count + BAYESIAN_M);
+      return { avg, count, weightedScore };
+    }
+
+    function renderStarsHtml(rating, sizeClass = 'text-sm') {
+      const rounded = Math.round(rating);
+      let out = '';
+      for (let i = 1; i <= 5; i++) {
+        out += `<span class="${sizeClass} ${i <= rounded ? 'text-amber-400' : 'text-slate-200'}">★</span>`;
+      }
+      return out;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== DATA & STATE ====================
+    const STORAGE_KEY = 'expatease_reviews_mvp_v2';
 
     const CATEGORY_META = {
       lawyer: { label: 'Lawyer', icon: '⚖️', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
@@ -1234,41 +1266,39 @@
         roleExpat: 'Expat Client',
         roleProvider: 'Provider Portal',
         roleAdmin: 'Admin & Demand',
-        heroBadge: 'Zero-Friction Booking • Real-Time Calendar Sync',
-        heroTitle: 'Verified Expat Services, Booked in 30 Seconds.',
-        heroSubtitle: 'Immigration lawyers, tax advisors, English-speaking cleaners, handymen, translators, childcare & movers. Live availability, upfront EUR pricing, and instant calendar invites.',
-        tabBrowse: 'Browse Verified Specialists',
+        heroBadge: 'Verified Expat Reviews • Weighted Ranking (Top Providers First)',
+        heroTitle: 'Top-Rated Expat Services, Ranked by Real Reviews.',
+        heroSubtitle: 'Immigration lawyers, tax advisors, cleaners, handymen, translators, childcare, movers, Czech tutors & therapists. Browse 1–5★ expat reviews, contact providers directly, and leave feedback.',
+        tabBrowse: 'Browse Top-Rated Specialists',
         tabAutoMatch: 'Smart Auto-Match',
-        tabMyBookings: 'My Bookings',
+        tabMyRequests: 'My Requests',
         applyProviderCta: 'Offer Your Service on ExpatEase',
         filterCategory: 'Service Category',
         filterLanguage: 'Spoken Language',
-        filterDate: 'Preferred Date',
         filterMode: 'Service Location',
-        autoMatchTitle: 'Instant Auto-Match Booking',
-        autoMatchDesc: 'Pick what you need and when — we immediately assign the highest-rated available specialist.',
-        myBookingsTitle: 'Your Automated Bookings',
-        myBookingsSubtitle: "Rescheduling or cancelling automatically updates the provider's calendar and releases the slot."
+        autoMatchTitle: 'Smart Top-Rated Auto-Match',
+        autoMatchDesc: 'Pick what you need — we immediately match your request with the highest-ranked specialist by Bayesian review score.',
+        myRequestsTitle: 'Your Service Requests',
+        myRequestsSubtitle: 'Contact your matched specialist directly via WhatsApp or Email, or leave a review once completed.'
       },
       cz: {
         roleExpat: 'Klient (Expat)',
         roleProvider: 'Portál poskytovatele',
         roleAdmin: 'Admin & Poptávka',
-        heroBadge: 'Rezervace bez čekání • Synchronizace kalendáře',
-        heroTitle: 'Ověřené služby pro expaty, rezervované za 30 sekund.',
-        heroSubtitle: 'Imigrační právníci, daňoví poradci, úklid, hodinový manžel, tlumočníci, hlídání dětí i stěhování. Okamžitá dostupnost a pevné ceny.',
-        tabBrowse: 'Vybrat specialistu',
+        heroBadge: 'Ověřené recenze expatů • Vážené řazení (nejlepší nahoře)',
+        heroTitle: 'Nejlépe hodnocené služby pro expaty podle recenzí.',
+        heroSubtitle: 'Imigrační právníci, účetní, úklid, hodinový manžel, tlumočníci, hlídání dětí, stěhování, čeština i terapie. Čtěte 1–5★ recenze a pište poskytovatelům napřímo.',
+        tabBrowse: 'Vybrat top specialistu',
         tabAutoMatch: 'Chytrý Auto-Match',
-        tabMyBookings: 'Moje rezervace',
+        tabMyRequests: 'Moje poptávky',
         applyProviderCta: 'Nabídnout službu na ExpatEase',
         filterCategory: 'Kategorie služby',
         filterLanguage: 'Jazyk komunikace',
-        filterDate: 'Preferované datum',
         filterMode: 'Místo konání',
-        autoMatchTitle: 'Okamžitá Auto-Match rezervace',
-        autoMatchDesc: 'Zadejte službu a čas — systém ihned přiřadí nejlépe hodnoceného volného specialistu.',
-        myBookingsTitle: 'Vaše automatizované rezervace',
-        myBookingsSubtitle: 'Změna nebo zrušení automaticky upraví kalendář poskytovatele a uvolní termín.'
+        autoMatchTitle: 'Chytrý Auto-Match podle hodnocení',
+        autoMatchDesc: 'Zadejte co potřebujete — systém ihned vybere nejlépe hodnoceného specialistu podle váženého skóre recenzí.',
+        myRequestsTitle: 'Vaše poptávky služeb',
+        myRequestsSubtitle: 'Spojte se s vybraným specialistou napřímo přes WhatsApp či e-mail a po dokončení přidejte recenzi.'
       }
     };
 
@@ -1297,17 +1327,15 @@
             languages: ['English', 'German'],
             rateEur: 85,
             mode: 'Online Video',
-            rating: 4.98,
-            reviewsCount: 64,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Czech Bar Verified #14920',
             bio: '11 years helping EU & non-EU expats with Ministry of Interior filings, family reunification, and corporate visas.',
-            busyBlocks: [
-              { date: UPCOMING_DATES[0].iso, time: '10:30', reason: 'Google Calendar: MOI Filing' },
-              { date: UPCOMING_DATES[1].iso, time: '15:00', reason: 'Google Calendar: Client Call' }
+            reviews: [
+              { id: 'rev-101', author: 'Daniel (US)', rating: 5, comment: 'Saved my Employee Card renewal in 48 hours. Knew every exact document MOI would ask for.', date: '2026-12-12' },
+              { id: 'rev-102', author: 'Lukas (DE)', rating: 5, comment: 'Very clear legal advice in German and English. Zero wasted trips to the office.', date: '2026-11-29' },
+              { id: 'rev-103', author: 'Priya (IN)', rating: 5, comment: 'Handled our family reunification visa smoothly from start to finish. Worth every euro.', date: '2026-11-10' },
+              { id: 'rev-104', author: 'Tom (UK)', rating: 4, comment: 'Super knowledgeable lawyer. Slightly busy during peak month, but answers all key questions.', date: '2026-10-22' }
             ]
           },
           {
@@ -1320,16 +1348,14 @@
             languages: ['English', 'Spanish'],
             rateEur: 60,
             mode: 'Prague In-Person',
-            rating: 4.95,
-            reviewsCount: 51,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Chamber of Tax Advisors',
             bio: 'Full setup of Czech trade licenses (OSVČ), annual tax returns, social/health insurance registration, and cross-border billing.',
-            busyBlocks: [
-              { date: UPCOMING_DATES[0].iso, time: '09:00', reason: 'Google Calendar: Tax Audit' }
+            reviews: [
+              { id: 'rev-201', author: 'Hannah (CA)', rating: 5, comment: 'Set up my živnostenský list and explained paušální daň clearly in plain English.', date: '2026-12-04' },
+              { id: 'rev-202', author: 'Carlos (ES)', rating: 5, comment: 'Fluent Spanish and fast responses. My annual tax return was stress-free.', date: '2026-11-18' },
+              { id: 'rev-203', author: 'Ben (NL)', rating: 4, comment: 'Reliable CPA, helped me register for VAT for EU clients accurately.', date: '2026-10-28' }
             ]
           },
           {
@@ -1343,16 +1369,15 @@
             languages: ['English', 'Ukrainian'],
             rateEur: 26,
             mode: 'Home / On-Site Visit',
-            rating: 4.96,
-            reviewsCount: 92,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Insured & Background Checked',
             bio: 'English-speaking vetted cleaning specialists with eco supplies included. Ideal for recurring home care or landlord handover.',
-            busyBlocks: [
-              { date: UPCOMING_DATES[0].iso, time: '13:00', reason: 'Google Calendar: Vinohrady 3+kk' }
+            reviews: [
+              { id: 'rev-301', author: 'Sophie (FR)', rating: 5, comment: 'Got my full landlord deposit back after their move-out deep clean in Vinohrady!', date: '2026-12-16' },
+              { id: 'rev-302', author: 'James (IE)', rating: 5, comment: 'Spotless apartment every single time, eco products smell great and no harsh chemicals.', date: '2026-12-01' },
+              { id: 'rev-303', author: 'Olena (UA)', rating: 5, comment: 'Always punctual, polite, and super thorough with the kitchen and windows.', date: '2026-11-19' },
+              { id: 'rev-304', author: 'Chris (AU)', rating: 5, comment: 'Best cleaning team we have tried in Prague 2.', date: '2026-11-02' }
             ]
           },
           {
@@ -1365,16 +1390,13 @@
             languages: ['English', 'German'],
             rateEur: 34,
             mode: 'Home / On-Site Visit',
-            rating: 4.92,
-            reviewsCount: 47,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Certified Electrician & Insured',
             bio: 'Fast on-site home repairs across Prague: furniture assembly, TV/curtain wall mounting, leaky faucets, and smart locks.',
-            busyBlocks: [
-              { date: UPCOMING_DATES[1].iso, time: '09:00', reason: 'Google Calendar: Karlín Loft' }
+            reviews: [
+              { id: 'rev-401', author: 'Kevin (US)', rating: 5, comment: 'Assembled an entire PAX wardrobe and mounted our TV straight into brick cleanly.', date: '2026-12-09' },
+              { id: 'rev-402', author: 'Anna (DE)', rating: 4, comment: 'Fixed our leaking kitchen trap quickly and brought all spare parts.', date: '2026-11-14' }
             ]
           },
           {
@@ -1387,16 +1409,14 @@
             languages: ['English', 'Ukrainian', 'French'],
             rateEur: 40,
             mode: 'Prague In-Person',
-            rating: 4.99,
-            reviewsCount: 78,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Court-Appointed Translator',
             bio: 'Accompaniment to Foreign Police, Czech POINT, notary signings, weddings, and certified translations of birth/marriage deeds.',
-            busyBlocks: [
-              { date: UPCOMING_DATES[0].iso, time: '15:00', reason: 'Google Calendar: Foreign Police' }
+            reviews: [
+              { id: 'rev-501', author: 'Claire (FR)', rating: 5, comment: 'Went with me to Foreign Police in Zličín — we were done in 35 minutes!', date: '2026-12-14' },
+              { id: 'rev-502', author: 'Amine (MA)', rating: 5, comment: 'Super calm and professional at our notary apartment signing.', date: '2026-11-27' },
+              { id: 'rev-503', author: 'Iryna (UA)', rating: 5, comment: 'Fast certified translation of marriage documents with stamp.', date: '2026-11-08' }
             ]
           },
           {
@@ -1409,15 +1429,14 @@
             languages: ['English', 'German', 'French'],
             rateEur: 24,
             mode: 'Home / On-Site Visit',
-            rating: 4.99,
-            reviewsCount: 38,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Pediatric First-Aid Certified',
             bio: 'Former international preschool teacher offering reliable daytime/evening babysitting and creative activities for ages 1–10.',
-            busyBlocks: []
+            reviews: [
+              { id: 'rev-601', author: 'Emma (SE)', rating: 5, comment: 'Our kids immediately loved her! So gentle, creative, and responsible.', date: '2026-12-11' },
+              { id: 'rev-602', author: 'Julien (BE)', rating: 5, comment: 'Trustworthy babysitter in Prague 6, speaks great French and English.', date: '2026-11-21' }
+            ]
           },
           {
             id: 'prov-7',
@@ -1429,16 +1448,12 @@
             languages: ['English', 'Spanish'],
             rateEur: 45,
             mode: 'Home / On-Site Visit',
-            rating: 4.90,
-            reviewsCount: 33,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Cargo Van + 2 Movers Included',
             bio: 'Stress-free expat apartment relocations, IKEA/Hornbach transport, and packing assistance anywhere in Prague & Central Bohemia.',
-            busyBlocks: [
-              { date: UPCOMING_DATES[0].iso, time: '10:30', reason: 'Google Calendar: Žižkov Move' }
+            reviews: [
+              { id: 'rev-701', author: 'Diego (MX)', rating: 5, comment: 'Moved our 2+kk from Žižkov to Karlín in under 3 hours with zero scratches.', date: '2026-12-03' }
             ]
           },
           {
@@ -1452,16 +1467,14 @@
             languages: ['English', 'German', 'Spanish'],
             rateEur: 32,
             mode: 'Online Video',
-            rating: 4.97,
-            reviewsCount: 59,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Charles Univ. Philology M.A.',
             bio: 'Practical 1-on-1 Czech lessons tailored for busy expats: pass the A2/B1 residency exam on the first try or master daily Prague life.',
-            busyBlocks: [
-              { date: UPCOMING_DATES[0].iso, time: '17:30', reason: 'Google Calendar: A2 Exam Prep' }
+            reviews: [
+              { id: 'rev-801', author: 'Rachel (US)', rating: 5, comment: 'Passed my A2 permanent residency exam on the first try thanks to Lukáš!', date: '2026-12-08' },
+              { id: 'rev-802', author: 'Mateo (AR)', rating: 5, comment: 'Finally understand Czech cases without falling asleep. Super engaging tutor.', date: '2026-11-25' },
+              { id: 'rev-803', author: 'Felix (AT)', rating: 5, comment: 'Structured mock exams helped me feel completely confident.', date: '2026-11-05' }
             ]
           },
           {
@@ -1475,26 +1488,23 @@
             languages: ['English', 'Spanish', 'French'],
             rateEur: 70,
             mode: 'Online Video',
-            rating: 4.99,
-            reviewsCount: 44,
             verified: true,
             active: true,
-            gcalConnected: true,
-            bufferMins: 30,
             badge: 'Licensed Clinical Psychologist',
             bio: 'Confidential English & Spanish psychotherapy specializing in cultural adaptation, career burnout, anxiety, and expat relationships.',
-            busyBlocks: [
-              { date: UPCOMING_DATES[1].iso, time: '13:00', reason: 'Google Calendar: Private Session' }
+            reviews: [
+              { id: 'rev-901', author: 'Valeria (CO)', rating: 5, comment: 'Warm, insightful, and really understands the emotional side of moving abroad.', date: '2026-12-07' },
+              { id: 'rev-902', author: 'Alex (UK)', rating: 5, comment: 'Practical CBT tools that helped me recover from burnout while living in Prague.', date: '2026-11-23' }
             ]
           }
         ],
-        bookings: [],
+        requests: [],
         demandLeads: [],
         logs: [
           {
             time: new Date().toTimeString().split(' ')[0],
             type: 'SYSTEM_LIVE',
-            msg: 'Production booking engine initialized with SMS MFA verification and 2-Way Google Calendar sync.'
+            msg: 'ExpatEase review directory initialized with Bayesian weighted ranking (m = 3) and direct provider contact.'
           }
         ]
       };
@@ -1506,6 +1516,7 @@
         if (!raw) return getInitialState();
         const parsed = JSON.parse(raw);
         if (!parsed.providers || !Array.isArray(parsed.providers)) return getInitialState();
+        if (!Array.isArray(parsed.requests)) parsed.requests = [];
         return parsed;
       } catch (e) {
         return getInitialState();
@@ -1541,8 +1552,8 @@
         <div class="flex items-start gap-2.5">
           <span class="text-base">${icon}</span>
           <div class="text-xs">
-            <p class="font-bold">${title}</p>
-            ${subtitle ? `<p class="text-slate-300 mt-0.5">${subtitle}</p>` : ''}
+            <p class="font-bold">${escapeHtml(title)}</p>
+            ${subtitle ? `<p class="text-slate-300 mt-0.5">${escapeHtml(subtitle)}</p>` : ''}
           </div>
         </div>
       `;
@@ -1664,9 +1675,10 @@
       state.expatTab = tab;
       saveState();
 
-      ['browse', 'automatch', 'mybookings'].forEach(t => {
+      ['browse', 'automatch', 'myrequests'].forEach(t => {
         const panel = document.getElementById(`expat-panel-${t}`);
         const btn = document.getElementById(`expat-tab-${t}`);
+        if (!panel || !btn) return;
         if (t === tab) {
           panel.classList.remove('hidden');
           btn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-xs transition flex items-center gap-2';
@@ -1676,61 +1688,7 @@
         }
       });
 
-      if (tab === 'mybookings') renderMyBookings();
-    }
-
-    // ==================== AVAILABILITY & SLOT LOGIC ====================
-    function getProviderAvailableSlots(provider, dateIso) {
-      if (!provider.active || !provider.verified) return [];
-
-      const busyTimes = new Set(
-        provider.busyBlocks
-          .filter(b => b.date === dateIso)
-          .map(b => b.time)
-      );
-
-      state.bookings
-        .filter(bk => bk.providerId === provider.id && bk.date === dateIso && bk.status === 'confirmed')
-        .forEach(bk => {
-          const startIdx = STANDARD_SLOTS.indexOf(bk.time);
-          const spanSlots = Math.max(1, Math.ceil((Number(bk.durationHours) || 1) / 2));
-          if (startIdx >= 0) {
-            for (let i = 0; i < spanSlots; i++) {
-              if (STANDARD_SLOTS[startIdx + i]) busyTimes.add(STANDARD_SLOTS[startIdx + i]);
-            }
-          } else {
-            busyTimes.add(bk.time);
-          }
-        });
-
-      return STANDARD_SLOTS.filter(slot => !busyTimes.has(slot));
-    }
-
-    function getMaxBookableHours(provider, dateIso, startTime) {
-      const startIdx = STANDARD_SLOTS.indexOf(startTime);
-      if (startIdx < 0) return 1;
-      const freeSlots = new Set(getProviderAvailableSlots(provider, dateIso));
-      if (!freeSlots.has(startTime)) return 0;
-
-      let consecutiveFreeSlots = 1;
-      for (let i = startIdx + 1; i < STANDARD_SLOTS.length; i++) {
-        if (freeSlots.has(STANDARD_SLOTS[i])) consecutiveFreeSlots++;
-        else break;
-      }
-      return Math.min(8, consecutiveFreeSlots * 2);
-    }
-
-    // ==================== POPULATE DATE SELECTS ====================
-    function populateDateSelects() {
-      const optionsHtml = UPCOMING_DATES.map(d => `<option value="${d.iso}">${d.label}</option>`).join('');
-      ['filter-date', 'am-date', 'modal-date'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          const prev = el.value;
-          el.innerHTML = optionsHtml;
-          if (prev && UPCOMING_DATES.some(d => d.iso === prev)) el.value = prev;
-        }
-      });
+      if (tab === 'myrequests') renderMyRequests();
     }
 
     // ==================== CATEGORY PILLS & SUB-SERVICE FILTERS ====================
@@ -1771,61 +1729,105 @@
       renderProvidersGrid();
     }
 
-    // ==================== RENDER EXPAT PROVIDERS GRID ====================
+    function toggleProviderReviews(providerId) {
+      if (expandedReviewIds.has(providerId)) {
+        expandedReviewIds.delete(providerId);
+      } else {
+        expandedReviewIds.add(providerId);
+      }
+      renderProvidersGrid();
+    }
+
+    // ==================== RENDER EXPAT PROVIDERS GRID (WEIGHTED RANKING) ====================
     function renderProvidersGrid() {
       const cat = document.getElementById('filter-category').value;
       const subService = document.getElementById('filter-subservice')?.value || 'all';
       const lang = document.getElementById('filter-language').value;
-      const dateIso = document.getElementById('filter-date').value || UPCOMING_DATES[0].iso;
       const mode = document.getElementById('filter-mode').value;
       const keyword = (document.getElementById('filter-keyword')?.value || '').trim().toLowerCase();
 
       state.metrics.searches += 1;
 
+      const globalAvg = getGlobalAverageRating();
+      const totalReviews = getTotalReviewsCount();
+      const summaryEl = document.getElementById('global-rating-summary');
+      if (summaryEl) {
+        summaryEl.textContent = `Platform avg (C): ${globalAvg.toFixed(2)} ★ (${totalReviews} total reviews)`;
+      }
+
       const verifiedProviders = state.providers.filter(p => p.verified && p.active);
-      const filtered = verifiedProviders.filter(p => {
-        if (cat !== 'all' && p.category !== cat) return false;
-        if (subService !== 'all') {
-          const tags = p.subTags || [];
-          const matchesSub = tags.includes(subService) || (p.specialty || '').toLowerCase().includes(subService.toLowerCase());
-          if (!matchesSub) return false;
-        }
-        if (lang !== 'all' && !p.languages.includes(lang)) return false;
-        if (mode !== 'all' && p.mode !== mode) return false;
-        if (keyword) {
-          const hay = `${p.name} ${p.specialty || ''} ${p.bio} ${(p.subTags || []).join(' ')} ${p.languages.join(' ')}`.toLowerCase();
-          if (!hay.includes(keyword)) return false;
-        }
-        return true;
-      });
+      const ranked = verifiedProviders
+        .filter(p => {
+          if (cat !== 'all' && p.category !== cat) return false;
+          if (subService !== 'all') {
+            const tags = p.subTags || [];
+            const matchesSub = tags.includes(subService) || (p.specialty || '').toLowerCase().includes(subService.toLowerCase());
+            if (!matchesSub) return false;
+          }
+          if (lang !== 'all' && !p.languages.includes(lang)) return false;
+          if (mode !== 'all' && p.mode !== mode) return false;
+          if (keyword) {
+            const hay = `${p.name} ${p.specialty || ''} ${p.bio} ${(p.subTags || []).join(' ')} ${p.languages.join(' ')}`.toLowerCase();
+            if (!hay.includes(keyword)) return false;
+          }
+          return true;
+        })
+        .map(p => ({ ...p, stats: getProviderStats(p, globalAvg) }))
+        .sort((a, b) => {
+          if (b.stats.weightedScore !== a.stats.weightedScore) {
+            return b.stats.weightedScore - a.stats.weightedScore;
+          }
+          return b.stats.count - a.stats.count;
+        });
 
       const grid = document.getElementById('providers-grid');
-      if (filtered.length === 0) {
+      if (ranked.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
             <div class="text-3xl">🔎</div>
             <h3 class="text-base font-bold text-slate-900">No exact match for this filter combination</h3>
-            <p class="text-xs text-slate-500 max-w-md mx-auto">Try switching language/mode or use Smart Auto-Match to log your request for priority dispatch.</p>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">Try switching language/mode or use Smart Auto-Match to log your request for priority matching.</p>
             <button onclick="setExpatTab('automatch')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">Try Smart Auto-Match</button>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
+      grid.innerHTML = ranked.map((p, idx) => {
         const meta = CATEGORY_META[p.category] || CATEGORY_META.lawyer;
-        const slots = getProviderAvailableSlots(p, dateIso);
-        const slotsHtml = slots.length > 0
-          ? slots.map(s => `
-              <button onclick="openBookingModal('${p.id}', '${dateIso}', '${s}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 transition">
-                ${s}
-              </button>
-            `).join('')
-          : `<span class="text-xs text-rose-600 font-medium">Fully booked on this date</span>`;
+        const isExpanded = expandedReviewIds.has(p.id);
+        const rankStyle = idx === 0
+          ? 'bg-amber-400 text-slate-900 ring-2 ring-amber-200'
+          : idx === 1
+          ? 'bg-slate-200 text-slate-800'
+          : idx === 2
+          ? 'bg-orange-200 text-orange-900'
+          : 'bg-slate-900 text-white';
 
+        const waDigits = (p.phone || '').replace(/\D/g, '');
         const subTagsHtml = (p.subTags && p.subTags.length)
           ? `<div class="flex flex-wrap gap-1 mt-2">
-              ${p.subTags.slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-medium">${t}</span>`).join('')}
+              ${p.subTags.slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-medium">${escapeHtml(t)}</span>`).join('')}
+            </div>`
+          : '';
+
+        const reviewsListHtml = isExpanded
+          ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-2 max-h-60 overflow-y-auto pr-1">
+              ${p.reviews.length === 0
+                ? `<p class="text-xs text-slate-400 italic">No reviews yet. Be the first expat to review!</p>`
+                : p.reviews.map(r => `
+                    <div class="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-xs">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-bold text-slate-800">${escapeHtml(r.author)}</span>
+                          <span class="tracking-tight">${renderStarsHtml(r.rating, 'text-xs')}</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400">${escapeHtml(r.date || '')}</span>
+                      </div>
+                      <p class="mt-1 text-slate-600 leading-relaxed">${escapeHtml(r.comment)}</p>
+                    </div>
+                  `).join('')
+              }
             </div>`
           : '';
 
@@ -1833,51 +1835,154 @@
           <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-2 mb-3">
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border ${meta.color}">
-                  ${meta.icon} ${meta.label}
-                </span>
-                <div class="text-right">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-full text-[11px] font-extrabold ${rankStyle}" title="Rank #${idx + 1} by Bayesian weighted score">
+                    #${idx + 1}
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border ${meta.color}">
+                    ${meta.icon} ${meta.label}
+                  </span>
+                </div>
+                <div class="text-right shrink-0">
                   <span class="text-lg font-extrabold text-slate-900">€${p.rateEur}</span>
                   <span class="text-[11px] text-slate-400 block">/ hour</span>
                 </div>
               </div>
 
-              <h3 class="text-base font-bold text-slate-900">${p.name}</h3>
-              ${p.specialty ? `<p class="text-xs font-semibold text-brand-700 mt-0.5">${p.specialty}</p>` : ''}
-              <div class="flex items-center gap-2 text-xs text-slate-500 mt-1">
-                <span class="font-semibold text-amber-600">★ ${p.rating.toFixed(2)}</span>
-                <span>(${p.reviewsCount} reviews)</span>
-                <span>•</span>
-                <span>${p.mode}</span>
+              <h3 class="text-base font-bold text-slate-900">${escapeHtml(p.name)}</h3>
+              ${p.specialty ? `<p class="text-xs font-semibold text-brand-700 mt-0.5">${escapeHtml(p.specialty)}</p>` : ''}
+
+              <!-- Star Rating + Bayesian Score -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-2 p-2 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                <div class="flex items-center gap-1.5">
+                  <span class="tracking-tight leading-none">${renderStarsHtml(p.stats.avg, 'text-sm')}</span>
+                  <span class="text-xs font-extrabold text-slate-900">${p.stats.count > 0 ? p.stats.avg.toFixed(1) : 'New'}</span>
+                  <span class="text-[11px] text-slate-500">(${p.stats.count})</span>
+                </div>
+                <span class="text-[10px] font-bold text-indigo-700 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">
+                  Score ${p.stats.weightedScore.toFixed(2)}
+                </span>
               </div>
 
-              <div class="mt-2.5 flex flex-wrap gap-1.5">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">
-                  ✓ ${p.badge}
+              <div class="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
+                  ✓ ${escapeHtml(p.badge)}
                 </span>
-                ${p.languages.map(l => `<span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-semibold">${l}</span>`).join('')}
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">${escapeHtml(p.mode)}</span>
+                ${p.languages.map(l => `<span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-semibold">${escapeHtml(l)}</span>`).join('')}
               </div>
 
               ${subTagsHtml}
 
-              <p class="text-xs text-slate-600 mt-3 leading-relaxed">${p.bio}</p>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">${escapeHtml(p.bio)}</p>
             </div>
 
-            <div class="mt-4 pt-3.5 border-t border-slate-100">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Instant Slots (${dateIso})</span>
-                <span class="text-[10px] text-emerald-600 font-semibold">● GCal Synced</span>
-              </div>
+            <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5">
+              <!-- Direct Contact Buttons -->
               <div class="flex flex-wrap gap-1.5">
-                ${slotsHtml}
+                ${waDigits ? `
+                  <a href="https://wa.me/${waDigits}" target="_blank" rel="noreferrer" class="flex-1 text-center px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                    WhatsApp
+                  </a>
+                ` : ''}
+                ${p.email ? `
+                  <a href="mailto:${escapeHtml(p.email)}" class="flex-1 text-center px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">
+                    Email
+                  </a>
+                ` : ''}
+                <button onclick="openRequestModal('${p.id}')" class="flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition">
+                  Request Service
+                </button>
               </div>
+
+              <!-- Review Actions -->
+              <div class="flex items-center justify-between gap-2">
+                <button onclick="toggleProviderReviews('${p.id}')" class="text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                  ${isExpanded ? '▲ Hide' : '▼'} Reviews (${p.stats.count})
+                </button>
+                <button onclick="openReviewModal('${p.id}')" class="text-xs font-bold text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg transition">
+                  + Leave a Review
+                </button>
+              </div>
+
+              ${reviewsListHtml}
             </div>
           </article>
         `;
       }).join('');
     }
 
-    // ==================== DIRECT BOOKING FLOW ====================
+    // ==================== LEAVE A REVIEW FLOW ====================
+    let activeReviewRating = 5;
+
+    function openReviewModal(providerId) {
+      const provider = state.providers.find(p => p.id === providerId);
+      if (!provider) return;
+      document.getElementById('review-modal-provider-id').value = provider.id;
+      document.getElementById('review-modal-provider-name').textContent = provider.name;
+      document.getElementById('review-author-input').value = '';
+      document.getElementById('review-comment-input').value = '';
+      setReviewRating(5);
+
+      const modal = document.getElementById('review-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReviewModal() {
+      const modal = document.getElementById('review-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setReviewRating(val) {
+      activeReviewRating = Number(val) || 5;
+      const label = document.getElementById('review-rating-label');
+      if (label) label.textContent = `${activeReviewRating} / 5`;
+      document.querySelectorAll('.review-star-btn').forEach(btn => {
+        const starVal = Number(btn.getAttribute('data-star'));
+        if (starVal <= activeReviewRating) {
+          btn.className = 'review-star-btn text-3xl leading-none text-amber-400 transition hover:scale-110';
+        } else {
+          btn.className = 'review-star-btn text-3xl leading-none text-slate-300 transition hover:scale-110';
+        }
+      });
+    }
+
+    function submitReviewForm(event) {
+      event.preventDefault();
+      const providerId = document.getElementById('review-modal-provider-id').value;
+      const author = document.getElementById('review-author-input').value.trim();
+      const comment = document.getElementById('review-comment-input').value.trim();
+      const provider = state.providers.find(p => p.id === providerId);
+      if (!provider || !author || !comment) return;
+
+      const newReview = {
+        id: 'rev-' + Date.now(),
+        author,
+        rating: activeReviewRating,
+        comment,
+        date: new Date().toISOString().slice(0, 10)
+      };
+
+      if (!Array.isArray(provider.reviews)) provider.reviews = [];
+      provider.reviews.unshift(newReview);
+      expandedReviewIds.add(provider.id);
+
+      const newGlobal = getGlobalAverageRating();
+      const newStats = getProviderStats(provider, newGlobal);
+      addLog('REVIEW_ADDED', `${author} rated ${provider.name} ${activeReviewRating}★. New Bayesian score: ${newStats.weightedScore.toFixed(2)}.`);
+
+      persistReviewToSupabase(provider.id, newReview);
+      dispatchAutomationWebhook('NEW_REVIEW', { providerId: provider.id, providerName: provider.name, review: newReview });
+
+      saveState();
+      closeReviewModal();
+      renderAll();
+      showToast('Review Published!', `Leaderboard re-ranked with your ${activeReviewRating}★ review for ${provider.name}.`);
+    }
+
+    // ==================== DIRECT SERVICE REQUEST FLOW ====================
     function getCategoryIntakeFieldsHtml(category) {
       if (category === 'cleaning') {
         return `
@@ -1989,7 +2094,7 @@
       return '';
     }
 
-    function openBookingModal(providerId, dateIso, preselectedSlot) {
+    function openRequestModal(providerId) {
       const provider = state.providers.find(p => p.id === providerId);
       if (!provider) return;
 
@@ -1998,140 +2103,66 @@
       const meta = CATEGORY_META[provider.category] || CATEGORY_META.lawyer;
       document.getElementById('modal-provider-meta').textContent = `${meta.icon} ${meta.label} • ${provider.mode} • Languages: ${provider.languages.join(', ')}`;
       document.getElementById('modal-dynamic-intake').innerHTML = getCategoryIntakeFieldsHtml(provider.category);
+      document.getElementById('modal-rate-display').textContent = `€${provider.rateEur} / hour`;
 
-      const dateSelect = document.getElementById('modal-date');
-      dateSelect.value = dateIso;
-      refreshModalSlots(preselectedSlot);
-
-      const modal = document.getElementById('booking-modal');
+      const modal = document.getElementById('request-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function refreshModalSlots(preferredSlot = null) {
-      const providerId = document.getElementById('modal-provider-id').value;
-      const dateIso = document.getElementById('modal-date').value;
-      const provider = state.providers.find(p => p.id === providerId);
-      const slots = provider ? getProviderAvailableSlots(provider, dateIso) : [];
-
-      const slotSelect = document.getElementById('modal-slot');
-      if (slots.length === 0) {
-        slotSelect.innerHTML = `<option value="">No slots free on this date</option>`;
-      } else {
-        slotSelect.innerHTML = slots.map(s => `<option value="${s}">${s} (Available)</option>`).join('');
-        if (preferredSlot && slots.includes(preferredSlot)) {
-          slotSelect.value = preferredSlot;
-        }
-      }
-      updateModalDurationOptions();
-    }
-
-    function updateModalDurationOptions() {
-      const providerId = document.getElementById('modal-provider-id').value;
-      const dateIso = document.getElementById('modal-date').value;
-      const slot = document.getElementById('modal-slot').value;
-      const provider = state.providers.find(p => p.id === providerId);
-      const durSelect = document.getElementById('modal-duration');
-      if (!durSelect) return;
-
-      const maxHours = (provider && slot) ? getMaxBookableHours(provider, dateIso, slot) : 8;
-      const prevVal = Number(durSelect.value) || 1;
-      const choices = [1, 2, 3, 4, 6, 8];
-
-      durSelect.innerHTML = choices.map(h => {
-        const disabled = h > maxHours;
-        const label = h === 8 ? '8 hours (Full day)' : `${h} ${h === 1 ? 'hour' : 'hours'}`;
-        return `<option value="${h}" ${disabled ? 'disabled' : ''}>${label}${disabled ? ' (Unavailable)' : ''}</option>`;
-      }).join('');
-
-      durSelect.value = prevVal <= maxHours ? String(prevVal) : '1';
-      updateModalPriceBreakdown();
-    }
-
-    function updateModalPriceBreakdown() {
-      const providerId = document.getElementById('modal-provider-id').value;
-      const provider = state.providers.find(p => p.id === providerId);
-      const durationHours = Number(document.getElementById('modal-duration')?.value || 1);
-      const hourly = provider ? provider.rateEur : 50;
-      const total = hourly * durationHours;
-
-      const formulaEl = document.getElementById('modal-rate-formula');
-      if (formulaEl) formulaEl.textContent = `Service Fee (${durationHours}h × €${hourly}/hr)`;
-      document.getElementById('modal-fee-amount').textContent = `€${total.toFixed(2)}`;
-      document.getElementById('modal-total-amount').textContent = `€${total.toFixed(2)}`;
-    }
-
-    function closeBookingModal() {
-      const modal = document.getElementById('booking-modal');
+    function closeRequestModal() {
+      const modal = document.getElementById('request-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    function submitDirectBooking(event) {
+    function submitDirectRequest(event) {
       event.preventDefault();
       const providerId = document.getElementById('modal-provider-id').value;
-      const dateIso = document.getElementById('modal-date').value;
-      const timeSlot = document.getElementById('modal-slot').value;
-      const durationHours = Math.max(1, Number(document.getElementById('modal-duration')?.value || 1));
+      const timeframe = document.getElementById('modal-timeframe').value;
+      const contactMethod = document.getElementById('modal-contact-method').value;
       const expatName = document.getElementById('modal-expat-name').value.trim();
       const expatEmail = document.getElementById('modal-expat-email').value.trim();
       const notes = document.getElementById('modal-notes').value.trim();
-
-      if (!timeSlot) {
-        showToast('No Slot Selected', 'Please pick an available date and time.', 'warning');
-        return;
-      }
 
       const provider = state.providers.find(p => p.id === providerId);
       if (!provider) return;
 
       const intakeSummary = collectIntakeSummary(provider.category);
-      const totalEur = provider.rateEur * durationHours;
-
-      const newBooking = {
-        id: 'BK-' + Math.floor(1000 + Math.random() * 9000),
+      const newRequest = {
+        id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
         providerId: provider.id,
-        date: dateIso,
-        time: timeSlot,
-        durationHours,
+        timeframe,
+        contactMethod,
         expatName,
         expatEmail,
         notes,
         intakeSummary,
-        rateEur: totalEur,
-        status: 'confirmed',
-        matchType: 'Direct Booking',
-        createdAt: 'Just now'
+        rateEur: provider.rateEur,
+        status: 'sent',
+        matchType: 'Direct Request',
+        createdAt: new Date().toISOString().slice(0, 10)
       };
 
-      state.bookings.unshift(newBooking);
-      addLog('BOOKING_CONFIRMED', `${newBooking.id} (Direct Booking): ${expatName} booked ${provider.name} on ${dateIso} at ${timeSlot} (${durationHours}h).`);
-      addLog('GCAL_SYNC', `2-Way Sync: Blocked ${dateIso} ${timeSlot} (${durationHours}h) on ${provider.name}'s calendar & dispatched .ics invite.`);
-      addLog('STRIPE_HOLD', `Authorized €${totalEur.toFixed(2)} escrow hold (${durationHours}h × €${provider.rateEur}/hr • 15% platform fee: €${(totalEur * 0.15).toFixed(2)}).`);
+      state.requests.unshift(newRequest);
+      addLog('SERVICE_REQUEST', `${newRequest.id}: ${expatName} requested ${provider.name} (${timeframe} via ${contactMethod}).`);
+      dispatchAutomationWebhook('NEW_REQUEST', { request: newRequest, provider });
 
-      persistBookingToSupabase(newBooking);
-      dispatchAutomationWebhook('NEW_BOOKING', { booking: newBooking, provider });
-
+      if (expatEmail) state.viewerEmail = expatEmail.toLowerCase();
       saveState();
-      closeBookingModal();
-      if (expatEmail) {
-        state.viewerEmail = expatEmail.toLowerCase();
-        saveState();
-      }
+      closeRequestModal();
       renderAll();
-      showToast('Booking Confirmed & Synced!', `${provider.name} on ${dateIso} at ${timeSlot} (${durationHours}h • €${totalEur}).`);
-      setExpatTab('mybookings');
+      showToast('Request Sent!', `${provider.name} received your request (${timeframe}).`);
+      setExpatTab('myrequests');
     }
 
-    // ==================== SMART AUTO-MATCH FLOW ====================
+    // ==================== SMART AUTO-MATCH (BY BAYESIAN SCORE) ====================
     let lastUnmetSearch = null;
 
     function toggleAutoMatchCustomInput() {
       const cat = document.getElementById('am-category').value;
       const wrap = document.getElementById('am-custom-service-wrapper');
-      if (wrap) {
-        wrap.classList.toggle('hidden', cat !== 'other');
-      }
+      if (wrap) wrap.classList.toggle('hidden', cat !== 'other');
     }
 
     function handleAutoMatchSubmit(event) {
@@ -2141,70 +2172,67 @@
       const category = document.getElementById('am-category').value;
       const customService = (document.getElementById('am-custom-service')?.value || '').trim();
       const language = document.getElementById('am-language').value;
-      const dateIso = document.getElementById('am-date').value;
-      const timeSlot = document.getElementById('am-time').value;
-      const durationHours = Math.max(1, Number(document.getElementById('am-duration')?.value || 1));
+      const timeframe = document.getElementById('am-timeframe').value;
+      const contactMethod = document.getElementById('am-contact-method').value;
       const expatName = document.getElementById('am-name').value.trim();
       const expatEmail = document.getElementById('am-email').value.trim();
       const notes = document.getElementById('am-notes').value.trim();
 
       const fallbackBox = document.getElementById('automatch-fallback');
+      const globalAvg = getGlobalAverageRating();
 
       const candidates = category === 'other'
         ? []
         : state.providers
             .filter(p => p.verified && p.active && p.category === category && p.languages.includes(language))
-            .filter(p => getMaxBookableHours(p, dateIso, timeSlot) >= durationHours)
-            .sort((a, b) => b.rating - a.rating);
+            .map(p => ({ ...p, stats: getProviderStats(p, globalAvg) }))
+            .sort((a, b) => {
+              if (b.stats.weightedScore !== a.stats.weightedScore) {
+                return b.stats.weightedScore - a.stats.weightedScore;
+              }
+              return b.stats.count - a.stats.count;
+            });
 
       if (candidates.length === 0) {
         state.metrics.unmetDemandCount += 1;
-        lastUnmetSearch = { category, customService, language, date: dateIso, time: timeSlot, durationHours, expatName, expatEmail, notes };
+        lastUnmetSearch = { category, customService, language, timeframe, expatName, expatEmail, notes };
         const serviceLabel = category === 'other' && customService ? customService : (CATEGORY_META[category]?.label || category);
         document.getElementById('fallback-reason-text').textContent =
-          `No verified ${serviceLabel} speaking ${language} has ${durationHours}h free on ${dateIso} at ${timeSlot}. Join priority dispatch to get matched within 30 mins.`;
+          `No verified ${serviceLabel} speaking ${language} is listed yet. Join priority dispatch so we can recruit & match one quickly.`;
         fallbackBox.classList.remove('hidden');
-        addLog('UNMET_DEMAND', `Auto-Match miss: ${serviceLabel} (${language}) on ${dateIso} ${timeSlot} (${durationHours}h). Fallback triggered.`);
+        addLog('UNMET_DEMAND', `Auto-Match miss: ${serviceLabel} (${language}, ${timeframe}). Fallback triggered.`);
         saveState();
         renderAdminDashboard();
-        showToast('No Instant Slot Found', 'Unmet demand captured — join Priority Waitlist below.', 'warning');
+        showToast('No Specialist Found', 'Unmet demand captured — join Priority Waitlist below.', 'warning');
         return;
       }
 
       fallbackBox.classList.add('hidden');
       const matched = candidates[0];
-      const totalEur = matched.rateEur * durationHours;
-      const newBooking = {
-        id: 'BK-' + Math.floor(1000 + Math.random() * 9000),
+      const newRequest = {
+        id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
         providerId: matched.id,
-        date: dateIso,
-        time: timeSlot,
-        durationHours,
+        timeframe,
+        contactMethod,
         expatName,
         expatEmail,
         notes,
-        intakeSummary: 'Smart Auto-Match Priority Assignment',
-        rateEur: totalEur,
-        status: 'confirmed',
+        intakeSummary: `Top-Rated Bayesian Match (Score ${matched.stats.weightedScore.toFixed(2)})`,
+        rateEur: matched.rateEur,
+        status: 'sent',
         matchType: 'Smart Auto-Match',
-        createdAt: 'Just now'
+        createdAt: new Date().toISOString().slice(0, 10)
       };
 
-      state.bookings.unshift(newBooking);
-      addLog('AUTO_MATCH_SUCCESS', `Matched ${expatName} with top-rated ${matched.name} (${matched.rating}★) on ${dateIso} ${timeSlot} (${durationHours}h).`);
-      addLog('GCAL_SYNC', `2-Way Sync: Blocked ${dateIso} ${timeSlot} (${durationHours}h) on ${matched.name}'s Google Calendar.`);
+      state.requests.unshift(newRequest);
+      addLog('AUTO_MATCH_SUCCESS', `Matched ${expatName} with #1 ${matched.name} (score ${matched.stats.weightedScore.toFixed(2)}) for ${timeframe}.`);
+      dispatchAutomationWebhook('NEW_REQUEST', { request: newRequest, provider: matched });
 
-      persistBookingToSupabase(newBooking);
-      dispatchAutomationWebhook('NEW_BOOKING', { booking: newBooking, provider: matched });
-
+      if (expatEmail) state.viewerEmail = expatEmail.toLowerCase();
       saveState();
-      if (expatEmail) {
-        state.viewerEmail = expatEmail.toLowerCase();
-        saveState();
-      }
       renderAll();
-      showToast('Auto-Matched & Confirmed!', `Assigned ${matched.name} (${durationHours}h • €${totalEur}) at ${timeSlot}.`);
-      setExpatTab('mybookings');
+      showToast('Matched With Top Specialist!', `Sent to ${matched.name} (score ${matched.stats.weightedScore.toFixed(2)}).`);
+      setExpatTab('myrequests');
     }
 
     function joinPriorityWaitlist() {
@@ -2214,15 +2242,14 @@
         category: lastUnmetSearch.category,
         customService: lastUnmetSearch.customService || '',
         language: lastUnmetSearch.language,
-        date: lastUnmetSearch.date,
-        time: lastUnmetSearch.time,
+        timeframe: lastUnmetSearch.timeframe || 'Flexible',
         expatEmail: lastUnmetSearch.expatEmail,
         notes: lastUnmetSearch.notes,
         timestamp: 'Just now'
       };
       state.demandLeads.unshift(lead);
       const serviceTitle = lead.customService ? `${CATEGORY_META[lead.category]?.label || lead.category}: ${lead.customService}` : (CATEGORY_META[lead.category]?.label || lead.category);
-      addLog('DEMAND_LEAD', `Unmet Demand Captured (${lead.id}): ${serviceTitle} in ${lead.language} on ${lead.date} ${lead.time}.`);
+      addLog('DEMAND_LEAD', `Unmet Demand Captured (${lead.id}): ${serviceTitle} in ${lead.language} (${lead.timeframe}).`);
 
       persistLeadToSupabase(lead);
       dispatchAutomationWebhook('WAITLIST_LEAD', { lead });
@@ -2233,120 +2260,66 @@
       showToast('Added to Priority Dispatch!', 'Operations & standby specialists notified.');
     }
 
-    // ==================== MY BOOKINGS (SELF-SERVICE RESCHEDULE / CANCEL) ====================
+    // ==================== MY REQUESTS ====================
     function updateViewerEmail(emailVal) {
-      const clean = (emailVal || '').trim().toLowerCase();
-      state.viewerEmail = clean;
+      state.viewerEmail = (emailVal || '').trim().toLowerCase();
       saveState();
-      renderMyBookings();
+      renderMyRequests();
     }
 
-    function renderMyBookings() {
-      const list = document.getElementById('expat-bookings-list');
-      const filterInput = document.getElementById('my-bookings-email-filter');
+    function renderMyRequests() {
+      const list = document.getElementById('expat-requests-list');
+      const filterInput = document.getElementById('my-requests-email-filter');
       const activeEmail = (state.viewerEmail || '').trim().toLowerCase();
       if (filterInput && document.activeElement !== filterInput) {
         filterInput.value = activeEmail;
       }
 
       if (!activeEmail) {
-        document.getElementById('my-bookings-count').textContent = '0';
-        list.innerHTML = `<p class="text-sm text-slate-500">Enter the email address you used when booking above (or create a new booking) to view and manage only your own reservations.</p>`;
+        document.getElementById('my-requests-count').textContent = '0';
+        list.innerHTML = `<p class="text-sm text-slate-500">Enter the email address you used when sending a request above (or submit a new request) to view and follow up with your matched specialists.</p>`;
         return;
       }
 
-      const personalBookings = state.bookings.filter(
-        b => (b.expatEmail || '').toLowerCase() === activeEmail
-      );
-      document.getElementById('my-bookings-count').textContent = personalBookings.filter(b => b.status === 'confirmed').length;
+      const personalRequests = state.requests.filter(r => (r.expatEmail || '').toLowerCase() === activeEmail);
+      document.getElementById('my-requests-count').textContent = personalRequests.length;
 
-      if (personalBookings.length === 0) {
-        list.innerHTML = `<p class="text-sm text-slate-500">No bookings found for <strong>${activeEmail}</strong> yet. Enter your booking email above or create a new booking.</p>`;
+      if (personalRequests.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-500">No requests found for <strong>${escapeHtml(activeEmail)}</strong> yet.</p>`;
         return;
       }
 
-      list.innerHTML = personalBookings.map(bk => {
-        const provider = state.providers.find(p => p.id === bk.providerId) || { name: 'Specialist', category: 'lawyer', mode: 'Online' };
+      list.innerHTML = personalRequests.map(req => {
+        const provider = state.providers.find(p => p.id === req.providerId) || { name: 'Specialist', category: 'lawyer', mode: 'Online', phone: '', email: '' };
         const meta = CATEGORY_META[provider.category] || CATEGORY_META.lawyer;
-        const isCancelled = bk.status === 'cancelled';
-
-        const freeSlotsSameDay = !isCancelled ? getProviderAvailableSlots(provider, bk.date) : [];
-        const rescheduleOptions = freeSlotsSameDay.map(s => `<option value="${s}">${s}</option>`).join('');
+        const waDigits = (provider.phone || '').replace(/\D/g, '');
 
         return `
-          <div class="rounded-2xl border ${isCancelled ? 'border-slate-200 bg-slate-50 opacity-75' : 'border-slate-200 bg-white'} p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-mono font-bold text-slate-500">${bk.id}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isCancelled ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
-                  ${isCancelled ? 'Cancelled & Slot Released' : '✓ Confirmed & Calendar Synced'}
-                </span>
-                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold">${bk.matchType}</span>
+                <span class="text-xs font-mono font-bold text-slate-500">${escapeHtml(req.id)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Request Sent</span>
+                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold">${escapeHtml(req.matchType)}</span>
               </div>
-              <h3 class="text-base font-bold text-slate-900">${meta.icon} ${provider.name}</h3>
+              <h3 class="text-base font-bold text-slate-900">${meta.icon} ${escapeHtml(provider.name)}</h3>
               <p class="text-xs text-slate-600">
-                📅 <strong>${bk.date}</strong> at <strong>${bk.time}</strong> (${bk.durationHours || 1}h) • ${provider.mode} • <strong>€${bk.rateEur}</strong>
+                ⏱ Timeframe: <strong>${escapeHtml(req.timeframe)}</strong> • Preferred: <strong>${escapeHtml(req.contactMethod || 'WhatsApp')}</strong> • €${req.rateEur}/hr
               </p>
-              ${bk.intakeSummary ? `<p class="text-xs text-brand-700 font-medium">📋 ${bk.intakeSummary}</p>` : ''}
-              ${bk.notes ? `<p class="text-xs text-slate-500 italic">"${bk.notes}"</p>` : ''}
+              ${req.intakeSummary ? `<p class="text-xs text-brand-700 font-medium">📋 ${escapeHtml(req.intakeSummary)}</p>` : ''}
+              ${req.notes ? `<p class="text-xs text-slate-500 italic">"${escapeHtml(req.notes)}"</p>` : ''}
             </div>
 
-            ${!isCancelled ? `
-              <div class="flex flex-wrap items-center gap-2">
-                ${freeSlotsSameDay.length > 0 ? `
-                  <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-1">
-                    <select id="resched-slot-${bk.id}" class="bg-transparent text-xs font-semibold px-2 py-1 text-slate-700 focus:outline-none">
-                      ${rescheduleOptions}
-                    </select>
-                    <button onclick="rescheduleBooking('${bk.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-brand-50 hover:text-brand-700 text-xs font-semibold transition">
-                      Move Time
-                    </button>
-                  </div>
-                ` : ''}
-                <button onclick="cancelBooking('${bk.id}')" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
-                  Cancel Booking
-                </button>
-              </div>
-            ` : ''}
+            <div class="flex flex-wrap items-center gap-2">
+              ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noreferrer" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">WhatsApp</a>` : ''}
+              ${provider.email ? `<a href="mailto:${escapeHtml(provider.email)}" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Email</a>` : ''}
+              <button onclick="openReviewModal('${provider.id}')" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                ★ Leave Review
+              </button>
+            </div>
           </div>
         `;
       }).join('');
-    }
-
-    function rescheduleBooking(bookingId) {
-      const bk = state.bookings.find(b => b.id === bookingId);
-      if (!bk) return;
-      const newSlot = document.getElementById(`resched-slot-${bookingId}`)?.value;
-      if (!newSlot) return;
-
-      const oldTime = bk.time;
-      bk.time = newSlot;
-      const provider = state.providers.find(p => p.id === bk.providerId);
-      addLog('AUTO_RESCHEDULE', `Booking ${bk.id} moved from ${oldTime} to ${newSlot}. Google Calendar updated automatically.`);
-      addLog('STRIPE_RELEASE', `Updated escrow hold schedule for ${bk.id}.`);
-
-      persistBookingToSupabase(bk);
-      dispatchAutomationWebhook('BOOKING_RESCHEDULED', { booking: bk, oldTime, newTime: newSlot, provider });
-
-      saveState();
-      renderAll();
-      showToast('Booking Rescheduled', `Moved to ${bk.date} at ${newSlot} & calendar updated.`);
-    }
-
-    function cancelBooking(bookingId) {
-      const bk = state.bookings.find(b => b.id === bookingId);
-      if (!bk) return;
-      bk.status = 'cancelled';
-      const provider = state.providers.find(p => p.id === bk.providerId);
-      addLog('AUTO_CANCEL', `Booking ${bk.id} cancelled by Expat. Slot ${bk.date} ${bk.time} immediately released on ${provider?.name || 'provider'} calendar.`);
-      addLog('STRIPE_RELEASE', `Voided €${bk.rateEur.toFixed(2)} escrow authorization for ${bk.id}.`);
-
-      persistBookingToSupabase(bk);
-      dispatchAutomationWebhook('BOOKING_CANCELLED', { booking: bk, provider });
-
-      saveState();
-      renderAll();
-      showToast('Booking Cancelled', 'Slot released back to live marketplace availability.', 'info');
     }
 
     // ==================== PROVIDER AUTH & PRIVATE DASHBOARD ====================
@@ -2441,7 +2414,7 @@
     function logoutProvider() {
       const prev = state.providers.find(p => p.id === state.loggedInProviderId);
       state.loggedInProviderId = null;
-      providerLoginChallenge = { providerId: null, code: '' };
+      providerLoginChallenge = { providerId: null, phoneE164: '', channel: '', codeHash: '', expiresAt: 0 };
       saveState();
       if (prev) addLog('PROVIDER_LOGOUT', `Specialist ${prev.name} signed out.`);
       renderProviderDashboard();
@@ -2469,45 +2442,15 @@
 
       const headingEl = document.getElementById('auth-provider-heading');
       if (headingEl) {
-        headingEl.textContent = `${provider.name} — My Calendar & Bookings`;
+        headingEl.textContent = `${provider.name} — My Reviews & Requests`;
       }
 
-      const todayIso = UPCOMING_DATES[0].iso;
-      const confirmedBookings = state.bookings.filter(b => b.providerId === provider.id && b.status === 'confirmed');
-
-      const slotsControlHtml = STANDARD_SLOTS.map(slot => {
-        const isBooked = confirmedBookings.some(b => b.date === todayIso && b.time === slot);
-        const manualBlock = provider.busyBlocks.find(b => b.date === todayIso && b.time === slot);
-
-        if (isBooked) {
-          return `
-            <div class="flex items-center justify-between p-3 rounded-xl bg-brand-50 border border-brand-200">
-              <div>
-                <span class="font-bold text-sm text-brand-900">${slot}</span>
-                <span class="block text-[11px] text-brand-700 font-medium">Booked via ExpatEase</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-semibold">Locked</span>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="flex items-center justify-between p-3 rounded-xl border ${manualBlock ? 'bg-rose-50/70 border-rose-200' : 'bg-emerald-50/60 border-emerald-200'}">
-            <div>
-              <span class="font-bold text-sm text-slate-900">${slot}</span>
-              <span class="block text-[11px] ${manualBlock ? 'text-rose-700' : 'text-emerald-700'} font-medium">
-                ${manualBlock ? manualBlock.reason : 'Open for Instant Booking'}
-              </span>
-            </div>
-            <button onclick="toggleProviderSlotBlock('${provider.id}', '${todayIso}', '${slot}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${manualBlock ? 'bg-white border-rose-300 text-rose-700 hover:bg-rose-100' : 'bg-white border-emerald-300 text-emerald-700 hover:bg-emerald-100'}">
-              ${manualBlock ? 'Unblock Slot' : 'Simulate GCal Busy'}
-            </button>
-          </div>
-        `;
-      }).join('');
+      const globalAvg = getGlobalAverageRating();
+      const stats = getProviderStats(provider, globalAvg);
+      const myRequests = state.requests.filter(r => r.providerId === provider.id);
 
       container.innerHTML = `
-        <!-- Left Col: Own Profile & Sync Status -->
+        <!-- Left Col: Own Profile & Status -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-1 rounded-full text-xs font-bold ${provider.verified ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
@@ -2515,61 +2458,73 @@
             </span>
             <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
               <input type="checkbox" ${provider.active ? 'checked' : ''} onchange="toggleProviderActive('${provider.id}')" class="rounded text-brand-600 focus:ring-brand-500" />
-              Accepting Bookings
+              Accepting Requests
             </label>
           </div>
 
           <div>
-            <h2 class="text-lg font-bold text-slate-900">${provider.name}</h2>
-            <p class="text-xs text-slate-500 mt-0.5">${provider.badge} • €${provider.rateEur}/hr</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">${provider.email || ''} ${provider.phone ? `• ${provider.phone}` : ''}</p>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${provider.bio}</p>
+            <h2 class="text-lg font-bold text-slate-900">${escapeHtml(provider.name)}</h2>
+            <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(provider.badge)} • €${provider.rateEur}/hr</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(provider.email || '')} ${provider.phone ? `• ${escapeHtml(provider.phone)}` : ''}</p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(provider.bio)}</p>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2 text-xs">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-700">2-Way Google Calendar</span>
-              <span class="text-emerald-600 font-bold">● Connected</span>
+              <span class="font-semibold text-slate-700">Average Rating</span>
+              <span class="font-extrabold text-slate-900">${stats.count > 0 ? stats.avg.toFixed(2) : '—'} ★ (${stats.count})</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-700">Anti-Double-Book Buffer</span>
-              <span class="text-slate-600 font-medium">${provider.bufferMins} mins</span>
+              <span class="font-semibold text-slate-700">Bayesian Weighted Score</span>
+              <span class="text-indigo-700 font-bold">${stats.weightedScore.toFixed(2)}</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-700">Stripe Connect Payouts</span>
-              <span class="text-emerald-600 font-bold">Instant Escrow Enabled</span>
+              <span class="font-semibold text-slate-700">Direct Contact</span>
+              <span class="text-emerald-600 font-bold">WhatsApp & Email Live</span>
             </div>
           </div>
         </div>
 
-        <!-- Middle Col: Today's Live Availability Toggle -->
+        <!-- Middle Col: My Reviews & Client Feedback -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
           <div>
-            <h3 class="text-base font-bold text-slate-900">Today's Live Slots (${todayIso})</h3>
-            <p class="text-xs text-slate-500">Block or open your own slots in real time.</p>
+            <h3 class="text-base font-bold text-slate-900">My Reviews & Client Feedback</h3>
+            <p class="text-xs text-slate-500">${stats.count} verified expat review(s) affecting your rank.</p>
           </div>
-          <div class="space-y-2.5">
-            ${slotsControlHtml}
+          <div class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+            ${(provider.reviews || []).length === 0
+              ? `<p class="text-xs text-slate-400 py-6 text-center">No reviews yet. Ask your recent expat clients to rate you!</p>`
+              : provider.reviews.map(r => `
+                  <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-bold text-slate-900">${escapeHtml(r.author)}</span>
+                      <span class="text-[10px] text-slate-400">${escapeHtml(r.date || '')}</span>
+                    </div>
+                    <div>${renderStarsHtml(r.rating, 'text-xs')}</div>
+                    <p class="text-slate-600 leading-relaxed">${escapeHtml(r.comment)}</p>
+                  </div>
+                `).join('')
+            }
           </div>
         </div>
 
-        <!-- Right Col: Own Upcoming Confirmed Bookings -->
+        <!-- Right Col: Incoming Service Requests -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
           <div>
-            <h3 class="text-base font-bold text-slate-900">My Client Appointments</h3>
-            <p class="text-xs text-slate-500">Only bookings assigned to your profile appear here.</p>
+            <h3 class="text-base font-bold text-slate-900">Incoming Service Requests</h3>
+            <p class="text-xs text-slate-500">Only requests sent to your profile appear here.</p>
           </div>
-          ${confirmedBookings.length === 0
-            ? `<p class="text-xs text-slate-400 py-6 text-center">No active bookings yet for your profile.</p>`
-            : confirmedBookings.map(b => `
+          ${myRequests.length === 0
+            ? `<p class="text-xs text-slate-400 py-6 text-center">No incoming requests yet for your profile.</p>`
+            : myRequests.map(r => `
                 <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1 text-xs">
                   <div class="flex justify-between font-bold text-slate-900">
-                    <span>${b.expatName}</span>
-                    <span class="text-emerald-700">€${b.rateEur}</span>
+                    <span>${escapeHtml(r.expatName)}</span>
+                    <span class="text-brand-700">${escapeHtml(r.timeframe)}</span>
                   </div>
-                  <p class="text-slate-600">📅 ${b.date} at <strong>${b.time}</strong> (${b.durationHours || 1}h)</p>
-                  ${b.intakeSummary ? `<p class="text-brand-700 font-medium">📋 ${b.intakeSummary}</p>` : ''}
-                  <p class="text-slate-500 truncate">${b.notes || 'Standard consultation'}</p>
+                  <p class="text-slate-600">📧 ${escapeHtml(r.expatEmail)} • via ${escapeHtml(r.contactMethod || 'WhatsApp')}</p>
+                  ${r.intakeSummary ? `<p class="text-brand-700 font-medium">📋 ${escapeHtml(r.intakeSummary)}</p>` : ''}
+                  <p class="text-slate-500 italic">"${escapeHtml(r.notes || '')}"</p>
                 </div>
               `).join('')
           }
@@ -2577,31 +2532,12 @@
       `;
     }
 
-    function toggleProviderSlotBlock(providerId, dateIso, slot) {
-      if (state.loggedInProviderId !== providerId) return;
-      const provider = state.providers.find(p => p.id === providerId);
-      if (!provider) return;
-      const idx = provider.busyBlocks.findIndex(b => b.date === dateIso && b.time === slot);
-      if (idx >= 0) {
-        provider.busyBlocks.splice(idx, 1);
-        addLog('GCAL_SYNC', `External event removed on ${provider.name}'s Google Calendar (${dateIso} ${slot} now open).`);
-        showToast('Slot Unblocked', `${slot} is live again for expat bookings.`);
-      } else {
-        provider.busyBlocks.push({ date: dateIso, time: slot, reason: 'Google Calendar: Busy Event' });
-        addLog('GCAL_SYNC', `Detected external busy event on ${provider.name}'s Google Calendar (${dateIso} ${slot} blocked).`);
-        showToast('Google Calendar Synced', `${slot} automatically blocked to prevent double-booking.`, 'info');
-      }
-      persistProviderToSupabase(provider);
-      saveState();
-      renderAll();
-    }
-
     function toggleProviderActive(providerId) {
       if (state.loggedInProviderId !== providerId) return;
       const provider = state.providers.find(p => p.id === providerId);
       if (!provider) return;
       provider.active = !provider.active;
-      addLog('SUPPLY_STATUS', `${provider.name} availability set to ${provider.active ? 'ACTIVE' : 'PAUSED'}.`);
+      addLog('SUPPLY_STATUS', `${provider.name} status set to ${provider.active ? 'ACCEPTING REQUESTS' : 'PAUSED'}.`);
       persistProviderToSupabase(provider);
       saveState();
       renderAll();
@@ -2726,7 +2662,6 @@
     function submitProviderOnboarding(event) {
       event.preventDefault();
 
-      // 1. Anti-bot honeypot guard
       const honeypot = (document.getElementById('ob-hp-website')?.value || '').trim();
       if (honeypot) {
         addLog('ANTISPAM_BLOCK', 'Blocked automated bot submission via honeypot field.');
@@ -2734,7 +2669,6 @@
         return;
       }
 
-      // 2. Session rate limit (max 3 applications per 10 minutes)
       const recentSubs = JSON.parse(localStorage.getItem('expatease_ob_timestamps') || '[]')
         .filter(ts => Date.now() - ts < 10 * 60 * 1000);
       if (recentSubs.length >= 3) {
@@ -2753,7 +2687,6 @@
       const phone = (document.getElementById('ob-phone')?.value || '').trim();
       const agreed = Boolean(document.getElementById('ob-anti-scam-agree')?.checked);
 
-      // 3. Anti-scam content checks
       if (name.length < 3 || bio.length < 15) {
         showToast('Incomplete Details', 'Provide a valid name and at least 15 characters in bio/credentials.', 'warning');
         return;
@@ -2764,10 +2697,9 @@
         return;
       }
 
-      // 4. MFA SMS verification required
       const normalizedPhone = normalizePhoneE164(phone);
       if (!onboardingSmsState.verified || onboardingSmsState.phoneE164 !== normalizedPhone) {
-        showToast('SMS MFA Required', 'Please send and verify the 6-digit SMS code before submitting.', 'warning');
+        showToast('WhatsApp 2FA Required', 'Please send and verify the 6-digit WhatsApp code before submitting.', 'warning');
         return;
       }
 
@@ -2800,20 +2732,16 @@
         languages: languages.length ? languages : ['English'],
         rateEur,
         mode,
-        rating: 5.0,
-        reviewsCount: 0,
         verified: false,
         active: true,
-        gcalConnected: true,
-        bufferMins: 30,
-        badge: 'SMS MFA Verified • Pending Admin Review',
+        badge: 'WhatsApp 2FA Verified • Pending Admin Review',
         bio,
-        busyBlocks: []
+        reviews: []
       };
 
       state.providers.push(newProv);
       state.loggedInProviderId = newProv.id;
-      addLog('ONBOARDING', `New provider application submitted: ${name} (${CATEGORY_META[category]?.icon || ''} ${CATEGORY_META[category]?.label || category} — ${specialty || 'General'}). Queued for Admin verification.`);
+      addLog('ONBOARDING', `New provider application submitted: ${name} (${CATEGORY_META[category]?.icon || ''} ${CATEGORY_META[category]?.label || category}). Queued for Admin verification.`);
 
       persistProviderToSupabase(newProv);
       dispatchAutomationWebhook('NEW_PROVIDER', { provider: newProv });
@@ -2826,28 +2754,25 @@
 
     // ==================== ADMIN & DEMAND VALIDATION ====================
     function renderAdminDashboard() {
-      const confirmedBookings = state.bookings.filter(b => b.status === 'confirmed');
-      const gmvEur = confirmedBookings.reduce((sum, b) => sum + b.rateEur, 0);
-      const netRevenueEur = gmvEur * 0.15;
-      const conversionRate = state.metrics.searches > 0
-        ? Math.min(100, Math.round((confirmedBookings.length / Math.max(1, state.metrics.autoMatchAttempts)) * 100))
-        : 0;
+      const globalAvg = getGlobalAverageRating();
+      const totalReviews = getTotalReviewsCount();
+      const activeCount = state.providers.filter(p => p.verified && p.active).length;
 
       document.getElementById('admin-kpi-cards').innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <span class="text-xs font-semibold text-slate-500">Confirmed Bookings</span>
-          <p class="text-2xl font-extrabold text-slate-900 mt-1">${confirmedBookings.length}</p>
-          <span class="text-[11px] text-emerald-600 font-semibold">100% automated calendar sync</span>
+          <span class="text-xs font-semibold text-slate-500">Verified Specialists</span>
+          <p class="text-2xl font-extrabold text-slate-900 mt-1">${activeCount}</p>
+          <span class="text-[11px] text-emerald-600 font-semibold">Live in ranked directory</span>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <span class="text-xs font-semibold text-slate-500">Gross Booking Volume</span>
-          <p class="text-2xl font-extrabold text-slate-900 mt-1">€${gmvEur.toFixed(0)}</p>
-          <span class="text-[11px] text-brand-600 font-semibold">Platform Take (15%): €${netRevenueEur.toFixed(2)}</span>
+          <span class="text-xs font-semibold text-slate-500">Total Expat Reviews</span>
+          <p class="text-2xl font-extrabold text-slate-900 mt-1">${totalReviews}</p>
+          <span class="text-[11px] text-amber-600 font-semibold">Platform avg: ${globalAvg.toFixed(2)} ★</span>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <span class="text-xs font-semibold text-slate-500">Auto-Match Conversion</span>
-          <p class="text-2xl font-extrabold text-slate-900 mt-1">${conversionRate}%</p>
-          <span class="text-[11px] text-slate-500">${state.metrics.autoMatchAttempts} instant match requests</span>
+          <span class="text-xs font-semibold text-slate-500">Service Requests</span>
+          <p class="text-2xl font-extrabold text-slate-900 mt-1">${state.requests.length}</p>
+          <span class="text-[11px] text-brand-600 font-semibold">Direct & Auto-Match</span>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <span class="text-xs font-semibold text-slate-500">Unmet Demand Signals</span>
@@ -2856,7 +2781,6 @@
         </div>
       `;
 
-      // Pending providers
       const pending = state.providers.filter(p => !p.verified);
       document.getElementById('pending-count-badge').textContent = `${pending.length} Pending`;
       const pendingContainer = document.getElementById('admin-pending-providers');
@@ -2869,9 +2793,9 @@
           return `
             <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h4 class="text-sm font-bold text-slate-900">${p.name}</h4>
-                <p class="text-xs text-slate-600">${meta.icon} ${meta.label}${p.specialty ? ` • ${p.specialty}` : ''} • €${p.rateEur}/hr • ${p.languages.join(', ')}</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">${p.bio}</p>
+                <h4 class="text-sm font-bold text-slate-900">${escapeHtml(p.name)}</h4>
+                <p class="text-xs text-slate-600">${meta.icon} ${meta.label}${p.specialty ? ` • ${escapeHtml(p.specialty)}` : ''} • €${p.rateEur}/hr • ${escapeHtml(p.languages.join(', '))}</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(p.bio)}</p>
               </div>
               <button onclick="approveProvider('${p.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">
                 ✓ Approve & Publish
@@ -2881,24 +2805,25 @@
         }).join('');
       }
 
-      // Demand leads
       document.getElementById('leads-count-badge').textContent = `${state.demandLeads.length} Leads`;
       const leadsContainer = document.getElementById('admin-demand-leads');
-      leadsContainer.innerHTML = state.demandLeads.map(l => {
-        const meta = CATEGORY_META[l.category] || CATEGORY_META.other;
-        const customBadge = l.customService ? `<span class="block text-[11px] font-semibold text-brand-700">Requested: ${l.customService}</span>` : '';
-        return `
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-2 text-xs">
-            <div>
-              <span class="font-bold text-slate-900">${meta.icon} ${meta.label} (${l.language})</span>
-              ${customBadge}
-              <p class="text-slate-600">Requested: ${l.date} at ${l.time} • <strong>${l.expatEmail}</strong></p>
-              ${l.notes ? `<p class="text-slate-500 italic mt-0.5">"${l.notes}"</p>` : ''}
-            </div>
-            <span class="text-[10px] font-mono text-slate-400 shrink-0">${l.timestamp}</span>
-          </div>
-        `;
-      }).join('');
+      leadsContainer.innerHTML = state.demandLeads.length === 0
+        ? `<p class="text-xs text-slate-400 py-4 text-center">No unmet demand leads captured yet.</p>`
+        : state.demandLeads.map(l => {
+            const meta = CATEGORY_META[l.category] || CATEGORY_META.other;
+            const customBadge = l.customService ? `<span class="block text-[11px] font-semibold text-brand-700">Requested: ${escapeHtml(l.customService)}</span>` : '';
+            return `
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-2 text-xs">
+                <div>
+                  <span class="font-bold text-slate-900">${meta.icon} ${meta.label} (${escapeHtml(l.language)})</span>
+                  ${customBadge}
+                  <p class="text-slate-600">Timeframe: ${escapeHtml(l.timeframe || 'Flexible')} • <strong>${escapeHtml(l.expatEmail)}</strong></p>
+                  ${l.notes ? `<p class="text-slate-500 italic mt-0.5">"${escapeHtml(l.notes)}"</p>` : ''}
+                </div>
+                <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(l.timestamp)}</span>
+              </div>
+            `;
+          }).join('');
 
       renderAutomationLogs();
     }
@@ -2908,14 +2833,14 @@
       if (!provider) return;
       provider.verified = true;
       provider.badge = 'Verified Credential & Background Check';
-      addLog('ADMIN_VERIFY', `Verified credentials for ${provider.name} (${CATEGORY_META[provider.category]?.icon || ''} ${CATEGORY_META[provider.category]?.label || provider.category}). Profile is now live in Expat search & Auto-Match.`);
+      addLog('ADMIN_VERIFY', `Verified credentials for ${provider.name}. Profile is now live in ranked directory.`);
 
       persistProviderToSupabase(provider);
       dispatchAutomationWebhook('PROVIDER_VERIFIED', { provider });
 
       saveState();
       renderAll();
-      showToast('Provider Verified & Live!', `${provider.name} is now bookable by expats.`);
+      showToast('Provider Verified & Live!', `${provider.name} is now visible in ExpatEase search.`);
     }
 
     function renderAutomationLogs() {
@@ -2923,9 +2848,9 @@
       if (!container) return;
       container.innerHTML = state.logs.map(item => `
         <div class="flex items-start gap-2.5 border-b border-slate-800 pb-1.5">
-          <span class="text-slate-500 shrink-0">[${item.time}]</span>
-          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 text-[10px] font-bold shrink-0">${item.type}</span>
-          <span class="text-slate-300">${item.msg}</span>
+          <span class="text-slate-500 shrink-0">[${escapeHtml(item.time)}]</span>
+          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 text-[10px] font-bold shrink-0">${escapeHtml(item.type)}</span>
+          <span class="text-slate-300">${escapeHtml(item.msg)}</span>
         </div>
       `).join('');
     }
@@ -2942,34 +2867,34 @@
           title: 'About Us — ExpatEase',
           html: `
             <p><strong>ExpatEase</strong> connects expats and international residents in Prague and online with verified local specialists across legal, tax, home care, translation, childcare, relocation, Czech courses, and therapy.</p>
-            <p>Our goal is transparent pricing, real-time calendar availability, and zero-friction booking in languages you understand.</p>
+            <p>Our directory uses real 1–5★ expat reviews and Bayesian weighted ranking so consistently trusted specialists always rise to the top.</p>
           `
         },
         contact: {
           title: 'Contact Us',
           html: `
-            <p>Have a question about a booking, specialist verification, or partnership?</p>
+            <p>Have a question about a specialist, review moderation, or partnership?</p>
             <p><strong>Support Email:</strong> support@expatease.cz<br/><strong>Location:</strong> Prague, Czech Republic (CET/CEST)</p>
           `
         },
         terms: {
           title: 'Terms of Use',
           html: `
-            <p>By using ExpatEase, clients and service providers agree to provide accurate information, respect scheduled appointments, and refrain from spam, fraud, or deceptive listings.</p>
-            <p>All provider applications undergo MFA SMS verification and administrative review prior to public activation.</p>
+            <p>By using ExpatEase, clients and service providers agree to provide accurate information, submit honest reviews, and refrain from spam, fraud, or deceptive listings.</p>
+            <p>All provider applications undergo WhatsApp 2FA verification and administrative review prior to public activation.</p>
           `
         },
         gdpr: {
           title: 'GDPR Compliance Notice',
           html: `
-            <p>We process personal data in accordance with Regulation (EU) 2016/679 (GDPR) strictly to deliver booking coordination, calendar scheduling, and requested support.</p>
+            <p>We process personal data in accordance with Regulation (EU) 2016/679 (GDPR) strictly to deliver service matching, review integrity, and requested support.</p>
             <p>You may request access, correction, or deletion of your personal data at any time via <strong>support@expatease.cz</strong>.</p>
           `
         },
         privacy: {
           title: 'Privacy Policy',
           html: `
-            <p>ExpatEase collects only the contact, scheduling, and intake details necessary to fulfill your selected service request and prevent abuse or spam.</p>
+            <p>ExpatEase collects only the contact, review, and intake details necessary to fulfill your selected service request and prevent abuse or spam.</p>
             <p>We do not sell personal user data to third-party data brokers.</p>
           `
         }
@@ -2994,17 +2919,14 @@
     function renderAll() {
       syncAdminNavUI();
       applyTranslations();
-      populateDateSelects();
       renderProvidersGrid();
-      renderMyBookings();
+      renderMyRequests();
       renderProviderDashboard();
       renderAdminDashboard();
     }
 
-    // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       initBackendClients();
-      populateDateSelects();
       const initialRole = state.role === 'admin' && !state.isAdminAuthenticated ? 'expat' : (state.role || 'expat');
       switchRole(initialRole);
       setExpatTab(state.expatTab || 'browse');
