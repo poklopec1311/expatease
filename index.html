@@ -948,136 +948,25 @@
     const expandedReviewIds = new Set(['prov-3', 'prov-1']);
 
     const CATEGORY_META = {
-      lawyer: { label: 'Lawyer', icon: '⚖️', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-      accountant: { label: 'Accountant', icon: '📊', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-      cleaning: { label: 'Cleaning & Home Care', icon: '🧹', color: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
-      handyman: { label: 'Handyman & Repairs', icon: '🔧', color: 'bg-orange-50 text-orange-700 border-orange-200' },
-      translator: { label: 'Translator & Escort', icon: '🌐', color: 'bg-amber-50 text-amber-700 border-amber-200' },
-      childcare: { label: 'Childcare & Nanny', icon: '🧸', color: 'bg-pink-50 text-pink-700 border-pink-200' },
-      relocation: { label: 'Relocation & Moving', icon: '📦', color: 'bg-purple-50 text-purple-700 border-purple-200' },
-      czech_courses: { label: 'Czech Language Courses', icon: '🇨🇿', color: 'bg-blue-50 text-blue-700 border-blue-200' },
-      psychologist: { label: 'Psychologist & Therapy', icon: '🧠', color: 'bg-violet-50 text-violet-700 border-violet-200' },
-      other: { label: 'Custom Expat Request', icon: '✨', color: 'bg-slate-100 text-slate-700 border-slate-300' }
+      lawyer: { label: 'Lawyer', icon: '⚖️', color: 'bg-indigo-50 text-indigo-700 border-indigo-200', leadFeeEur: 25, featuredPriceEur: 49 },
+      accountant: { label: 'Accountant', icon: '📊', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', leadFeeEur: 20, featuredPriceEur: 39 },
+      cleaning: { label: 'Cleaning & Home Care', icon: '🧹', color: 'bg-cyan-50 text-cyan-700 border-cyan-200', leadFeeEur: 8, featuredPriceEur: 29 },
+      handyman: { label: 'Handyman & Repairs', icon: '🔧', color: 'bg-orange-50 text-orange-700 border-orange-200', leadFeeEur: 7, featuredPriceEur: 19 },
+      translator: { label: 'Translator & Escort', icon: '🌐', color: 'bg-amber-50 text-amber-700 border-amber-200', leadFeeEur: 12, featuredPriceEur: 29 },
+      childcare: { label: 'Childcare & Nanny', icon: '🧸', color: 'bg-pink-50 text-pink-700 border-pink-200', leadFeeEur: 8, featuredPriceEur: 19 },
+      relocation: { label: 'Relocation & Moving', icon: '📦', color: 'bg-purple-50 text-purple-700 border-purple-200', leadFeeEur: 15, featuredPriceEur: 29 },
+      czech_courses: { label: 'Czech Language Courses', icon: '🇨🇿', color: 'bg-blue-50 text-blue-700 border-blue-200', leadFeeEur: 10, featuredPriceEur: 24 },
+      psychologist: { label: 'Psychologist & Therapy', icon: '🧠', color: 'bg-violet-50 text-violet-700 border-violet-200', leadFeeEur: 20, featuredPriceEur: 39 },
+      other: { label: 'Custom Expat Request', icon: '✨', color: 'bg-slate-100 text-slate-700 border-slate-300', leadFeeEur: 10, featuredPriceEur: 19 }
     };
 
-    const SUB_SERVICE_OPTIONS = {
-      cleaning: [
-        'Standard Apartment Cleaning',
-        'Deep Cleaning & Move-Out',
-        'Window & Balcony Washing',
-        'Office & Studio Cleaning'
-      ],
-      czech_courses: [
-        'Survival Czech for Beginners',
-        'Permanent Residency Exam (A2/B1)',
-        '1-on-1 Conversational Czech',
-        'Business & Medical Czech'
-      ],
-      psychologist: [
-        'Expat Relocation & Burnout Therapy',
-        'Anxiety & Stress Counseling (CBT)',
-        'Couples & Family Therapy'
-      ]
-    };
+    function getLeadFeeEur(category) {
+      return (CATEGORY_META[category] && CATEGORY_META[category].leadFeeEur) || 10;
+    }
 
-    const TRANSLATIONS = {
-      en: {
-        roleExpat: 'Expat Client',
-        roleProvider: 'Provider Portal',
-        roleAdmin: 'Admin & Demand',
-        heroBadge: 'Verified Expat Reviews • Weighted Ranking (Best Providers First)',
-        heroTitle: 'Top-Rated Expat Services, Ranked by Real Reviews.',
-        heroSubtitle: 'Immigration lawyers, tax advisors, cleaners, handymen, translators, childcare, movers, Czech tutors & therapists. Browse 1–5★ expat reviews, message providers directly, and leave feedback.',
-        tabBrowse: 'Browse Top-Rated Specialists',
-        tabAutoMatch: 'Smart Auto-Match',
-        tabMyRequests: 'My Requests',
-        tabPricing: 'Pricing',
-        navPricing: 'Pricing',
-        pricingKicker: 'Transparent Plans for Specialists & Agencies',
-        pricingTitle: 'Pricing & Plans (STARTER / PRO / AGENCY)',
-        pricingSubtitle: 'Paid specialist memberships with verified directory placement, Bayesian visibility, direct leads, and multi-specialist team tools.',
-        billingMonthly: 'Monthly',
-        billingAnnual: 'Annual',
-        perMonth: '/ month',
-        mostPopular: 'Most Popular',
-        planStarterTag: 'Solo Specialist',
-        planStarterDesc: 'For independent expat specialists establishing a verified presence and collecting 1–5★ reviews.',
-        starterFeat1: 'Verified directory profile & Email 2FA portal',
-        starterFeat2: '1–5★ expat reviews & comments',
-        starterFeat3: 'Direct WhatsApp & Email contact links',
-        starterFeat4: 'Standard Bayesian ranking placement',
-        planStarterCta: 'Apply with STARTER',
-        planProDesc: 'Built for full-time lawyers, accountants, therapists, and tutors growing steady Prague expat client flow.',
-        proFeat1: 'Everything in STARTER + Priority Auto-Match eligibility',
-        proFeat2: 'Sub-service tags & highlighted specialty badge',
-        proFeat3: 'Instant webhook alerts for incoming requests',
-        proFeat4: 'Review response & trust score insights',
-        planProCta: 'Apply with PRO',
-        planAgencyTag: 'Teams & Multi-Staff',
-        planAgencyDesc: 'Designed for relocation firms, cleaning companies, and legal practices managing multiple specialists.',
-        agencyFeat1: 'Everything in PRO + up to 10 specialist profiles',
-        agencyFeat2: 'Shared request routing & multi-language coverage',
-        agencyFeat3: 'Custom Supabase / CRM webhook sync',
-        agencyFeat4: 'Dedicated onboarding & compliance review',
-        planAgencyCta: 'Apply with AGENCY',
-        applyProviderCta: 'Offer Your Service on Expatseasy',
-        filterCategory: 'Service Category',
-        filterLanguage: 'Spoken Language',
-        filterMode: 'Service Location',
-        autoMatchTitle: 'Smart Top-Rated Auto-Match',
-        autoMatchDesc: 'Pick what you need — we immediately match your request with the highest-ranked specialist by Bayesian review score.',
-        myRequestsTitle: 'Your Service Requests',
-        myRequestsSubtitle: 'Contact your matched specialist directly via Email or WhatsApp, or leave a review once completed.'
-      },
-      cz: {
-        roleExpat: 'Klient (Expat)',
-        roleProvider: 'Portál poskytovatele',
-        roleAdmin: 'Admin & Poptávka',
-        heroBadge: 'Ověřené recenze expatů • Vážené řazení (nejlepší nahoře)',
-        heroTitle: 'Nejlépe hodnocené služby pro expaty podle recenzí.',
-        heroSubtitle: 'Imigrační právníci, účetní, úklid, hodinový manžel, tlumočníci, hlídání dětí, stěhování, čeština i terapie. Čtěte 1–5★ recenze a pište poskytovatelům napřímo.',
-        tabBrowse: 'Vybrat top specialistu',
-        tabAutoMatch: 'Chytrý Auto-Match',
-        tabMyRequests: 'Moje poptávky',
-        tabPricing: 'Ceník',
-        navPricing: 'Ceník',
-        pricingKicker: 'Přehledné tarify pro specialisty i agentury',
-        pricingTitle: 'Ceník a verze (STARTER / PRO / AGENCY)',
-        pricingSubtitle: 'Placené tarify pro specialisty s ověřeným profilem, přednostním Auto-Match, webhook notifikacemi a správou týmu.',
-        billingMonthly: 'Měsíčně',
-        billingAnnual: 'Ročně',
-        perMonth: '/ měsíc',
-        mostPopular: 'Nejoblíbenější',
-        planStarterTag: 'Solo specialista',
-        planStarterDesc: 'Pro nezávislé specialisty, kteří chtějí ověřený profil, přímé kontakty a sběr 1–5★ recenzí.',
-        starterFeat1: 'Ověřený profil v katalogu & portál s Email 2FA',
-        starterFeat2: '1–5★ recenze expatů včetně komentářů',
-        starterFeat3: 'Přímý kontakt přes WhatsApp a e-mail',
-        starterFeat4: 'Standardní zařazení ve váženém žebříčku',
-        planStarterCta: 'Registrovat tarif STARTER',
-        planProDesc: 'Pro právníky, účetní, psychology a lektory, kteří chtějí stabilní přísun poptávek v Praze.',
-        proFeat1: 'Vše ze STARTER + přednostní zařazení v Auto-Match',
-        proFeat2: 'Podkategorie služeb a zvýrazněný odznak',
-        proFeat3: 'Okamžitá webhook upozornění na nové poptávky',
-        proFeat4: 'Přehled reakcí na recenze a skóre důvěry',
-        planProCta: 'Registrovat tarif PRO',
-        planAgencyTag: 'Týmy & agentury',
-        planAgencyDesc: 'Navrženo pro stěhovací firmy, úklidové týmy a kanceláře s více specialisty.',
-        agencyFeat1: 'Vše z PRO + až 10 profilů specialistů',
-        agencyFeat2: 'Sdílené směrování poptávek a více jazyků',
-        agencyFeat3: 'Napojení na vlastní Supabase / CRM webhook',
-        agencyFeat4: 'Přednostní onboarding a kontrola podkladů',
-        planAgencyCta: 'Registrovat tarif AGENCY',
-        applyProviderCta: 'Nabídnout službu na Expatseasy',
-        filterCategory: 'Kategorie služby',
-        filterLanguage: 'Jazyk komunikace',
-        filterMode: 'Místo konání',
-        autoMatchTitle: 'Chytrý Auto-Match podle hodnocení',
-        autoMatchDesc: 'Zadejte co potřebujete — systém ihned vybere nejlépe hodnoceného specialistu podle váženého skóre recenzí.',
-        myRequestsTitle: 'Vaše poptávky služeb',
-        myRequestsSubtitle: 'Spojte se s vybraným specialistou napřímo přes e-mail či WhatsApp a po dokončení přidejte recenzi.'
-      }
-    };
+    function getFeaturedPriceEur(category) {
+      return (CATEGORY_META[category] && CATEGORY_META[category].featuredPriceEur) || 29;
+    }
 
     function getSeedProviders() {
       return [
@@ -1093,6 +982,8 @@
           mode: 'Online Video',
           verified: true,
           active: true,
+          featured: true,
+          featuredPriceEur: 49,
           badge: 'Czech Bar Verified #14920',
           bio: '11 years helping EU & non-EU expats with Ministry of Interior filings, family reunification, and corporate visas.',
           reviews: [
@@ -1135,6 +1026,8 @@
           mode: 'Home / On-Site Visit',
           verified: true,
           active: true,
+          featured: true,
+          featuredPriceEur: 29,
           badge: 'Insured & Background Checked',
           bio: 'English-speaking vetted cleaning specialists with eco supplies included. Ideal for recurring home care or landlord handover.',
           reviews: [
@@ -1936,7 +1829,10 @@
             return true;
           })
           .map(p => ({ ...p, stats: getProviderStats(p, globalAvg) }))
-          .sort((a, b) => (b.stats.weightedScore - a.stats.weightedScore) || (b.stats.count - a.stats.count));
+          .sort((a, b) => {
+            if (Boolean(b.featured) !== Boolean(a.featured)) return b.featured ? 1 : -1;
+            return (b.stats.weightedScore - a.stats.weightedScore) || (b.stats.count - a.stats.count);
+          });
 
         if (ranked.length === 0) {
           grid.innerHTML = `
@@ -1980,11 +1876,14 @@
             : '';
 
           return `
-            <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <article class="bg-white rounded-2xl border ${p.featured ? 'border-amber-300 ring-1 ring-amber-200/80' : 'border-slate-200'} p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="flex items-start justify-between gap-2 mb-3">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-full text-[11px] font-extrabold ${rankStyle}">#${idx + 1}</span>
+                    ${p.featured
+                      ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">★ Promoted</span>`
+                      : `<span class="inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-full text-[11px] font-extrabold ${rankStyle}">#${idx + 1}</span>`
+                    }
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border ${meta.color}">${meta.icon} ${meta.label}</span>
                   </div>
                   <div class="text-right shrink-0">
@@ -2112,23 +2011,25 @@
       const p = state.providers.find(x => x.id === providerId);
       if (!p) return;
 
+      const leadFeeEur = getLeadFeeEur(p.category);
       const req = {
         id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
         providerId: p.id,
-        timeframe: document.getElementById('modal-timeframe').value,
-        contactMethod: document.getElementById('modal-contact-method').value,
+        timeframe: document.getElementById('modal-timeframe')?.value || 'This week',
+        contactMethod: document.getElementById('modal-contact-method')?.value || 'Email',
         expatName: document.getElementById('modal-expat-name').value.trim(),
         expatEmail: document.getElementById('modal-expat-email').value.trim().toLowerCase(),
         notes: document.getElementById('modal-notes').value.trim(),
         rateEur: p.rateEur,
+        leadFeeEur,
         status: 'sent',
         matchType: 'Direct Request',
         createdAt: new Date().toISOString().slice(0, 10)
       };
       state.requests.unshift(req);
       state.viewerEmail = req.expatEmail;
-      addLog('SERVICE_REQUEST', `${req.id}: ${req.expatName} requested ${p.name}.`);
-      dispatchAutomationWebhook('NEW_REQUEST', { request: req, provider: p });
+      addLog('SERVICE_REQUEST', `${req.id}: ${req.expatName} requested ${p.name} (Pay-per-Lead: €${leadFeeEur}).`);
+      dispatchAutomationWebhook('NEW_REQUEST', { request: req, provider: p, billing: { model: 'PAY_PER_LEAD', leadFeeEur } });
       saveState();
       closeRequestModal();
       renderAll();
@@ -2176,6 +2077,7 @@
 
       if (fallback) fallback.classList.add('hidden');
       const top = candidates[0];
+      const leadFeeEur = getLeadFeeEur(top.category);
       const req = {
         id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
         providerId: top.id,
@@ -2185,13 +2087,15 @@
         expatEmail,
         notes,
         rateEur: top.rateEur,
+        leadFeeEur,
         status: 'sent',
         matchType: 'Smart Auto-Match',
         createdAt: new Date().toISOString().slice(0, 10)
       };
       state.requests.unshift(req);
       state.viewerEmail = expatEmail;
-      addLog('AUTO_MATCH_SUCCESS', `Matched ${expatName} with #1 ${top.name}.`);
+      addLog('AUTO_MATCH_SUCCESS', `Matched ${expatName} with #1 ${top.name} (Pay-per-Lead: €${leadFeeEur}).`);
+      dispatchAutomationWebhook('AUTO_MATCH_SUCCESS', { request: req, provider: top, billing: { model: 'PAY_PER_LEAD', leadFeeEur } });
       saveState();
       renderAll();
       showToast('Matched!', `Sent to top-ranked ${top.name}.`);
@@ -2496,12 +2400,18 @@
       const globalAvg = getGlobalAverageRating();
       const totalReviews = getTotalReviewsCount();
       const verifiedCount = state.providers.filter(p => p.verified && p.active).length;
+      const featuredRevenueEur = state.providers
+        .filter(p => p.featured && p.verified)
+        .reduce((sum, p) => sum + Number(p.featuredPriceEur || getFeaturedPriceEur(p.category)), 0);
+      const leadRevenueEur = state.requests
+        .filter(r => r.status !== 'withdrawn')
+        .reduce((sum, r) => sum + Number(r.leadFeeEur || 0), 0);
 
       kpis.innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Verified Specialists</span><p class="text-2xl font-extrabold text-slate-900 mt-1">${verifiedCount}</p></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Total Expat Reviews</span><p class="text-2xl font-extrabold text-slate-900 mt-1">${totalReviews}</p><span class="text-[11px] text-amber-600 font-semibold">Avg ${globalAvg.toFixed(2)} ★</span></div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Service Requests</span><p class="text-2xl font-extrabold text-slate-900 mt-1">${state.requests.length}</p></div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Unmet Demand Leads</span><p class="text-2xl font-extrabold text-amber-600 mt-1">${state.demandLeads.length}</p></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Featured MRR (Promoted)</span><p class="text-2xl font-extrabold text-emerald-600 mt-1">€${featuredRevenueEur}</p><span class="text-[11px] text-slate-500 font-semibold">${state.providers.filter(p => p.featured).length} active slots</span></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Pay-per-Lead Revenue</span><p class="text-2xl font-extrabold text-brand-600 mt-1">€${leadRevenueEur}</p><span class="text-[11px] text-slate-500 font-semibold">${state.requests.length} total leads</span></div>
       `;
 
       const pending = state.providers.filter(p => !p.verified);
