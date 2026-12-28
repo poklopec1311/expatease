@@ -57,33 +57,33 @@
 
           <!-- Mobile Lang + Admin Lock -->
           <div class="flex items-center gap-2 md:hidden">
-            <button onclick="toggleLang()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-700" id="lang-btn-mobile">EN / CZ</button>
-            <button onclick="openAdminUnlockModal()" id="admin-lock-btn-mobile" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-700" title="Admin Access">🔒</button>
+            <button type="button" onclick="toggleLang()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-700" id="lang-btn-mobile">EN / CZ</button>
+            <button type="button" onclick="openAdminUnlockModal()" id="admin-lock-btn-mobile" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-700" title="Admin Access">🔒</button>
           </div>
         </div>
 
         <!-- Role Switcher Tabs -->
         <nav aria-label="Workspace Switcher" class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto no-scrollbar">
-          <button onclick="switchRole('expat')" id="role-btn-expat" class="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-xs transition whitespace-nowrap">
+          <button type="button" onclick="switchRole('expat')" id="role-btn-expat" class="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-xs transition whitespace-nowrap">
             <span>🌍</span> <span data-i18n="roleExpat">Expat Client</span>
           </button>
-          <button onclick="switchRole('provider')" id="role-btn-provider" class="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+          <button type="button" onclick="switchRole('provider')" id="role-btn-provider" class="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
             <span>💼</span> <span data-i18n="roleProvider">Provider Portal</span>
           </button>
-          <button onclick="switchRole('admin')" id="role-btn-admin" class="hidden flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+          <button type="button" onclick="switchRole('admin')" id="role-btn-admin" class="hidden flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
             <span>📊</span> <span data-i18n="roleAdmin">Admin & Demand</span>
           </button>
         </nav>
 
         <!-- Desktop Controls -->
         <div class="hidden md:flex items-center gap-2">
-          <span id="backend-status-pill" class="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span id="backend-status-pill" class="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
             ● Email 2FA Ready
           </span>
-          <button onclick="toggleLang()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs" id="lang-btn-desktop">
+          <button type="button" onclick="toggleLang()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs" id="lang-btn-desktop">
             EN / CZ
           </button>
-          <button onclick="openAdminUnlockModal()" id="admin-lock-btn-desktop" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition flex items-center gap-1" title="Admin Access">
+          <button type="button" onclick="openAdminUnlockModal()" id="admin-lock-btn-desktop" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition flex items-center gap-1" title="Admin Access">
             🔒 <span id="admin-lock-label-desktop">Admin</span>
           </button>
         </div>
@@ -101,13 +101,13 @@
         <div class="max-w-3xl relative z-10">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-medium mb-3">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span data-i18n="heroBadge">Verified Expat Reviews • Weighted Ranking (Top Providers First)</span>
+            <span data-i18n="heroBadge">Verified Expat Reviews • Weighted Ranking (Best Providers First)</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2" data-i18n="heroTitle">
             Top-Rated Expat Services, Ranked by Real Reviews.
           </h1>
           <p class="text-indigo-100 text-sm sm:text-base max-w-2xl" data-i18n="heroSubtitle">
-            Immigration lawyers, tax advisors, cleaners, handymen, translators, childcare, movers, Czech tutors & therapists. Browse 1–5★ expat reviews, contact providers directly, and leave feedback.
+            Immigration lawyers, tax advisors, cleaners, handymen, translators, childcare, movers, Czech tutors & therapists. Browse 1–5★ expat reviews, message providers directly, and leave feedback.
           </p>
         </div>
       </div>
@@ -115,37 +115,42 @@
       <!-- Expat Sub-Navigation -->
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
         <div class="flex flex-wrap gap-2">
-          <button onclick="setExpatTab('browse')" id="expat-tab-browse" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-xs transition">
+          <button type="button" onclick="setExpatTab('browse')" id="expat-tab-browse" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-xs transition flex items-center gap-2">
             🔍 <span data-i18n="tabBrowse">Browse Top-Rated Specialists</span>
           </button>
-          <button onclick="setExpatTab('automatch')" id="expat-tab-automatch" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          <button type="button" onclick="setExpatTab('automatch')" id="expat-tab-automatch" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
             ⚡ <span data-i18n="tabAutoMatch">Smart Auto-Match</span>
           </button>
-          <button onclick="setExpatTab('myrequests')" id="expat-tab-myrequests" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+          <button type="button" onclick="setExpatTab('myrequests')" id="expat-tab-myrequests" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
             📩 <span data-i18n="tabMyRequests">My Requests</span>
             <span id="my-requests-count" class="px-2 py-0.5 text-xs rounded-full bg-brand-100 text-brand-700 font-bold">0</span>
           </button>
         </div>
 
-        <button onclick="openOnboardingModal()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3.5 py-2 rounded-xl border border-brand-200 transition">
-          + <span data-i18n="applyProviderCta">Offer Your Service on ExpatEase</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="resetDemoData()" class="text-xs font-medium text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 transition">
+            ↻ Reset Demo Data
+          </button>
+          <button type="button" onclick="openOnboardingModal()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3.5 py-2 rounded-xl border border-brand-200 transition">
+            + <span data-i18n="applyProviderCta">Offer Your Service on ExpatEase</span>
+          </button>
+        </div>
       </div>
 
       <!-- EXPAT TAB A: BROWSE SPECIALISTS -->
       <div id="expat-panel-browse" class="space-y-5">
         <!-- Category Quick Pills -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-pills">
-          <button onclick="setQuickCategory('all')" data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white whitespace-nowrap transition">All Services</button>
-          <button onclick="setQuickCategory('lawyer')" data-cat="lawyer" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">⚖️ Immigration & Law</button>
-          <button onclick="setQuickCategory('accountant')" data-cat="accountant" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">📊 Tax & Accounting</button>
-          <button onclick="setQuickCategory('cleaning')" data-cat="cleaning" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🧹 Home & Office Cleaning</button>
-          <button onclick="setQuickCategory('handyman')" data-cat="handyman" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🔧 Handyman & Repairs</button>
-          <button onclick="setQuickCategory('translator')" data-cat="translator" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🌐 Translator & Escort</button>
-          <button onclick="setQuickCategory('childcare')" data-cat="childcare" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🧸 Childcare & Nanny</button>
-          <button onclick="setQuickCategory('relocation')" data-cat="relocation" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">📦 Relocation & Moving</button>
-          <button onclick="setQuickCategory('czech_courses')" data-cat="czech_courses" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🇨🇿 Czech Language Courses</button>
-          <button onclick="setQuickCategory('psychologist')" data-cat="psychologist" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🧠 Psychologist & Therapy</button>
+          <button type="button" onclick="setQuickCategory('all')" data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white whitespace-nowrap transition">All Services</button>
+          <button type="button" onclick="setQuickCategory('lawyer')" data-cat="lawyer" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">⚖️ Immigration & Law</button>
+          <button type="button" onclick="setQuickCategory('accountant')" data-cat="accountant" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">📊 Tax & Accounting</button>
+          <button type="button" onclick="setQuickCategory('cleaning')" data-cat="cleaning" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🧹 Home & Office Cleaning</button>
+          <button type="button" onclick="setQuickCategory('handyman')" data-cat="handyman" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🔧 Handyman & Repairs</button>
+          <button type="button" onclick="setQuickCategory('translator')" data-cat="translator" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🌐 Translator & Escort</button>
+          <button type="button" onclick="setQuickCategory('childcare')" data-cat="childcare" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🧸 Childcare & Nanny</button>
+          <button type="button" onclick="setQuickCategory('relocation')" data-cat="relocation" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">📦 Relocation & Moving</button>
+          <button type="button" onclick="setQuickCategory('czech_courses')" data-cat="czech_courses" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🇨🇿 Czech Language Courses</button>
+          <button type="button" onclick="setQuickCategory('psychologist')" data-cat="psychologist" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition">🧠 Psychologist & Therapy</button>
         </div>
 
         <!-- Filters Bar -->
@@ -203,7 +208,7 @@
 
         <!-- Ranking Info Banner -->
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-semibold">★ Bayesian Ranking Active</span>
             <span>Sorted by weighted score <code class="bg-slate-200/70 px-1 rounded text-[11px]">(v·R + m·C)/(v + m)</code> with m = 3</span>
           </div>
@@ -274,8 +279,8 @@
               <div>
                 <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Preferred Contact Method</label>
                 <select id="am-contact-method" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
-                  <option value="WhatsApp">WhatsApp</option>
                   <option value="Email">Email</option>
+                  <option value="WhatsApp">WhatsApp</option>
                   <option value="Phone Call">Phone Call</option>
                 </select>
               </div>
@@ -293,7 +298,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Task Details / Address / Notes</label>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Task Details / District / Notes</label>
               <textarea id="am-notes" rows="2" placeholder="Briefly describe what you need (e.g. 2+kk apartment cleaning in Prague 2, or Employee Card renewal)..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
             </div>
 
@@ -331,7 +336,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="text-lg font-bold text-slate-900 mb-1" data-i18n="myRequestsTitle">Your Service Requests</h2>
-              <p class="text-sm text-slate-500" data-i18n="myRequestsSubtitle">Contact your matched specialist directly via WhatsApp or Email, or leave a review once completed.</p>
+              <p class="text-sm text-slate-500" data-i18n="myRequestsSubtitle">Contact your matched specialist directly via Email or WhatsApp, or leave a review once completed.</p>
             </div>
             <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
               <span class="text-[11px] font-semibold text-slate-500 uppercase whitespace-nowrap">Your Email:</span>
@@ -345,9 +350,8 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: SERVICE PROVIDER (PRIVATE LOGIN) ==================== -->
+    <!-- ==================== VIEW 2: SERVICE PROVIDER (EMAIL 2FA LOGIN) ==================== -->
     <section id="view-provider" class="hidden space-y-6">
-      <!-- Provider Login Gate -->
       <div id="provider-login-gate" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center text-xl">💼</div>
@@ -358,7 +362,7 @@
         </div>
 
         <p class="text-xs text-slate-600 leading-relaxed">
-          Sign in with your registered email address to manage <strong>only your own</strong> profile status, client feedback & reviews, and incoming service requests.
+          Sign in with your registered email address and a 6-digit Email 2FA code to manage <strong>only your own</strong> profile status, client reviews, and incoming requests.
         </p>
 
         <form onsubmit="handleProviderLoginSubmit(event)" class="space-y-4">
@@ -370,7 +374,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email 2FA Code</label>
-              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit email code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
             <div class="flex items-end">
               <button type="button" onclick="sendProviderLoginOtp()" class="w-full py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
@@ -380,10 +384,10 @@
           </div>
 
           <p id="prov-login-hint" class="text-[11px] text-slate-500">
-            A 6-digit one-time verification code will be sent directly to your email via webhook.
+            Dispatches a 6-digit code via webhook if configured, or generates a local preview code in demo mode.
           </p>
 
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition">
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-xs transition">
             Sign In to My Provider Dashboard
           </button>
         </form>
@@ -402,17 +406,15 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Authenticated Provider Session</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Private Data Only</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Email 2FA Verified</span>
             </div>
             <h1 id="auth-provider-heading" class="text-2xl font-bold text-slate-900 mt-0.5">My Reviews & Requests</h1>
             <p class="text-sm text-slate-500">Only your own client reviews, profile status, and incoming service requests are visible here.</p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="logoutProvider()" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold transition">
-              🚪 Sign Out
-            </button>
-          </div>
+          <button type="button" onclick="logoutProvider()" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold transition">
+            🚪 Sign Out
+          </button>
         </div>
 
         <div id="provider-dashboard-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -423,25 +425,24 @@
 
     <!-- ==================== VIEW 3: ADMIN & DEMAND ANALYTICS ==================== -->
     <section id="view-admin" class="hidden space-y-6">
-      <!-- Live Backend & Webhook Connector Card -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Production Infrastructure</span>
-              <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">Email 2FA Webhook Active</span>
+              <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-100 text-indigo-800">Email 2FA Ready</span>
             </div>
             <h2 class="text-base font-bold text-slate-900 mt-0.5">Live Database & Make.com Webhook (Email 2FA & Notifications)</h2>
-            <p class="text-xs text-slate-500">Connect your Make.com / n8n Webhook URL to dispatch 6-digit Email 2FA codes (event: SEND_EMAIL_OTP), notify providers of new requests, and sync reviews.</p>
+            <p class="text-xs text-slate-500">Optional: connect Supabase and a Make.com / n8n webhook to dispatch real 6-digit Email 2FA codes (event: SEND_EMAIL_OTP) and request alerts.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button onclick="syncFromSupabase(true)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+            <button type="button" onclick="syncFromSupabase(true)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
               ↻ Sync Database Now
             </button>
-            <button onclick="testAutomationWebhook()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+            <button type="button" onclick="testAutomationWebhook()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
               ⚡ Test Webhook
             </button>
-            <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">
+            <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">
               🔓 Lock Admin
             </button>
           </div>
@@ -456,7 +457,7 @@
             <input type="password" id="cfg-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL (Email 2FA + Alerts)</label>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL (Email 2FA)</label>
             <input type="url" id="cfg-webhook-url" placeholder="https://hook.eu2.make.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
           </div>
           <div class="flex items-end gap-2">
@@ -468,75 +469,19 @@
       </div>
 
       <!-- KPI Strip -->
-      <div id="admin-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="admin-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Pending Provider Approvals -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
           <div class="flex items-center justify-between mb-4">
             <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Portal Login Email (used for 2FA)</label>
-            <input type="email" id="ob-email" required placeholder="you@domain.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Phone / WhatsApp for Client Contact (Optional)</label>
-          <input type="tel" id="ob-phone" placeholder="+420 777 123 456 (optional — clients can message you)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Credentials, Equipment & Short Bio</label>
-          <textarea id="ob-bio" rows="2" required placeholder="Briefly describe your experience, insurance, tools/van/certifications, and how you help expats..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
-        </div>
-
-        <!-- Anti-Spam & Scam Protection + Email 2FA Verification -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800">🛡️ Anti-Spam Guard & Email 2FA Verification</span>
-            <span id="mfa-status-pill" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">Email 2FA Unverified</span>
-          </div>
-
-          <div class="hidden" aria-hidden="true">
-            <label>Website URL</label>
-            <input type="text" id="ob-hp-website" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div class="flex items-center gap-2.5">
-            <button type="button" onclick="sendOnboardingEmailOtp()" class="w-full py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
-              📧 Send Email 2FA Code
-            </button>
-          </div>
-
-          <div id="ob-otp-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">Enter Email Code</label>
-              <input type="text" id="ob-otp-input" maxlength="6" placeholder="6-digit code" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-mono tracking-widest" />
+              <h2 class="text-base font-bold text-slate-900">Provider Verification Queue</h2>
+              <p class="text-xs text-slate-500">Approve credentials & Email 2FA to publish new supply.</p>
             </div>
-            <div class="flex items-end">
-              <button type="button" onclick="verifyOnboardingEmailOtp()" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                ✓ Verify Email Code
-              </button>
-            </div>
-          </div>
-          <p id="ob-otp-hint" class="text-[11px] text-slate-500">A 6-digit code is sent straight to your email via webhook to block fake/spam listings.</p>
-
-          <label class="inline-flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer pt-1">
-            <input type="checkbox" id="ob-anti-scam-agree" required class="mt-0.5 rounded text-brand-600" />
-            <span>I confirm all credentials, pricing, and identity details are authentic and comply with Anti-Spam & Terms of Use.</span>
-          </label>
-        </div>
-
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
-          Your profile enters <strong>Pending Verification</strong> status. Admin review verifies your credentials and Email 2FA before publishing.
-        </div>
             <span id="pending-count-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">0 Pending</span>
           </div>
-          <div id="admin-pending-providers" class="space-y-3">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="admin-pending-providers" class="space-y-3"></div>
         </div>
 
         <!-- Unmet Demand & Waitlist Leads -->
@@ -548,9 +493,7 @@
             </div>
             <span id="leads-count-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-700">0 Leads</span>
           </div>
-          <div id="admin-demand-leads" class="space-y-3 max-h-80 overflow-y-auto">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="admin-demand-leads" class="space-y-3 max-h-80 overflow-y-auto"></div>
         </div>
       </div>
 
@@ -559,13 +502,11 @@
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <h3 class="text-sm font-bold tracking-wide uppercase text-slate-200">Live Automation Engine Log (Requests, Reviews & Webhooks)</h3>
+            <h3 class="text-sm font-bold tracking-wide uppercase text-slate-200">Live Automation Engine Log (Requests, Reviews & Email 2FA)</h3>
           </div>
           <span class="text-xs text-slate-400">Zero Manual Ops</span>
         </div>
-        <div id="automation-log-list" class="space-y-2 font-mono text-xs max-h-60 overflow-y-auto pr-1">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="automation-log-list" class="space-y-2 font-mono text-xs max-h-60 overflow-y-auto pr-1"></div>
       </div>
     </section>
   </main>
@@ -577,13 +518,13 @@
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 class="text-lg font-bold text-slate-900">🔒 Admin Section Access</h3>
-        <button onclick="closeAdminUnlockModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+        <button type="button" onclick="closeAdminUnlockModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
       </div>
       <form onsubmit="verifyAdminPin(event)" class="mt-4 space-y-4">
-        <p class="text-xs text-slate-600">Enter the administrator passcode to access demand analytics, provider approvals, and automation logs.</p>
+        <p class="text-xs text-slate-600">Enter the administrator passcode (<code class="font-mono">EXPAT2026</code>) to access demand analytics, provider approvals, and logs.</p>
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Admin Passcode</label>
-          <input type="password" id="admin-passcode-input" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          <input type="password" id="admin-passcode-input" required placeholder="EXPAT2026" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" onclick="closeAdminUnlockModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
@@ -602,7 +543,7 @@
           <h3 id="modal-provider-name" class="text-lg font-bold text-slate-900 mt-0.5">Provider Name</h3>
           <p id="modal-provider-meta" class="text-xs text-slate-500">Category • Rate</p>
         </div>
-        <button onclick="closeRequestModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+        <button type="button" onclick="closeRequestModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
       </div>
 
       <form id="confirm-request-form" onsubmit="submitDirectRequest(event)" class="mt-4 space-y-4">
@@ -621,14 +562,13 @@
           <div>
             <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Preferred Contact</label>
             <select id="modal-contact-method" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
-              <option value="WhatsApp">WhatsApp</option>
               <option value="Email">Email</option>
+              <option value="WhatsApp">WhatsApp</option>
               <option value="Phone Call">Phone Call</option>
             </select>
           </div>
         </div>
 
-        <!-- Category-Specific Intake Fields -->
         <div id="modal-dynamic-intake" class="space-y-3"></div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -670,7 +610,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Share Expat Feedback</span>
           <h3 id="review-modal-provider-name" class="text-lg font-bold text-slate-900 mt-0.5">Provider Name</h3>
         </div>
-        <button onclick="closeReviewModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+        <button type="button" onclick="closeReviewModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
       </div>
 
       <form onsubmit="submitReviewForm(event)" class="mt-4 space-y-4">
@@ -716,7 +656,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Self-Serve Supply Onboarding</span>
           <h3 class="text-lg font-bold text-slate-900 mt-0.5">List Your Service on ExpatEase</h3>
         </div>
-        <button onclick="closeOnboardingModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+        <button type="button" onclick="closeOnboardingModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
       </div>
 
       <form onsubmit="submitProviderOnboarding(event)" class="mt-4 space-y-4">
@@ -741,20 +681,16 @@
           </div>
         </div>
 
-        <!-- Specific Cleaning Sub-Services -->
         <div id="ob-cleaning-subwrap" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 space-y-2">
           <label class="block text-xs font-bold text-indigo-900 uppercase">Select Cleaning Services You Offer</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
             <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-clean" value="Standard Apartment Cleaning" checked class="rounded text-brand-600" /> Standard Apartment Cleaning</label>
             <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-clean" value="Deep Cleaning & Move-Out" class="rounded text-brand-600" /> Deep Cleaning & Move-Out</label>
             <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-clean" value="Window & Balcony Washing" class="rounded text-brand-600" /> Window & Balcony Washing</label>
-            <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-clean" value="Sofa & Carpet Steam Clean" class="rounded text-brand-600" /> Sofa & Carpet Steam Clean</label>
             <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-clean" value="Office & Studio Cleaning" class="rounded text-brand-600" /> Office & Studio Cleaning</label>
-            <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-clean" value="Ironing & Laundry Care" class="rounded text-brand-600" /> Ironing & Laundry Care</label>
           </div>
         </div>
 
-        <!-- Specific Czech Course Sub-Services -->
         <div id="ob-czech-subwrap" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 space-y-2">
           <label class="block text-xs font-bold text-indigo-900 uppercase">Select Czech Course Types You Teach</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
@@ -765,14 +701,12 @@
           </div>
         </div>
 
-        <!-- Specific Psychologist Sub-Services -->
         <div id="ob-psych-subwrap" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 space-y-2">
           <label class="block text-xs font-bold text-indigo-900 uppercase">Select Therapy & Counseling Focus</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
             <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-psych" value="Expat Relocation & Burnout Therapy" checked class="rounded text-brand-600" /> Expat Relocation & Burnout Therapy</label>
             <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-psych" value="Anxiety & Stress Counseling (CBT)" class="rounded text-brand-600" /> Anxiety & Stress Counseling (CBT)</label>
             <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-psych" value="Couples & Family Therapy" class="rounded text-brand-600" /> Couples & Family Therapy</label>
-            <label class="inline-flex items-center gap-2"><input type="checkbox" name="ob-sub-psych" value="Psychiatric / Clinical Assessment" class="rounded text-brand-600" /> Psychiatric / Clinical Assessment</label>
           </div>
         </div>
 
@@ -802,21 +736,26 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Portal Login Email</label>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Portal Login Email (2FA)</label>
             <input type="email" id="ob-email" required placeholder="you@domain.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Credentials, Equipment & Short Bio</label>
-          <textarea id="ob-bio" rows="2" required placeholder="Briefly describe your experience, insurance, tools/van/certifications, and how you help expats..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Phone / WhatsApp for Client Contact (Optional)</label>
+          <input type="tel" id="ob-phone" placeholder="+420 777 123 456 (optional)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
         </div>
 
-        <!-- Anti-Spam & Scam Protection + WhatsApp 2FA Verification -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Credentials, Equipment & Short Bio</label>
+          <textarea id="ob-bio" rows="2" required placeholder="Briefly describe your experience, insurance, certifications, and how you help expats..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+        </div>
+
+        <!-- Anti-Spam Guard & Email 2FA Verification -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800">🛡️ Anti-Spam Guard & WhatsApp 2FA Verification</span>
-            <span id="mfa-status-pill" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">WhatsApp Unverified</span>
+            <span class="text-xs font-bold text-slate-800">🛡️ Anti-Spam Guard & Email 2FA Verification</span>
+            <span id="mfa-status-pill" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">Email 2FA Unverified</span>
           </div>
 
           <div class="hidden" aria-hidden="true">
@@ -824,30 +763,22 @@
             <input type="text" id="ob-hp-website" tabindex="-1" autocomplete="off" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">WhatsApp Number (2FA)</label>
-              <input type="tel" id="ob-phone" required placeholder="+420 777 123 456" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
-            </div>
-            <div class="flex items-end">
-              <button type="button" onclick="sendOnboardingSmsOtp()" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
-                💬 Send WhatsApp 2FA Code
-              </button>
-            </div>
-          </div>
+          <button type="button" onclick="sendOnboardingEmailOtp()" class="w-full py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+            📧 Send Email 2FA Code
+          </button>
 
-          <div id="ob-otp-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <div id="ob-otp-row" class="hidden grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">Enter WhatsApp Code</label>
+              <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">Enter Email Code</label>
               <input type="text" id="ob-otp-input" maxlength="6" placeholder="6-digit code" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-mono tracking-widest" />
             </div>
             <div class="flex items-end">
-              <button type="button" onclick="verifyOnboardingSmsOtp()" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                ✓ Verify WhatsApp Code
+              <button type="button" onclick="verifyOnboardingEmailOtp()" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                ✓ Verify Email Code
               </button>
             </div>
           </div>
-          <p id="ob-otp-hint" class="text-[11px] text-slate-500">A 6-digit code is sent straight to your WhatsApp via webhook to block fake/spam listings.</p>
+          <p id="ob-otp-hint" class="text-[11px] text-slate-500">Dispatches a 6-digit code to your email via webhook (or demo code if webhook is not set).</p>
 
           <label class="inline-flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer pt-1">
             <input type="checkbox" id="ob-anti-scam-agree" required class="mt-0.5 rounded text-brand-600" />
@@ -855,9 +786,6 @@
           </label>
         </div>
 
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
-          Your profile enters <strong>Pending Verification</strong> status. Admin review verifies your credentials and WhatsApp 2FA before publishing.
-        </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeOnboardingModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Submit Service Application</button>
@@ -866,16 +794,16 @@
     </div>
   </div>
 
-  <!-- Legal & Info Modal (Footer Links) -->
+  <!-- Legal & Info Modal -->
   <div id="legal-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 id="legal-modal-title" class="text-lg font-bold text-slate-900">Document</h3>
-        <button onclick="closeLegalModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+        <button type="button" onclick="closeLegalModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
       </div>
       <div id="legal-modal-body" class="mt-4 text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed"></div>
       <div class="flex justify-end mt-5 pt-3 border-t border-slate-100">
-        <button onclick="closeLegalModal()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">Close</button>
+        <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">Close</button>
       </div>
     </div>
   </div>
@@ -889,388 +817,24 @@
         <span>Prague & Online</span>
       </div>
       <nav aria-label="Legal and company links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-        <button onclick="openLegalModal('about')" class="hover:text-brand-600 transition">About Us</button>
-        <button onclick="openLegalModal('contact')" class="hover:text-brand-600 transition">Contact Us</button>
-        <button onclick="openLegalModal('terms')" class="hover:text-brand-600 transition">Terms of Use</button>
-        <button onclick="openLegalModal('gdpr')" class="hover:text-brand-600 transition">GDPR</button>
-        <button onclick="openLegalModal('privacy')" class="hover:text-brand-600 transition">Privacy Policy</button>
+        <button type="button" onclick="openLegalModal('about')" class="hover:text-brand-600 transition">About Us</button>
+        <button type="button" onclick="openLegalModal('contact')" class="hover:text-brand-600 transition">Contact Us</button>
+        <button type="button" onclick="openLegalModal('terms')" class="hover:text-brand-600 transition">Terms of Use</button>
+        <button type="button" onclick="openLegalModal('gdpr')" class="hover:text-brand-600 transition">GDPR</button>
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-brand-600 transition">Privacy Policy</button>
       </nav>
     </div>
   </footer>
 
   <script>
-    // ==================== PRODUCTION BACKEND & WEBHOOK CONFIG ====================
-    const DEFAULT_MVP_CONFIG = {
-      supabaseUrl: '',
-      supabaseAnonKey: '',
-      webhookUrl: ''
-    };
-
+    // ==================== CONSTANTS & RESILIENT STORAGE ====================
+    const BAYESIAN_M = 3;
+    const STORAGE_KEY = 'expatease_reviews_state_v2';
     const CONFIG_STORAGE_KEY = 'expatease_mvp_config_v2';
-    const BAYESIAN_M = 3; // minimum review weight constant (m)
+
+    const DEFAULT_MVP_CONFIG = { supabaseUrl: '', supabaseAnonKey: '', webhookUrl: '' };
     let supabaseClient = null;
-    const expandedReviewIds = new Set();
-
-    function loadIntegrationConfig() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY) || '{}');
-        return {
-          supabaseUrl: saved.supabaseUrl || DEFAULT_MVP_CONFIG.supabaseUrl,
-          supabaseAnonKey: saved.supabaseAnonKey || DEFAULT_MVP_CONFIG.supabaseAnonKey,
-          webhookUrl: saved.webhookUrl || DEFAULT_MVP_CONFIG.webhookUrl
-        };
-      } catch (e) {
-        return { ...DEFAULT_MVP_CONFIG };
-      }
-    }
-
-    let integrationConfig = loadIntegrationConfig();
-
-    function initBackendClients() {
-      const urlInput = document.getElementById('cfg-supabase-url');
-      const keyInput = document.getElementById('cfg-supabase-key');
-      const hookInput = document.getElementById('cfg-webhook-url');
-      if (urlInput) urlInput.value = integrationConfig.supabaseUrl || '';
-      if (keyInput) keyInput.value = integrationConfig.supabaseAnonKey || '';
-      if (hookInput) hookInput.value = integrationConfig.webhookUrl || '';
-
-      if (integrationConfig.supabaseUrl && integrationConfig.supabaseAnonKey && window.supabase) {
-        try {
-          supabaseClient = window.supabase.createClient(integrationConfig.supabaseUrl, integrationConfig.supabaseAnonKey);
-        } catch (err) {
-          supabaseClient = null;
-        }
-      } else {
-        supabaseClient = null;
-      }
-      updateBackendStatusUI();
-    }
-
-    function updateBackendStatusUI() {
-      const pill = document.getElementById('backend-status-pill');
-      const badge = document.getElementById('infra-mode-badge');
-      const hasSupa = Boolean(supabaseClient);
-      const hasHook = Boolean(integrationConfig.webhookUrl);
-
-      if (hasSupa && hasHook) {
-        if (pill) {
-          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-          pill.textContent = '● Live DB + Email 2FA';
-        }
-        if (badge) {
-          badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800';
-          badge.textContent = 'Live Supabase + Email 2FA Webhook Active';
-        }
-      } else if (hasHook) {
-        if (pill) {
-          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-          pill.textContent = '● Email 2FA Webhook';
-        }
-        if (badge) {
-          badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800';
-          badge.textContent = 'Email 2FA Webhook Connected';
-        }
-      } else {
-        if (pill) {
-          pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-amber-50 text-amber-800 border border-amber-200';
-          pill.textContent = '● Set Webhook URL';
-        }
-        if (badge) {
-          badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800';
-          badge.textContent = 'Awaiting Make.com Webhook URL';
-        }
-      }
-    }
-
-    async function saveIntegrationConfig(event) {
-      event.preventDefault();
-      const supabaseUrl = document.getElementById('cfg-supabase-url').value.trim();
-      const supabaseAnonKey = document.getElementById('cfg-supabase-key').value.trim();
-      const webhookUrl = document.getElementById('cfg-webhook-url').value.trim();
-
-      integrationConfig = { supabaseUrl, supabaseAnonKey, webhookUrl };
-      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(integrationConfig));
-      initBackendClients();
-      addLog('INFRA_CONFIG', `Updated live settings (Supabase: ${supabaseUrl ? 'ON' : 'OFF'}, Email 2FA/Automation Webhook: ${webhookUrl ? 'ON' : 'OFF'}).`);
-      showToast('Configuration Saved', 'Live database and Email 2FA webhook updated.');
-      if (supabaseClient) {
-        await syncFromSupabase(true);
-      }
-    }
-
-    // ==================== EMAIL 2FA WEBHOOK DISPATCH & VERIFY ====================
-    function isValidEmailAddress(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email || '').trim().toLowerCase());
-    }
-
-    async function sha256Hex(text) {
-      const data = new TextEncoder().encode(text);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    async function dispatchEmailOtp(rawEmail, purpose = 'provider_verification') {
-      const cleanEmail = (rawEmail || '').trim().toLowerCase();
-      if (!isValidEmailAddress(cleanEmail)) {
-        throw new Error('Enter a valid email address (e.g. petra@expatease.cz).');
-      }
-
-      if (!integrationConfig.webhookUrl) {
-        throw new Error('Webhook URL is not configured yet. Add your Make.com Webhook URL in Admin settings.');
-      }
-
-      const array = new Uint32Array(1);
-      crypto.getRandomValues(array);
-      const otpCode = String(100000 + (array[0] % 900000));
-      const codeHash = await sha256Hex(`${cleanEmail}:${otpCode}`);
-
-      const res = await fetch(integrationConfig.webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          event: 'SEND_EMAIL_OTP',
-          timestamp: new Date().toISOString(),
-          source: 'ExpatEase-Production',
-          email: {
-            to: cleanEmail,
-            code: otpCode,
-            purpose,
-            subject: 'Your ExpatEase 2FA Verification Code',
-            message: `ExpatEase 2FA code: ${otpCode} (valid for 10 minutes).`
-          }
-        })
-      });
-
-      if (!res.ok) {
-        throw new Error(`Email Webhook responded with HTTP ${res.status}`);
-      }
-
-      addLog('EMAIL_2FA', `Dispatched 6-digit Email 2FA code via webhook to ${cleanEmail} (${purpose}).`);
-      return { channel: 'email_webhook', email: cleanEmail, codeHash };
-    }
-
-    async function verifyEmailOtp(challenge, enteredCode) {
-      const cleanCode = (enteredCode || '').trim();
-      if (!/^\d{6}$/.test(cleanCode)) return false;
-      if (challenge.codeHash) {
-        const candidateHash = await sha256Hex(`${challenge.email}:${cleanCode}`);
-        return candidateHash === challenge.codeHash;
-      }
-      return false;
-    }
-
-    async function dispatchAutomationWebhook(eventType, payload) {
-      if (!integrationConfig.webhookUrl) return;
-      try {
-        await fetch(integrationConfig.webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            event: eventType,
-            timestamp: new Date().toISOString(),
-            source: 'ExpatEase-MVP',
-            ...payload
-          })
-        });
-        addLog('WEBHOOK_SENT', `Dispatched ${eventType} payload to automation webhook.`);
-      } catch (err) {
-        addLog('WEBHOOK_ERR', `Webhook request failed for ${eventType}: ${err.message}`);
-      }
-    }
-
-    async function testAutomationWebhook() {
-      if (!integrationConfig.webhookUrl) {
-        showToast('No Webhook URL', 'Enter a Make.com / n8n Webhook URL first.', 'warning');
-        return;
-      }
-      await dispatchAutomationWebhook('TEST_PING', {
-        message: 'ExpatEase live automation test successful',
-        activeProviders: state.providers.length,
-        totalReviews: getTotalReviewsCount(),
-        totalRequests: state.requests.length
-      });
-      showToast('Webhook Dispatched', 'Check your Make.com / n8n scenario execution log.');
-    }
-
-    function isValidUuid(str) {
-      return typeof str === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(str);
-    }
-
-    function ensureUuid(id) {
-      if (isValidUuid(id)) return id;
-      if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
-      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-        const r = Math.random() * 16 | 0;
-        const v = c === 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-      });
-    }
-
-    async function syncFromSupabase(notify = false) {
-      if (!supabaseClient) return;
-      try {
-        const [provRes, revRes, leadRes] = await Promise.all([
-          supabaseClient.from('providers').select('*').order('created_at', { ascending: true }),
-          supabaseClient.from('reviews').select('*').order('created_at', { ascending: false }),
-          supabaseClient.from('demand_leads').select('*').order('created_at', { ascending: false })
-        ]);
-
-        if (!provRes.error && Array.isArray(provRes.data) && provRes.data.length > 0) {
-          const reviewsByProvider = {};
-          if (!revRes.error && Array.isArray(revRes.data)) {
-            revRes.data.forEach(r => {
-              if (!reviewsByProvider[r.provider_id]) reviewsByProvider[r.provider_id] = [];
-              reviewsByProvider[r.provider_id].push({
-                id: r.id,
-                author: r.author_name || 'Expat Client',
-                rating: Number(r.rating || 5),
-                comment: r.comment || '',
-                date: r.created_at ? r.created_at.slice(0, 10) : new Date().toISOString().slice(0, 10)
-              });
-            });
-          }
-
-          state.providers = provRes.data.map(row => ({
-            id: row.id,
-            name: row.name,
-            email: row.email || '',
-            phone: row.phone || '',
-            category: row.category,
-            specialty: row.specialty || '',
-            subTags: row.sub_tags || [],
-            languages: row.languages || ['English'],
-            rateEur: Number(row.rate_eur || 40),
-            mode: row.mode || 'Prague In-Person',
-            verified: Boolean(row.verified),
-            active: row.active !== false,
-            badge: row.badge || 'Verified Specialist',
-            bio: row.bio || '',
-            reviews: reviewsByProvider[row.id] || []
-          }));
-        }
-
-        if (!leadRes.error && Array.isArray(leadRes.data)) {
-          state.demandLeads = leadRes.data.map(row => ({
-            id: row.lead_code || row.id,
-            category: row.category,
-            customService: row.custom_service || '',
-            language: row.language || 'English',
-            timeframe: row.timeframe || 'Flexible',
-            expatEmail: row.expat_email || '',
-            notes: row.notes || '',
-            timestamp: row.created_at ? new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
-          }));
-        }
-
-        saveState();
-        renderAll();
-        addLog('SUPABASE_SYNC', `Synced ${state.providers.length} providers, ${getTotalReviewsCount()} reviews, ${state.demandLeads.length} leads from Supabase.`);
-        if (notify) showToast('Database Synced', 'Live records loaded from Supabase.');
-      } catch (err) {
-        addLog('SUPABASE_ERR', `Sync failed: ${err.message}`);
-        if (notify) showToast('Supabase Sync Error', err.message, 'warning');
-      }
-    }
-
-    async function persistProviderToSupabase(prov) {
-      if (!supabaseClient) return;
-      const dbId = ensureUuid(prov.id);
-      if (prov.id !== dbId) {
-        prov.id = dbId;
-        saveState();
-      }
-      const { error } = await supabaseClient.from('providers').upsert({
-        id: dbId,
-        name: prov.name,
-        email: prov.email,
-        phone: prov.phone,
-        category: prov.category,
-        specialty: prov.specialty || '',
-        sub_tags: prov.subTags || [],
-        languages: prov.languages,
-        rate_eur: prov.rateEur,
-        mode: prov.mode,
-        verified: prov.verified,
-        active: prov.active,
-        badge: prov.badge,
-        bio: prov.bio
-      });
-      if (error) addLog('SUPABASE_ERR', `Provider save failed: ${error.message}`);
-      else addLog('SUPABASE_SAVED', `Provider "${prov.name}" saved to Supabase.`);
-    }
-
-    async function persistReviewToSupabase(providerId, review) {
-      if (!supabaseClient) return;
-      const providerUuid = isValidUuid(providerId) ? providerId : null;
-      if (!providerUuid) return;
-      const { error } = await supabaseClient.from('reviews').insert({
-        provider_id: providerUuid,
-        author_name: review.author,
-        rating: review.rating,
-        comment: review.comment
-      });
-      if (error) addLog('SUPABASE_ERR', `Review save failed: ${error.message}`);
-      else addLog('SUPABASE_SAVED', `Review by ${review.author} (${review.rating}★) saved to Supabase.`);
-    }
-
-    async function persistLeadToSupabase(lead) {
-      if (!supabaseClient) return;
-      const { error } = await supabaseClient.from('demand_leads').insert({
-        lead_code: lead.id,
-        category: lead.category,
-        custom_service: lead.customService || '',
-        language: lead.language,
-        expat_email: lead.expatEmail,
-        notes: lead.notes
-      });
-      if (error) addLog('SUPABASE_ERR', `Lead save failed: ${error.message}`);
-      else addLog('SUPABASE_SAVED', `Waitlist lead ${lead.id} saved to Supabase.`);
-    }
-
-    // ==================== BAYESIAN WEIGHTED RANKING ENGINE ====================
-    function getGlobalAverageRating() {
-      const allReviews = state.providers.flatMap(p => Array.isArray(p.reviews) ? p.reviews : []);
-      if (allReviews.length === 0) return 4.2;
-      const sum = allReviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
-      return sum / allReviews.length;
-    }
-
-    function getTotalReviewsCount() {
-      return state.providers.reduce((sum, p) => sum + (Array.isArray(p.reviews) ? p.reviews.length : 0), 0);
-    }
-
-    function getProviderStats(provider, globalAvg) {
-      const reviews = Array.isArray(provider.reviews) ? provider.reviews : [];
-      const count = reviews.length;
-      if (count === 0) {
-        return { avg: 0, count: 0, weightedScore: globalAvg * 0.5 };
-      }
-      const sum = reviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
-      const avg = sum / count;
-      // Bayesian weighted average: (v * R + m * C) / (v + m)
-      const weightedScore = (count * avg + BAYESIAN_M * globalAvg) / (count + BAYESIAN_M);
-      return { avg, count, weightedScore };
-    }
-
-    function renderStarsHtml(rating, sizeClass = 'text-sm') {
-      const rounded = Math.round(rating);
-      let out = '';
-      for (let i = 1; i <= 5; i++) {
-        out += `<span class="${sizeClass} ${i <= rounded ? 'text-amber-400' : 'text-slate-200'}">★</span>`;
-      }
-      return out;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // ==================== DATA & STATE ====================
-    const STORAGE_KEY = 'expatease_reviews_mvp_v2';
+    const expandedReviewIds = new Set(['prov-3', 'prov-1']);
 
     const CATEGORY_META = {
       lawyer: { label: 'Lawyer', icon: '⚖️', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
@@ -1290,9 +854,7 @@
         'Standard Apartment Cleaning',
         'Deep Cleaning & Move-Out',
         'Window & Balcony Washing',
-        'Sofa & Carpet Steam Clean',
-        'Office & Studio Cleaning',
-        'Ironing & Laundry Care'
+        'Office & Studio Cleaning'
       ],
       czech_courses: [
         'Survival Czech for Beginners',
@@ -1303,8 +865,7 @@
       psychologist: [
         'Expat Relocation & Burnout Therapy',
         'Anxiety & Stress Counseling (CBT)',
-        'Couples & Family Therapy',
-        'Psychiatric / Clinical Assessment'
+        'Couples & Family Therapy'
       ]
     };
 
@@ -1313,9 +874,9 @@
         roleExpat: 'Expat Client',
         roleProvider: 'Provider Portal',
         roleAdmin: 'Admin & Demand',
-        heroBadge: 'Verified Expat Reviews • Weighted Ranking (Top Providers First)',
+        heroBadge: 'Verified Expat Reviews • Weighted Ranking (Best Providers First)',
         heroTitle: 'Top-Rated Expat Services, Ranked by Real Reviews.',
-        heroSubtitle: 'Immigration lawyers, tax advisors, cleaners, handymen, translators, childcare, movers, Czech tutors & therapists. Browse 1–5★ expat reviews, contact providers directly, and leave feedback.',
+        heroSubtitle: 'Immigration lawyers, tax advisors, cleaners, handymen, translators, childcare, movers, Czech tutors & therapists. Browse 1–5★ expat reviews, message providers directly, and leave feedback.',
         tabBrowse: 'Browse Top-Rated Specialists',
         tabAutoMatch: 'Smart Auto-Match',
         tabMyRequests: 'My Requests',
@@ -1326,7 +887,7 @@
         autoMatchTitle: 'Smart Top-Rated Auto-Match',
         autoMatchDesc: 'Pick what you need — we immediately match your request with the highest-ranked specialist by Bayesian review score.',
         myRequestsTitle: 'Your Service Requests',
-        myRequestsSubtitle: 'Contact your matched specialist directly via WhatsApp or Email, or leave a review once completed.'
+        myRequestsSubtitle: 'Contact your matched specialist directly via Email or WhatsApp, or leave a review once completed.'
       },
       cz: {
         roleExpat: 'Klient (Expat)',
@@ -1345,9 +906,194 @@
         autoMatchTitle: 'Chytrý Auto-Match podle hodnocení',
         autoMatchDesc: 'Zadejte co potřebujete — systém ihned vybere nejlépe hodnoceného specialistu podle váženého skóre recenzí.',
         myRequestsTitle: 'Vaše poptávky služeb',
-        myRequestsSubtitle: 'Spojte se s vybraným specialistou napřímo přes WhatsApp či e-mail a po dokončení přidejte recenzi.'
+        myRequestsSubtitle: 'Spojte se s vybraným specialistou napřímo přes e-mail či WhatsApp a po dokončení přidejte recenzi.'
       }
     };
+
+    function getSeedProviders() {
+      return [
+        {
+          id: 'prov-1',
+          name: 'JUDr. Petra Nováková',
+          email: 'petra@expatease.cz',
+          phone: '+420 777 100 001',
+          category: 'lawyer',
+          specialty: 'Employee Cards, Blue Cards & Citizenship',
+          languages: ['English', 'German'],
+          rateEur: 85,
+          mode: 'Online Video',
+          verified: true,
+          active: true,
+          badge: 'Czech Bar Verified #14920',
+          bio: '11 years helping EU & non-EU expats with Ministry of Interior filings, family reunification, and corporate visas.',
+          reviews: [
+            { id: 'rev-101', author: 'Daniel (US)', rating: 5, comment: 'Saved my Employee Card renewal in 48 hours. Knew every exact document MOI would ask for.', date: '2026-12-12' },
+            { id: 'rev-102', author: 'Lukas (DE)', rating: 5, comment: 'Very clear legal advice in German and English. Zero wasted trips.', date: '2026-11-29' },
+            { id: 'rev-103', author: 'Priya (IN)', rating: 5, comment: 'Handled our family reunification visa smoothly from start to finish.', date: '2026-11-10' },
+            { id: 'rev-104', author: 'Tom (UK)', rating: 4, comment: 'Super knowledgeable lawyer. Answers all key questions clearly.', date: '2026-10-22' }
+          ]
+        },
+        {
+          id: 'prov-2',
+          name: 'Ing. Martin Kovář, CPA',
+          email: 'martin@expatease.cz',
+          phone: '+420 777 100 002',
+          category: 'accountant',
+          specialty: 'Živnostenský list, Flat-Rate Tax & VAT',
+          languages: ['English', 'Spanish'],
+          rateEur: 60,
+          mode: 'Prague In-Person',
+          verified: true,
+          active: true,
+          badge: 'Chamber of Tax Advisors',
+          bio: 'Full setup of Czech trade licenses (OSVČ), annual tax returns, social/health insurance registration, and cross-border billing.',
+          reviews: [
+            { id: 'rev-201', author: 'Hannah (CA)', rating: 5, comment: 'Set up my živnostenský list and explained paušální daň clearly in plain English.', date: '2026-12-04' },
+            { id: 'rev-202', author: 'Carlos (ES)', rating: 5, comment: 'Fluent Spanish and fast responses. My annual tax return was stress-free.', date: '2026-11-18' },
+            { id: 'rev-203', author: 'Ben (NL)', rating: 4, comment: 'Reliable CPA, helped me register for VAT accurately.', date: '2026-10-28' }
+          ]
+        },
+        {
+          id: 'prov-3',
+          name: 'CleanPrague Home & Eco Care',
+          email: 'clean@expatease.cz',
+          phone: '+420 777 100 003',
+          category: 'cleaning',
+          specialty: 'Deep Apartment Cleaning, Move-Out & Eco Care',
+          subTags: ['Standard Apartment Cleaning', 'Deep Cleaning & Move-Out', 'Window & Balcony Washing', 'Office & Studio Cleaning'],
+          languages: ['English', 'Ukrainian'],
+          rateEur: 26,
+          mode: 'Home / On-Site Visit',
+          verified: true,
+          active: true,
+          badge: 'Insured & Background Checked',
+          bio: 'English-speaking vetted cleaning specialists with eco supplies included. Ideal for recurring home care or landlord handover.',
+          reviews: [
+            { id: 'rev-301', author: 'Sophie (FR)', rating: 5, comment: 'Got my full landlord deposit back after their move-out deep clean in Vinohrady!', date: '2026-12-16' },
+            { id: 'rev-302', author: 'James (IE)', rating: 5, comment: 'Spotless apartment every single time, eco products smell great.', date: '2026-12-01' },
+            { id: 'rev-303', author: 'Olena (UA)', rating: 5, comment: 'Always punctual, polite, and super thorough with the kitchen and windows.', date: '2026-11-19' },
+            { id: 'rev-304', author: 'Chris (AU)', rating: 5, comment: 'Best cleaning team we have tried in Prague 2.', date: '2026-11-02' }
+          ]
+        },
+        {
+          id: 'prov-4',
+          name: 'Tomáš Veselý — FixIt Handyman',
+          email: 'tomas@expatease.cz',
+          phone: '+420 777 100 004',
+          category: 'handyman',
+          specialty: 'IKEA Assembly, Mounting, Plumbing & Electrical',
+          languages: ['English', 'German'],
+          rateEur: 34,
+          mode: 'Home / On-Site Visit',
+          verified: true,
+          active: true,
+          badge: 'Certified Electrician & Insured',
+          bio: 'Fast on-site home repairs across Prague: furniture assembly, TV/curtain wall mounting, leaky faucets, and smart locks.',
+          reviews: [
+            { id: 'rev-401', author: 'Kevin (US)', rating: 5, comment: 'Assembled an entire PAX wardrobe and mounted our TV cleanly.', date: '2026-12-09' },
+            { id: 'rev-402', author: 'Anna (DE)', rating: 4, comment: 'Fixed our leaking kitchen trap quickly and brought spare parts.', date: '2026-11-14' }
+          ]
+        },
+        {
+          id: 'prov-5',
+          name: 'Elena Rostova',
+          email: 'elena@expatease.cz',
+          phone: '+420 777 100 005',
+          category: 'translator',
+          specialty: 'Certified Court Interpreter & Police/Hospital Escort',
+          languages: ['English', 'Ukrainian', 'French'],
+          rateEur: 40,
+          mode: 'Prague In-Person',
+          verified: true,
+          active: true,
+          badge: 'Court-Appointed Translator',
+          bio: 'Accompaniment to Foreign Police, Czech POINT, notary signings, weddings, and certified translations.',
+          reviews: [
+            { id: 'rev-501', author: 'Claire (FR)', rating: 5, comment: 'Went with me to Foreign Police in Zličín — done in 35 minutes!', date: '2026-12-14' },
+            { id: 'rev-502', author: 'Amine (MA)', rating: 5, comment: 'Super calm and professional at our notary apartment signing.', date: '2026-11-27' },
+            { id: 'rev-503', author: 'Iryna (UA)', rating: 5, comment: 'Fast certified translation of marriage documents with stamp.', date: '2026-11-08' }
+          ]
+        },
+        {
+          id: 'prov-6',
+          name: 'Clara Lindqvist',
+          email: 'clara@expatease.cz',
+          phone: '+420 777 100 006',
+          category: 'childcare',
+          specialty: 'Bilingual Nanny, Hotel Sitting & School Pickups',
+          languages: ['English', 'German', 'French'],
+          rateEur: 24,
+          mode: 'Home / On-Site Visit',
+          verified: true,
+          active: true,
+          badge: 'Pediatric First-Aid Certified',
+          bio: 'Former international preschool teacher offering reliable daytime/evening babysitting for ages 1–10.',
+          reviews: [
+            { id: 'rev-601', author: 'Emma (SE)', rating: 5, comment: 'Our kids immediately loved her! So gentle, creative, and responsible.', date: '2026-12-11' },
+            { id: 'rev-602', author: 'Julien (BE)', rating: 5, comment: 'Trustworthy babysitter in Prague 6, speaks great French and English.', date: '2026-11-21' }
+          ]
+        },
+        {
+          id: 'prov-7',
+          name: 'PragueMove Van & Relocation',
+          email: 'move@expatease.cz',
+          phone: '+420 777 100 007',
+          category: 'relocation',
+          specialty: 'Apartment Moving, Airport Pickup & Furniture Haul',
+          languages: ['English', 'Spanish'],
+          rateEur: 45,
+          mode: 'Home / On-Site Visit',
+          verified: true,
+          active: true,
+          badge: 'Cargo Van + 2 Movers Included',
+          bio: 'Stress-free expat apartment relocations, IKEA/Hornbach transport, and packing assistance across Prague.',
+          reviews: [
+            { id: 'rev-701', author: 'Diego (MX)', rating: 5, comment: 'Moved our 2+kk from Žižkov to Karlín in under 3 hours with zero scratches.', date: '2026-12-03' }
+          ]
+        },
+        {
+          id: 'prov-8',
+          name: 'Mgr. Lukáš Dvořák — CzechPro',
+          email: 'lukas@expatease.cz',
+          phone: '+420 777 100 008',
+          category: 'czech_courses',
+          specialty: 'Permanent Residency A2/B1 Exam & Survival Czech',
+          subTags: ['Survival Czech for Beginners', 'Permanent Residency Exam (A2/B1)', '1-on-1 Conversational Czech', 'Business & Medical Czech'],
+          languages: ['English', 'German', 'Spanish'],
+          rateEur: 32,
+          mode: 'Online Video',
+          verified: true,
+          active: true,
+          badge: 'Charles Univ. Philology M.A.',
+          bio: 'Practical 1-on-1 Czech lessons tailored for busy expats: pass the A2/B1 residency exam or master daily Prague life.',
+          reviews: [
+            { id: 'rev-801', author: 'Rachel (US)', rating: 5, comment: 'Passed my A2 permanent residency exam on the first try thanks to Lukáš!', date: '2026-12-08' },
+            { id: 'rev-802', author: 'Mateo (AR)', rating: 5, comment: 'Finally understand Czech cases without falling asleep. Super engaging tutor.', date: '2026-11-25' },
+            { id: 'rev-803', author: 'Felix (AT)', rating: 5, comment: 'Structured mock exams helped me feel completely confident.', date: '2026-11-05' }
+          ]
+        },
+        {
+          id: 'prov-9',
+          name: 'PhDr. Sofia Benitez',
+          email: 'sofia@expatease.cz',
+          phone: '+420 777 100 009',
+          category: 'psychologist',
+          specialty: 'Expat Relocation Stress, Anxiety & Couples Therapy',
+          subTags: ['Expat Relocation & Burnout Therapy', 'Anxiety & Stress Counseling (CBT)', 'Couples & Family Therapy'],
+          languages: ['English', 'Spanish', 'French'],
+          rateEur: 70,
+          mode: 'Online Video',
+          verified: true,
+          active: true,
+          badge: 'Licensed Clinical Psychologist',
+          bio: 'Confidential English & Spanish psychotherapy specializing in cultural adaptation, burnout, anxiety, and expat relationships.',
+          reviews: [
+            { id: 'rev-901', author: 'Valeria (CO)', rating: 5, comment: 'Warm, insightful, and really understands the emotional side of moving abroad.', date: '2026-12-07' },
+            { id: 'rev-902', author: 'Alex (UK)', rating: 5, comment: 'Practical CBT tools that helped me recover from burnout while living in Prague.', date: '2026-11-23' }
+          ]
+        }
+      ];
+    }
 
     function getInitialState() {
       return {
@@ -1358,200 +1104,15 @@
         adminPasscode: 'EXPAT2026',
         loggedInProviderId: null,
         viewerEmail: '',
-        metrics: {
-          searches: 0,
-          autoMatchAttempts: 0,
-          unmetDemandCount: 0
-        },
-        providers: [
-          {
-            id: 'prov-1',
-            name: 'JUDr. Petra Nováková',
-            email: 'petra@expatease.cz',
-            phone: '+420 777 100 001',
-            category: 'lawyer',
-            specialty: 'Employee Cards, Blue Cards & Citizenship',
-            languages: ['English', 'German'],
-            rateEur: 85,
-            mode: 'Online Video',
-            verified: true,
-            active: true,
-            badge: 'Czech Bar Verified #14920',
-            bio: '11 years helping EU & non-EU expats with Ministry of Interior filings, family reunification, and corporate visas.',
-            reviews: [
-              { id: 'rev-101', author: 'Daniel (US)', rating: 5, comment: 'Saved my Employee Card renewal in 48 hours. Knew every exact document MOI would ask for.', date: '2026-12-12' },
-              { id: 'rev-102', author: 'Lukas (DE)', rating: 5, comment: 'Very clear legal advice in German and English. Zero wasted trips to the office.', date: '2026-11-29' },
-              { id: 'rev-103', author: 'Priya (IN)', rating: 5, comment: 'Handled our family reunification visa smoothly from start to finish. Worth every euro.', date: '2026-11-10' },
-              { id: 'rev-104', author: 'Tom (UK)', rating: 4, comment: 'Super knowledgeable lawyer. Slightly busy during peak month, but answers all key questions.', date: '2026-10-22' }
-            ]
-          },
-          {
-            id: 'prov-2',
-            name: 'Ing. Martin Kovář, CPA',
-            email: 'martin@expatease.cz',
-            phone: '+420 777 100 002',
-            category: 'accountant',
-            specialty: 'Živnostenský list, Flat-Rate Tax & VAT',
-            languages: ['English', 'Spanish'],
-            rateEur: 60,
-            mode: 'Prague In-Person',
-            verified: true,
-            active: true,
-            badge: 'Chamber of Tax Advisors',
-            bio: 'Full setup of Czech trade licenses (OSVČ), annual tax returns, social/health insurance registration, and cross-border billing.',
-            reviews: [
-              { id: 'rev-201', author: 'Hannah (CA)', rating: 5, comment: 'Set up my živnostenský list and explained paušální daň clearly in plain English.', date: '2026-12-04' },
-              { id: 'rev-202', author: 'Carlos (ES)', rating: 5, comment: 'Fluent Spanish and fast responses. My annual tax return was stress-free.', date: '2026-11-18' },
-              { id: 'rev-203', author: 'Ben (NL)', rating: 4, comment: 'Reliable CPA, helped me register for VAT for EU clients accurately.', date: '2026-10-28' }
-            ]
-          },
-          {
-            id: 'prov-3',
-            name: 'CleanPrague Home & Eco Care',
-            email: 'clean@expatease.cz',
-            phone: '+420 777 100 003',
-            category: 'cleaning',
-            specialty: 'Deep Apartment Cleaning, Move-Out & Eco Care',
-            subTags: ['Standard Apartment Cleaning', 'Deep Cleaning & Move-Out', 'Window & Balcony Washing', 'Office & Studio Cleaning'],
-            languages: ['English', 'Ukrainian'],
-            rateEur: 26,
-            mode: 'Home / On-Site Visit',
-            verified: true,
-            active: true,
-            badge: 'Insured & Background Checked',
-            bio: 'English-speaking vetted cleaning specialists with eco supplies included. Ideal for recurring home care or landlord handover.',
-            reviews: [
-              { id: 'rev-301', author: 'Sophie (FR)', rating: 5, comment: 'Got my full landlord deposit back after their move-out deep clean in Vinohrady!', date: '2026-12-16' },
-              { id: 'rev-302', author: 'James (IE)', rating: 5, comment: 'Spotless apartment every single time, eco products smell great and no harsh chemicals.', date: '2026-12-01' },
-              { id: 'rev-303', author: 'Olena (UA)', rating: 5, comment: 'Always punctual, polite, and super thorough with the kitchen and windows.', date: '2026-11-19' },
-              { id: 'rev-304', author: 'Chris (AU)', rating: 5, comment: 'Best cleaning team we have tried in Prague 2.', date: '2026-11-02' }
-            ]
-          },
-          {
-            id: 'prov-4',
-            name: 'Tomáš Veselý — FixIt Handyman',
-            email: 'tomas@expatease.cz',
-            phone: '+420 777 100 004',
-            category: 'handyman',
-            specialty: 'IKEA Assembly, Mounting, Plumbing & Electrical',
-            languages: ['English', 'German'],
-            rateEur: 34,
-            mode: 'Home / On-Site Visit',
-            verified: true,
-            active: true,
-            badge: 'Certified Electrician & Insured',
-            bio: 'Fast on-site home repairs across Prague: furniture assembly, TV/curtain wall mounting, leaky faucets, and smart locks.',
-            reviews: [
-              { id: 'rev-401', author: 'Kevin (US)', rating: 5, comment: 'Assembled an entire PAX wardrobe and mounted our TV straight into brick cleanly.', date: '2026-12-09' },
-              { id: 'rev-402', author: 'Anna (DE)', rating: 4, comment: 'Fixed our leaking kitchen trap quickly and brought all spare parts.', date: '2026-11-14' }
-            ]
-          },
-          {
-            id: 'prov-5',
-            name: 'Elena Rostova',
-            email: 'elena@expatease.cz',
-            phone: '+420 777 100 005',
-            category: 'translator',
-            specialty: 'Certified Court Interpreter & Police/Hospital Escort',
-            languages: ['English', 'Ukrainian', 'French'],
-            rateEur: 40,
-            mode: 'Prague In-Person',
-            verified: true,
-            active: true,
-            badge: 'Court-Appointed Translator',
-            bio: 'Accompaniment to Foreign Police, Czech POINT, notary signings, weddings, and certified translations of birth/marriage deeds.',
-            reviews: [
-              { id: 'rev-501', author: 'Claire (FR)', rating: 5, comment: 'Went with me to Foreign Police in Zličín — we were done in 35 minutes!', date: '2026-12-14' },
-              { id: 'rev-502', author: 'Amine (MA)', rating: 5, comment: 'Super calm and professional at our notary apartment signing.', date: '2026-11-27' },
-              { id: 'rev-503', author: 'Iryna (UA)', rating: 5, comment: 'Fast certified translation of marriage documents with stamp.', date: '2026-11-08' }
-            ]
-          },
-          {
-            id: 'prov-6',
-            name: 'Clara Lindqvist',
-            email: 'clara@expatease.cz',
-            phone: '+420 777 100 006',
-            category: 'childcare',
-            specialty: 'Bilingual Nanny, Hotel Sitting & School Pickups',
-            languages: ['English', 'German', 'French'],
-            rateEur: 24,
-            mode: 'Home / On-Site Visit',
-            verified: true,
-            active: true,
-            badge: 'Pediatric First-Aid Certified',
-            bio: 'Former international preschool teacher offering reliable daytime/evening babysitting and creative activities for ages 1–10.',
-            reviews: [
-              { id: 'rev-601', author: 'Emma (SE)', rating: 5, comment: 'Our kids immediately loved her! So gentle, creative, and responsible.', date: '2026-12-11' },
-              { id: 'rev-602', author: 'Julien (BE)', rating: 5, comment: 'Trustworthy babysitter in Prague 6, speaks great French and English.', date: '2026-11-21' }
-            ]
-          },
-          {
-            id: 'prov-7',
-            name: 'PragueMove Van & Relocation',
-            email: 'move@expatease.cz',
-            phone: '+420 777 100 007',
-            category: 'relocation',
-            specialty: 'Apartment Moving, Airport Pickup & Furniture Haul',
-            languages: ['English', 'Spanish'],
-            rateEur: 45,
-            mode: 'Home / On-Site Visit',
-            verified: true,
-            active: true,
-            badge: 'Cargo Van + 2 Movers Included',
-            bio: 'Stress-free expat apartment relocations, IKEA/Hornbach transport, and packing assistance anywhere in Prague & Central Bohemia.',
-            reviews: [
-              { id: 'rev-701', author: 'Diego (MX)', rating: 5, comment: 'Moved our 2+kk from Žižkov to Karlín in under 3 hours with zero scratches.', date: '2026-12-03' }
-            ]
-          },
-          {
-            id: 'prov-8',
-            name: 'Mgr. Lukáš Dvořák — CzechPro',
-            email: 'lukas@expatease.cz',
-            phone: '+420 777 100 008',
-            category: 'czech_courses',
-            specialty: 'Permanent Residency A2/B1 Exam & Survival Czech',
-            subTags: ['Survival Czech for Beginners', 'Permanent Residency Exam (A2/B1)', '1-on-1 Conversational Czech', 'Business & Medical Czech'],
-            languages: ['English', 'German', 'Spanish'],
-            rateEur: 32,
-            mode: 'Online Video',
-            verified: true,
-            active: true,
-            badge: 'Charles Univ. Philology M.A.',
-            bio: 'Practical 1-on-1 Czech lessons tailored for busy expats: pass the A2/B1 residency exam on the first try or master daily Prague life.',
-            reviews: [
-              { id: 'rev-801', author: 'Rachel (US)', rating: 5, comment: 'Passed my A2 permanent residency exam on the first try thanks to Lukáš!', date: '2026-12-08' },
-              { id: 'rev-802', author: 'Mateo (AR)', rating: 5, comment: 'Finally understand Czech cases without falling asleep. Super engaging tutor.', date: '2026-11-25' },
-              { id: 'rev-803', author: 'Felix (AT)', rating: 5, comment: 'Structured mock exams helped me feel completely confident.', date: '2026-11-05' }
-            ]
-          },
-          {
-            id: 'prov-9',
-            name: 'PhDr. Sofia Benitez',
-            email: 'sofia@expatease.cz',
-            phone: '+420 777 100 009',
-            category: 'psychologist',
-            specialty: 'Expat Relocation Stress, Anxiety & Couples Therapy',
-            subTags: ['Expat Relocation & Burnout Therapy', 'Anxiety & Stress Counseling (CBT)', 'Couples & Family Therapy'],
-            languages: ['English', 'Spanish', 'French'],
-            rateEur: 70,
-            mode: 'Online Video',
-            verified: true,
-            active: true,
-            badge: 'Licensed Clinical Psychologist',
-            bio: 'Confidential English & Spanish psychotherapy specializing in cultural adaptation, career burnout, anxiety, and expat relationships.',
-            reviews: [
-              { id: 'rev-901', author: 'Valeria (CO)', rating: 5, comment: 'Warm, insightful, and really understands the emotional side of moving abroad.', date: '2026-12-07' },
-              { id: 'rev-902', author: 'Alex (UK)', rating: 5, comment: 'Practical CBT tools that helped me recover from burnout while living in Prague.', date: '2026-11-23' }
-            ]
-          }
-        ],
+        metrics: { searches: 0, autoMatchAttempts: 0, unmetDemandCount: 0 },
+        providers: getSeedProviders(),
         requests: [],
         demandLeads: [],
         logs: [
           {
             time: new Date().toTimeString().split(' ')[0],
             type: 'SYSTEM_LIVE',
-            msg: 'ExpatEase review directory initialized with Bayesian weighted ranking (m = 3) and direct provider contact.'
+            msg: 'ExpatEase initialized with Bayesian weighted ranking (m = 3), Email 2FA, and 9 seeded specialists.'
           }
         ]
       };
@@ -1562,9 +1123,18 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getInitialState();
         const parsed = JSON.parse(raw);
-        if (!parsed.providers || !Array.isArray(parsed.providers)) return getInitialState();
-        if (!Array.isArray(parsed.requests)) parsed.requests = [];
-        return parsed;
+        const seed = getInitialState();
+        const providers = Array.isArray(parsed.providers) && parsed.providers.length > 0
+          ? parsed.providers.map(p => ({ ...p, reviews: Array.isArray(p.reviews) ? p.reviews : [] }))
+          : seed.providers;
+        return {
+          ...seed,
+          ...parsed,
+          providers,
+          requests: Array.isArray(parsed.requests) ? parsed.requests : [],
+          demandLeads: Array.isArray(parsed.demandLeads) ? parsed.demandLeads : [],
+          logs: Array.isArray(parsed.logs) && parsed.logs.length > 0 ? parsed.logs : seed.logs
+        };
       } catch (e) {
         return getInitialState();
       }
@@ -1573,7 +1143,18 @@
     let state = loadState();
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function resetDemoData() {
+      state = getInitialState();
+      saveState();
+      renderAll();
+      showToast('Demo Data Restored', 'All 9 specialists and verified 1–5★ reviews have been restored.');
     }
 
     function addLog(type, msg) {
@@ -1584,31 +1165,260 @@
       renderAutomationLogs();
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function isValidEmailAddress(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email || '').trim().toLowerCase());
+    }
+
     // ==================== TOAST NOTIFICATIONS ====================
     function showToast(title, subtitle = '', variant = 'success') {
-      const container = document.getElementById('toast-container');
-      const colors = {
-        success: 'bg-slate-900 text-white border-slate-700',
-        warning: 'bg-amber-900 text-white border-amber-700',
-        info: 'bg-brand-900 text-white border-brand-700'
-      };
-      const icon = variant === 'warning' ? '⚠️' : variant === 'info' ? 'ℹ️' : '✅';
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto rounded-xl border px-4 py-3 shadow-lg transition-all duration-300 ${colors[variant] || colors.success}`;
-      el.innerHTML = `
-        <div class="flex items-start gap-2.5">
-          <span class="text-base">${icon}</span>
-          <div class="text-xs">
-            <p class="font-bold">${escapeHtml(title)}</p>
-            ${subtitle ? `<p class="text-slate-300 mt-0.5">${escapeHtml(subtitle)}</p>` : ''}
+      try {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const colors = {
+          success: 'bg-slate-900 text-white border-slate-700',
+          warning: 'bg-amber-900 text-white border-amber-700',
+          info: 'bg-brand-900 text-white border-brand-700'
+        };
+        const icon = variant === 'warning' ? '⚠️' : variant === 'info' ? 'ℹ️' : '✅';
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto rounded-xl border px-4 py-3 shadow-lg transition-all duration-300 ${colors[variant] || colors.success}`;
+        el.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="text-base">${icon}</span>
+            <div class="text-xs">
+              <p class="font-bold">${escapeHtml(title)}</p>
+              ${subtitle ? `<p class="text-slate-300 mt-0.5">${escapeHtml(subtitle)}</p>` : ''}
+            </div>
           </div>
-        </div>
-      `;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 300);
-      }, 4200);
+        `;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 300);
+        }, 4200);
+      } catch (e) {}
+    }
+
+    // ==================== WEBHOOK & SUPABASE CONFIG ====================
+    function loadIntegrationConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY) || '{}');
+        return {
+          supabaseUrl: saved.supabaseUrl || DEFAULT_MVP_CONFIG.supabaseUrl,
+          supabaseAnonKey: saved.supabaseAnonKey || DEFAULT_MVP_CONFIG.supabaseAnonKey,
+          webhookUrl: saved.webhookUrl || DEFAULT_MVP_CONFIG.webhookUrl
+        };
+      } catch (e) {
+        return { ...DEFAULT_MVP_CONFIG };
+      }
+    }
+
+    let integrationConfig = loadIntegrationConfig();
+
+    function initBackendClients() {
+      try {
+        const urlInput = document.getElementById('cfg-supabase-url');
+        const keyInput = document.getElementById('cfg-supabase-key');
+        const hookInput = document.getElementById('cfg-webhook-url');
+        if (urlInput) urlInput.value = integrationConfig.supabaseUrl || '';
+        if (keyInput) keyInput.value = integrationConfig.supabaseAnonKey || '';
+        if (hookInput) hookInput.value = integrationConfig.webhookUrl || '';
+
+        if (integrationConfig.supabaseUrl && integrationConfig.supabaseAnonKey && window.supabase) {
+          supabaseClient = window.supabase.createClient(integrationConfig.supabaseUrl, integrationConfig.supabaseAnonKey);
+        } else {
+          supabaseClient = null;
+        }
+        updateBackendStatusUI();
+      } catch (e) {
+        supabaseClient = null;
+      }
+    }
+
+    function updateBackendStatusUI() {
+      const pill = document.getElementById('backend-status-pill');
+      const badge = document.getElementById('infra-mode-badge');
+      const hasHook = Boolean(integrationConfig.webhookUrl);
+
+      if (pill) {
+        pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
+        pill.textContent = hasHook ? '● Email 2FA Webhook' : '● Email 2FA Ready';
+      }
+      if (badge) {
+        badge.className = hasHook
+          ? 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800'
+          : 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-100 text-indigo-800';
+        badge.textContent = hasHook ? 'Email 2FA Webhook Connected' : 'Email 2FA Ready (Demo + Webhook)';
+      }
+    }
+
+    async function saveIntegrationConfig(event) {
+      event.preventDefault();
+      integrationConfig = {
+        supabaseUrl: (document.getElementById('cfg-supabase-url')?.value || '').trim(),
+        supabaseAnonKey: (document.getElementById('cfg-supabase-key')?.value || '').trim(),
+        webhookUrl: (document.getElementById('cfg-webhook-url')?.value || '').trim()
+      };
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(integrationConfig));
+      initBackendClients();
+      addLog('INFRA_CONFIG', 'Saved live Supabase / Email 2FA webhook settings.');
+      showToast('Configuration Saved', 'Email 2FA & database settings updated.');
+      if (supabaseClient) await syncFromSupabase(true);
+    }
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Dispatches Email OTP via webhook if configured; otherwise returns a local preview code for instant testing
+    async function dispatchEmailOtp(rawEmail, purpose) {
+      const cleanEmail = (rawEmail || '').trim().toLowerCase();
+      if (!isValidEmailAddress(cleanEmail)) {
+        throw new Error('Enter a valid email address.');
+      }
+
+      const array = new Uint32Array(1);
+      crypto.getRandomValues(array);
+      const otpCode = String(100000 + (array[0] % 900000));
+      const codeHash = await sha256Hex(`${cleanEmail}:${otpCode}`);
+
+      if (integrationConfig.webhookUrl) {
+        const res = await fetch(integrationConfig.webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event: 'SEND_EMAIL_OTP',
+            timestamp: new Date().toISOString(),
+            source: 'ExpatEase',
+            email: { to: cleanEmail, code: otpCode, purpose }
+          })
+        });
+        if (!res.ok) throw new Error(`Webhook HTTP ${res.status}`);
+        addLog('EMAIL_2FA', `Sent 6-digit Email 2FA code to ${cleanEmail} (${purpose}).`);
+        return { email: cleanEmail, codeHash, demoCode: null };
+      }
+
+      addLog('EMAIL_2FA_DEMO', `Generated local preview Email 2FA code (${otpCode}) for ${cleanEmail} (${purpose}).`);
+      return { email: cleanEmail, codeHash, demoCode: otpCode };
+    }
+
+    async function verifyEmailOtp(challenge, enteredCode) {
+      const cleanCode = (enteredCode || '').trim();
+      if (!/^\d{6}$/.test(cleanCode) || !challenge || !challenge.codeHash) return false;
+      const candidateHash = await sha256Hex(`${challenge.email}:${cleanCode}`);
+      return candidateHash === challenge.codeHash;
+    }
+
+    async function dispatchAutomationWebhook(eventType, payload) {
+      if (!integrationConfig.webhookUrl) return;
+      try {
+        await fetch(integrationConfig.webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: eventType, timestamp: new Date().toISOString(), ...payload })
+        });
+        addLog('WEBHOOK_SENT', `Dispatched ${eventType}.`);
+      } catch (err) {
+        addLog('WEBHOOK_ERR', `Failed ${eventType}: ${err.message}`);
+      }
+    }
+
+    async function testAutomationWebhook() {
+      if (!integrationConfig.webhookUrl) {
+        showToast('No Webhook URL', 'Add a Make.com / n8n webhook URL in Admin first.', 'warning');
+        return;
+      }
+      await dispatchAutomationWebhook('TEST_PING', { providers: state.providers.length });
+      showToast('Webhook Dispatched', 'Check your webhook scenario execution log.');
+    }
+
+    async function syncFromSupabase(notify = false) {
+      if (!supabaseClient) {
+        if (notify) showToast('Supabase Not Configured', 'Add Project URL & Anon Key in Admin.', 'info');
+        return;
+      }
+      try {
+        const [provRes, revRes] = await Promise.all([
+          supabaseClient.from('providers').select('*'),
+          supabaseClient.from('reviews').select('*')
+        ]);
+        if (!provRes.error && Array.isArray(provRes.data) && provRes.data.length > 0) {
+          const map = {};
+          if (!revRes.error && Array.isArray(revRes.data)) {
+            revRes.data.forEach(r => {
+              if (!map[r.provider_id]) map[r.provider_id] = [];
+              map[r.provider_id].push({
+                id: r.id,
+                author: r.author_name || 'Expat',
+                rating: Number(r.rating || 5),
+                comment: r.comment || '',
+                date: (r.created_at || '').slice(0, 10)
+              });
+            });
+          }
+          state.providers = provRes.data.map(row => ({
+            id: row.id,
+            name: row.name,
+            email: row.email || '',
+            phone: row.phone || '',
+            category: row.category || 'lawyer',
+            specialty: row.specialty || '',
+            subTags: row.sub_tags || [],
+            languages: row.languages || ['English'],
+            rateEur: Number(row.rate_eur || 40),
+            mode: row.mode || 'Prague In-Person',
+            verified: Boolean(row.verified),
+            active: row.active !== false,
+            badge: row.badge || 'Verified Specialist',
+            bio: row.bio || '',
+            reviews: map[row.id] || []
+          }));
+          saveState();
+          renderAll();
+          if (notify) showToast('Synced', 'Loaded live providers & reviews from Supabase.');
+        }
+      } catch (e) {
+        if (notify) showToast('Sync Error', e.message, 'warning');
+      }
+    }
+
+    // ==================== BAYESIAN WEIGHTED RANKING ====================
+    function getGlobalAverageRating() {
+      const all = state.providers.flatMap(p => Array.isArray(p.reviews) ? p.reviews : []);
+      if (all.length === 0) return 4.2;
+      return all.reduce((acc, r) => acc + Number(r.rating || 0), 0) / all.length;
+    }
+
+    function getTotalReviewsCount() {
+      return state.providers.reduce((sum, p) => sum + (Array.isArray(p.reviews) ? p.reviews.length : 0), 0);
+    }
+
+    function getProviderStats(provider, globalAvg) {
+      const reviews = Array.isArray(provider.reviews) ? provider.reviews : [];
+      const count = reviews.length;
+      if (count === 0) return { avg: 0, count: 0, weightedScore: globalAvg * 0.5 };
+      const avg = reviews.reduce((acc, r) => acc + Number(r.rating || 0), 0) / count;
+      const weightedScore = (count * avg + BAYESIAN_M * globalAvg) / (count + BAYESIAN_M);
+      return { avg, count, weightedScore };
+    }
+
+    function renderStarsHtml(rating, sizeClass = 'text-sm') {
+      const rounded = Math.round(rating);
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="${sizeClass} ${i <= rounded ? 'text-amber-400' : 'text-slate-200'}">★</span>`;
+      }
+      return html;
     }
 
     // ==================== NAVIGATION & I18N ====================
@@ -1617,7 +1427,6 @@
       saveState();
       applyTranslations();
       renderAll();
-      showToast(state.lang === 'cz' ? 'Jazyk přepnut do češtiny' : 'Language switched to English', '', 'info');
     }
 
     function applyTranslations() {
@@ -1626,8 +1435,11 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
-      document.getElementById('lang-btn-desktop').textContent = state.lang === 'en' ? 'EN / CZ' : 'CZ / EN';
-      document.getElementById('lang-btn-mobile').textContent = state.lang === 'en' ? 'EN / CZ' : 'CZ / EN';
+      const label = state.lang === 'en' ? 'EN / CZ' : 'CZ / EN';
+      const d = document.getElementById('lang-btn-desktop');
+      const m = document.getElementById('lang-btn-mobile');
+      if (d) d.textContent = label;
+      if (m) m.textContent = label;
     }
 
     function switchRole(role) {
@@ -1670,75 +1482,59 @@
       const m = document.getElementById('admin-auth-modal');
       const inp = document.getElementById('admin-passcode-input');
       if (inp) inp.value = '';
-      if (m) {
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      }
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
     }
 
     function closeAdminUnlockModal() {
       const m = document.getElementById('admin-auth-modal');
-      if (m) {
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      }
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
     }
 
     function verifyAdminPin(event) {
       event.preventDefault();
       const entered = (document.getElementById('admin-passcode-input')?.value || '').trim();
-      const expected = state.adminPasscode || 'EXPAT2026';
-      if (entered !== expected) {
-        showToast('Invalid Admin Passcode', 'Access to Admin & Demand remains locked.', 'warning');
+      if (entered !== (state.adminPasscode || 'EXPAT2026')) {
+        showToast('Invalid Passcode', 'Try EXPAT2026.', 'warning');
         return;
       }
       state.isAdminAuthenticated = true;
       saveState();
       closeAdminUnlockModal();
-      addLog('ADMIN_AUTH', 'Administrator session unlocked.');
       switchRole('admin');
-      showToast('Admin Unlocked', 'You now have access to Admin & Demand analytics.');
+      showToast('Admin Unlocked', 'Access granted to Admin & Demand.');
     }
 
     function logoutAdmin() {
       state.isAdminAuthenticated = false;
       saveState();
       switchRole('expat');
-      showToast('Admin Locked', 'Admin section is hidden from public navigation.');
+      showToast('Admin Locked', 'Returned to Expat Client view.', 'info');
     }
 
     function syncAdminNavUI() {
-      const adminBtn = document.getElementById('role-btn-admin');
-      const lockLabel = document.getElementById('admin-lock-label-desktop');
-      if (adminBtn) {
-        adminBtn.classList.toggle('hidden', !state.isAdminAuthenticated);
-      }
-      if (lockLabel) {
-        lockLabel.textContent = state.isAdminAuthenticated ? 'Admin ✓' : 'Admin';
-      }
+      const btn = document.getElementById('role-btn-admin');
+      const lbl = document.getElementById('admin-lock-label-desktop');
+      if (btn) btn.classList.toggle('hidden', !state.isAdminAuthenticated);
+      if (lbl) lbl.textContent = state.isAdminAuthenticated ? 'Admin ✓' : 'Admin';
     }
 
     function setExpatTab(tab) {
       state.expatTab = tab;
       saveState();
-
       ['browse', 'automatch', 'myrequests'].forEach(t => {
         const panel = document.getElementById(`expat-panel-${t}`);
         const btn = document.getElementById(`expat-tab-${t}`);
         if (!panel || !btn) return;
-        if (t === tab) {
-          panel.classList.remove('hidden');
-          btn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-xs transition flex items-center gap-2';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2';
-        }
+        const active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.className = active
+          ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-xs transition flex items-center gap-2'
+          : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2';
       });
-
       if (tab === 'myrequests') renderMyRequests();
     }
 
-    // ==================== CATEGORY PILLS & SUB-SERVICE FILTERS ====================
+    // ==================== FILTERS & DIRECTORY RENDER ====================
     function setQuickCategory(cat) {
       const sel = document.getElementById('filter-category');
       if (sel) sel.value = cat;
@@ -1746,253 +1542,199 @@
     }
 
     function handleFilterChange() {
-      const cat = document.getElementById('filter-category').value;
+      const cat = document.getElementById('filter-category')?.value || 'all';
       document.querySelectorAll('.cat-pill').forEach(btn => {
-        const isMatch = btn.getAttribute('data-cat') === cat;
-        btn.className = isMatch
+        const match = btn.getAttribute('data-cat') === cat;
+        btn.className = match
           ? 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white whitespace-nowrap transition'
           : 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap transition';
       });
 
-      const subWrapper = document.getElementById('filter-subservice-wrapper');
-      const subSelect = document.getElementById('filter-subservice');
-      const subLabel = document.getElementById('filter-subservice-label');
-
-      if (SUB_SERVICE_OPTIONS[cat]) {
-        const labelMap = {
-          cleaning: 'Cleaning Service Type',
-          czech_courses: 'Czech Course Focus',
-          psychologist: 'Therapy Specialty'
-        };
-        subLabel.textContent = labelMap[cat] || 'Specific Type';
-        subSelect.innerHTML = `<option value="all">All ${CATEGORY_META[cat]?.label || 'Types'}</option>` +
-          SUB_SERVICE_OPTIONS[cat].map(opt => `<option value="${opt}">${opt}</option>`).join('');
-        subWrapper.classList.remove('hidden');
-      } else {
-        subWrapper.classList.add('hidden');
-        subSelect.value = 'all';
+      const subWrap = document.getElementById('filter-subservice-wrapper');
+      const subSel = document.getElementById('filter-subservice');
+      const subLbl = document.getElementById('filter-subservice-label');
+      if (subWrap && subSel && subLbl) {
+        if (SUB_SERVICE_OPTIONS[cat]) {
+          subLbl.textContent = 'Specific Type';
+          subSel.innerHTML = `<option value="all">All Types</option>` + SUB_SERVICE_OPTIONS[cat].map(o => `<option value="${o}">${o}</option>`).join('');
+          subWrap.classList.remove('hidden');
+        } else {
+          subWrap.classList.add('hidden');
+          subSel.value = 'all';
+        }
       }
-
       renderProvidersGrid();
     }
 
     function toggleProviderReviews(providerId) {
-      if (expandedReviewIds.has(providerId)) {
-        expandedReviewIds.delete(providerId);
-      } else {
-        expandedReviewIds.add(providerId);
-      }
+      if (expandedReviewIds.has(providerId)) expandedReviewIds.delete(providerId);
+      else expandedReviewIds.add(providerId);
       renderProvidersGrid();
     }
 
-    // ==================== RENDER EXPAT PROVIDERS GRID (WEIGHTED RANKING) ====================
     function renderProvidersGrid() {
-      const cat = document.getElementById('filter-category').value;
-      const subService = document.getElementById('filter-subservice')?.value || 'all';
-      const lang = document.getElementById('filter-language').value;
-      const mode = document.getElementById('filter-mode').value;
-      const keyword = (document.getElementById('filter-keyword')?.value || '').trim().toLowerCase();
+      try {
+        const grid = document.getElementById('providers-grid');
+        if (!grid) return;
 
-      state.metrics.searches += 1;
+        const cat = document.getElementById('filter-category')?.value || 'all';
+        const sub = document.getElementById('filter-subservice')?.value || 'all';
+        const lang = document.getElementById('filter-language')?.value || 'all';
+        const mode = document.getElementById('filter-mode')?.value || 'all';
+        const q = (document.getElementById('filter-keyword')?.value || '').trim().toLowerCase();
 
-      const globalAvg = getGlobalAverageRating();
-      const totalReviews = getTotalReviewsCount();
-      const summaryEl = document.getElementById('global-rating-summary');
-      if (summaryEl) {
-        summaryEl.textContent = `Platform avg (C): ${globalAvg.toFixed(2)} ★ (${totalReviews} total reviews)`;
-      }
+        const globalAvg = getGlobalAverageRating();
+        const totalReviews = getTotalReviewsCount();
+        const summaryEl = document.getElementById('global-rating-summary');
+        if (summaryEl) summaryEl.textContent = `Platform avg (C): ${globalAvg.toFixed(2)} ★ (${totalReviews} reviews)`;
 
-      const verifiedProviders = state.providers.filter(p => p.verified && p.active);
-      const ranked = verifiedProviders
-        .filter(p => {
-          if (cat !== 'all' && p.category !== cat) return false;
-          if (subService !== 'all') {
-            const tags = p.subTags || [];
-            const matchesSub = tags.includes(subService) || (p.specialty || '').toLowerCase().includes(subService.toLowerCase());
-            if (!matchesSub) return false;
-          }
-          if (lang !== 'all' && !p.languages.includes(lang)) return false;
-          if (mode !== 'all' && p.mode !== mode) return false;
-          if (keyword) {
-            const hay = `${p.name} ${p.specialty || ''} ${p.bio} ${(p.subTags || []).join(' ')} ${p.languages.join(' ')}`.toLowerCase();
-            if (!hay.includes(keyword)) return false;
-          }
-          return true;
-        })
-        .map(p => ({ ...p, stats: getProviderStats(p, globalAvg) }))
-        .sort((a, b) => {
-          if (b.stats.weightedScore !== a.stats.weightedScore) {
-            return b.stats.weightedScore - a.stats.weightedScore;
-          }
-          return b.stats.count - a.stats.count;
-        });
+        const ranked = state.providers
+          .filter(p => p.verified && p.active)
+          .filter(p => {
+            if (cat !== 'all' && p.category !== cat) return false;
+            if (sub !== 'all') {
+              const tags = p.subTags || [];
+              if (!tags.includes(sub) && !(p.specialty || '').toLowerCase().includes(sub.toLowerCase())) return false;
+            }
+            if (lang !== 'all' && !(p.languages || []).includes(lang)) return false;
+            if (mode !== 'all' && p.mode !== mode) return false;
+            if (q) {
+              const hay = `${p.name} ${p.specialty || ''} ${p.bio || ''} ${(p.subTags || []).join(' ')}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .map(p => ({ ...p, stats: getProviderStats(p, globalAvg) }))
+          .sort((a, b) => (b.stats.weightedScore - a.stats.weightedScore) || (b.stats.count - a.stats.count));
 
-      const grid = document.getElementById('providers-grid');
-      if (ranked.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
-            <div class="text-3xl">🔎</div>
-            <h3 class="text-base font-bold text-slate-900">No exact match for this filter combination</h3>
-            <p class="text-xs text-slate-500 max-w-md mx-auto">Try switching language/mode or use Smart Auto-Match to log your request for priority matching.</p>
-            <button onclick="setExpatTab('automatch')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">Try Smart Auto-Match</button>
-          </div>
-        `;
-        return;
-      }
+        if (ranked.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
+              <div class="text-3xl">🔎</div>
+              <h3 class="text-base font-bold text-slate-900">No specialist matches these filters</h3>
+              <button type="button" onclick="setExpatTab('automatch')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">Try Smart Auto-Match</button>
+            </div>
+          `;
+          return;
+        }
 
-      grid.innerHTML = ranked.map((p, idx) => {
-        const meta = CATEGORY_META[p.category] || CATEGORY_META.lawyer;
-        const isExpanded = expandedReviewIds.has(p.id);
-        const rankStyle = idx === 0
-          ? 'bg-amber-400 text-slate-900 ring-2 ring-amber-200'
-          : idx === 1
-          ? 'bg-slate-200 text-slate-800'
-          : idx === 2
-          ? 'bg-orange-200 text-orange-900'
-          : 'bg-slate-900 text-white';
+        grid.innerHTML = ranked.map((p, idx) => {
+          const meta = CATEGORY_META[p.category] || CATEGORY_META.lawyer;
+          const isExpanded = expandedReviewIds.has(p.id);
+          const rankStyle = idx === 0
+            ? 'bg-amber-400 text-slate-900 ring-2 ring-amber-200'
+            : idx === 1 ? 'bg-slate-200 text-slate-800'
+            : idx === 2 ? 'bg-orange-200 text-orange-900'
+            : 'bg-slate-900 text-white';
+          const waDigits = (p.phone || '').replace(/\D/g, '');
 
-        const waDigits = (p.phone || '').replace(/\D/g, '');
-        const subTagsHtml = (p.subTags && p.subTags.length)
-          ? `<div class="flex flex-wrap gap-1 mt-2">
-              ${p.subTags.slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-medium">${escapeHtml(t)}</span>`).join('')}
-            </div>`
-          : '';
-
-        const reviewsListHtml = isExpanded
-          ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-2 max-h-60 overflow-y-auto pr-1">
-              ${p.reviews.length === 0
-                ? `<p class="text-xs text-slate-400 italic">No reviews yet. Be the first expat to review!</p>`
-                : p.reviews.map(r => `
-                    <div class="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-xs">
-                      <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5">
-                          <span class="font-bold text-slate-800">${escapeHtml(r.author)}</span>
-                          <span class="tracking-tight">${renderStarsHtml(r.rating, 'text-xs')}</span>
+          const reviewsHtml = isExpanded
+            ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-2 max-h-56 overflow-y-auto pr-1">
+                ${p.reviews.length === 0
+                  ? `<p class="text-xs text-slate-400 italic">No reviews yet.</p>`
+                  : p.reviews.map(r => `
+                      <div class="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-slate-800">${escapeHtml(r.author)}</span>
+                            <span>${renderStarsHtml(r.rating, 'text-xs')}</span>
+                          </div>
+                          <span class="text-[10px] text-slate-400">${escapeHtml(r.date || '')}</span>
                         </div>
-                        <span class="text-[10px] text-slate-400">${escapeHtml(r.date || '')}</span>
+                        <p class="mt-1 text-slate-600">${escapeHtml(r.comment)}</p>
                       </div>
-                      <p class="mt-1 text-slate-600 leading-relaxed">${escapeHtml(r.comment)}</p>
-                    </div>
-                  `).join('')
-              }
-            </div>`
-          : '';
+                    `).join('')
+                }
+              </div>`
+            : '';
 
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-full text-[11px] font-extrabold ${rankStyle}" title="Rank #${idx + 1} by Bayesian weighted score">
-                    #${idx + 1}
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-full text-[11px] font-extrabold ${rankStyle}">#${idx + 1}</span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border ${meta.color}">${meta.icon} ${meta.label}</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="text-lg font-extrabold text-slate-900">€${p.rateEur}</span>
+                    <span class="text-[11px] text-slate-400 block">/ hour</span>
+                  </div>
+                </div>
+
+                <h3 class="text-base font-bold text-slate-900">${escapeHtml(p.name)}</h3>
+                ${p.specialty ? `<p class="text-xs font-semibold text-brand-700 mt-0.5">${escapeHtml(p.specialty)}</p>` : ''}
+
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-2 p-2 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                  <div class="flex items-center gap-1.5">
+                    <span>${renderStarsHtml(p.stats.avg, 'text-sm')}</span>
+                    <span class="text-xs font-extrabold text-slate-900">${p.stats.count > 0 ? p.stats.avg.toFixed(1) : 'New'}</span>
+                    <span class="text-[11px] text-slate-500">(${p.stats.count})</span>
+                  </div>
+                  <span class="text-[10px] font-bold text-indigo-700 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">
+                    Score ${p.stats.weightedScore.toFixed(2)}
                   </span>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border ${meta.color}">
-                    ${meta.icon} ${meta.label}
-                  </span>
                 </div>
-                <div class="text-right shrink-0">
-                  <span class="text-lg font-extrabold text-slate-900">€${p.rateEur}</span>
-                  <span class="text-[11px] text-slate-400 block">/ hour</span>
+
+                <div class="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">✓ ${escapeHtml(p.badge)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">${escapeHtml(p.mode)}</span>
+                  ${(p.languages || []).map(l => `<span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-semibold">${escapeHtml(l)}</span>`).join('')}
                 </div>
+
+                <p class="text-xs text-slate-600 mt-3 leading-relaxed">${escapeHtml(p.bio)}</p>
               </div>
 
-              <h3 class="text-base font-bold text-slate-900">${escapeHtml(p.name)}</h3>
-              ${p.specialty ? `<p class="text-xs font-semibold text-brand-700 mt-0.5">${escapeHtml(p.specialty)}</p>` : ''}
-
-              <!-- Star Rating + Bayesian Score -->
-              <div class="flex flex-wrap items-center justify-between gap-2 mt-2 p-2 rounded-xl bg-amber-50/60 border border-amber-200/70">
-                <div class="flex items-center gap-1.5">
-                  <span class="tracking-tight leading-none">${renderStarsHtml(p.stats.avg, 'text-sm')}</span>
-                  <span class="text-xs font-extrabold text-slate-900">${p.stats.count > 0 ? p.stats.avg.toFixed(1) : 'New'}</span>
-                  <span class="text-[11px] text-slate-500">(${p.stats.count})</span>
+              <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5">
+                <div class="flex flex-wrap gap-1.5">
+                  ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noreferrer" class="flex-1 text-center px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">WhatsApp</a>` : ''}
+                  ${p.email ? `<a href="mailto:${escapeHtml(p.email)}" class="flex-1 text-center px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">Email</a>` : ''}
+                  <button type="button" onclick="openRequestModal('${p.id}')" class="flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition">Request</button>
                 </div>
-                <span class="text-[10px] font-bold text-indigo-700 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">
-                  Score ${p.stats.weightedScore.toFixed(2)}
-                </span>
+
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" onclick="toggleProviderReviews('${p.id}')" class="text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                    ${isExpanded ? '▲ Hide' : '▼'} Reviews (${p.stats.count})
+                  </button>
+                  <button type="button" onclick="openReviewModal('${p.id}')" class="text-xs font-bold text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg transition">
+                    + Leave a Review
+                  </button>
+                </div>
+                ${reviewsHtml}
               </div>
-
-              <div class="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
-                  ✓ ${escapeHtml(p.badge)}
-                </span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">${escapeHtml(p.mode)}</span>
-                ${p.languages.map(l => `<span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-semibold">${escapeHtml(l)}</span>`).join('')}
-              </div>
-
-              ${subTagsHtml}
-
-              <p class="text-xs text-slate-600 mt-3 leading-relaxed">${escapeHtml(p.bio)}</p>
-            </div>
-
-            <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5">
-              <!-- Direct Contact Buttons -->
-              <div class="flex flex-wrap gap-1.5">
-                ${waDigits ? `
-                  <a href="https://wa.me/${waDigits}" target="_blank" rel="noreferrer" class="flex-1 text-center px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
-                    WhatsApp
-                  </a>
-                ` : ''}
-                ${p.email ? `
-                  <a href="mailto:${escapeHtml(p.email)}" class="flex-1 text-center px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">
-                    Email
-                  </a>
-                ` : ''}
-                <button onclick="openRequestModal('${p.id}')" class="flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition">
-                  Request Service
-                </button>
-              </div>
-
-              <!-- Review Actions -->
-              <div class="flex items-center justify-between gap-2">
-                <button onclick="toggleProviderReviews('${p.id}')" class="text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-                  ${isExpanded ? '▲ Hide' : '▼'} Reviews (${p.stats.count})
-                </button>
-                <button onclick="openReviewModal('${p.id}')" class="text-xs font-bold text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg transition">
-                  + Leave a Review
-                </button>
-              </div>
-
-              ${reviewsListHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
+            </article>
+          `;
+        }).join('');
+      } catch (e) {}
     }
 
-    // ==================== LEAVE A REVIEW FLOW ====================
+    // ==================== REVIEW MODAL ====================
     let activeReviewRating = 5;
 
     function openReviewModal(providerId) {
-      const provider = state.providers.find(p => p.id === providerId);
-      if (!provider) return;
-      document.getElementById('review-modal-provider-id').value = provider.id;
-      document.getElementById('review-modal-provider-name').textContent = provider.name;
+      const p = state.providers.find(x => x.id === providerId);
+      if (!p) return;
+      document.getElementById('review-modal-provider-id').value = p.id;
+      document.getElementById('review-modal-provider-name').textContent = p.name;
       document.getElementById('review-author-input').value = '';
       document.getElementById('review-comment-input').value = '';
       setReviewRating(5);
-
-      const modal = document.getElementById('review-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('review-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
     function closeReviewModal() {
-      const modal = document.getElementById('review-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('review-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
 
     function setReviewRating(val) {
       activeReviewRating = Number(val) || 5;
-      const label = document.getElementById('review-rating-label');
-      if (label) label.textContent = `${activeReviewRating} / 5`;
+      const lbl = document.getElementById('review-rating-label');
+      if (lbl) lbl.textContent = `${activeReviewRating} / 5`;
       document.querySelectorAll('.review-star-btn').forEach(btn => {
-        const starVal = Number(btn.getAttribute('data-star'));
-        if (starVal <= activeReviewRating) {
-          btn.className = 'review-star-btn text-3xl leading-none text-amber-400 transition hover:scale-110';
-        } else {
-          btn.className = 'review-star-btn text-3xl leading-none text-slate-300 transition hover:scale-110';
-        }
+        const s = Number(btn.getAttribute('data-star'));
+        btn.className = `review-star-btn text-3xl leading-none transition hover:scale-110 ${s <= activeReviewRating ? 'text-amber-400' : 'text-slate-300'}`;
       });
     }
 
@@ -2001,213 +1743,72 @@
       const providerId = document.getElementById('review-modal-provider-id').value;
       const author = document.getElementById('review-author-input').value.trim();
       const comment = document.getElementById('review-comment-input').value.trim();
-      const provider = state.providers.find(p => p.id === providerId);
-      if (!provider || !author || !comment) return;
+      const p = state.providers.find(x => x.id === providerId);
+      if (!p || !author || !comment) return;
 
-      const newReview = {
-        id: 'rev-' + Date.now(),
-        author,
-        rating: activeReviewRating,
-        comment,
-        date: new Date().toISOString().slice(0, 10)
-      };
-
-      if (!Array.isArray(provider.reviews)) provider.reviews = [];
-      provider.reviews.unshift(newReview);
-      expandedReviewIds.add(provider.id);
-
-      const newGlobal = getGlobalAverageRating();
-      const newStats = getProviderStats(provider, newGlobal);
-      addLog('REVIEW_ADDED', `${author} rated ${provider.name} ${activeReviewRating}★. New Bayesian score: ${newStats.weightedScore.toFixed(2)}.`);
-
-      persistReviewToSupabase(provider.id, newReview);
-      dispatchAutomationWebhook('NEW_REVIEW', { providerId: provider.id, providerName: provider.name, review: newReview });
-
+      const rev = { id: 'rev-' + Date.now(), author, rating: activeReviewRating, comment, date: new Date().toISOString().slice(0, 10) };
+      p.reviews.unshift(rev);
+      expandedReviewIds.add(p.id);
+      addLog('REVIEW_ADDED', `${author} rated ${p.name} ${activeReviewRating}★.`);
+      dispatchAutomationWebhook('NEW_REVIEW', { providerId: p.id, review: rev });
       saveState();
       closeReviewModal();
       renderAll();
-      showToast('Review Published!', `Leaderboard re-ranked with your ${activeReviewRating}★ review for ${provider.name}.`);
+      showToast('Review Published!', `Leaderboard updated for ${p.name}.`);
     }
 
-    // ==================== DIRECT SERVICE REQUEST FLOW ====================
-    function getCategoryIntakeFieldsHtml(category) {
-      if (category === 'cleaning') {
-        return `
-          <div class="bg-cyan-50/60 border border-cyan-200 rounded-xl p-3 space-y-2.5">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-800">Cleaning Details</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cleaning Type</label>
-                <select id="intake-clean-type" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
-                  <option>Standard Apartment Cleaning</option>
-                  <option>Deep Cleaning & Move-Out</option>
-                  <option>Window & Balcony Washing</option>
-                  <option>Sofa & Carpet Steam Clean</option>
-                  <option>Office / Studio Cleaning</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Property Size</label>
-                <select id="intake-clean-size" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
-                  <option>Studio / 1+kk (up to 45 m²)</option>
-                  <option>2+kk / 2+1 (45–75 m²)</option>
-                  <option>3+kk / 3+1 (75–110 m²)</option>
-                  <option>4+kk / Family House (110+ m²)</option>
-                </select>
-              </div>
-            </div>
-          </div>`;
-      }
-      if (category === 'czech_courses') {
-        return `
-          <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-3 space-y-2.5">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Czech Course Preferences</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Course Goal</label>
-                <select id="intake-czech-goal" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
-                  <option>Survival Czech for Beginners</option>
-                  <option>Permanent Residency Exam (A2/B1)</option>
-                  <option>1-on-1 Conversational Czech</option>
-                  <option>Business & Medical Czech</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Current Level</label>
-                <select id="intake-czech-level" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
-                  <option>Complete Beginner (A0)</option>
-                  <option>Elementary (A1)</option>
-                  <option>Pre-Intermediate (A2)</option>
-                  <option>Intermediate (B1+)</option>
-                </select>
-              </div>
-            </div>
-          </div>`;
-      }
-      if (category === 'psychologist') {
-        return `
-          <div class="bg-violet-50/60 border border-violet-200 rounded-xl p-3 space-y-2.5">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-violet-800">Confidential Session Focus</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Consultation Type</label>
-                <select id="intake-psych-type" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
-                  <option>Expat Relocation & Burnout Therapy</option>
-                  <option>Anxiety & Stress Counseling (CBT)</option>
-                  <option>Couples & Family Therapy</option>
-                  <option>Initial Intake Consultation</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Session Format</label>
-                <select id="intake-psych-format" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
-                  <option>Encrypted Video Call</option>
-                  <option>Prague Private Practice</option>
-                </select>
-              </div>
-            </div>
-          </div>`;
-      }
-      if (category === 'handyman' || category === 'relocation' || category === 'childcare') {
-        return `
-          <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-3">
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">Prague District / On-Site Address</label>
-            <input type="text" id="intake-district" placeholder="e.g. Prague 2 — Vinohrady, Korunní 45" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium" />
-          </div>`;
-      }
-      return '';
-    }
-
-    function collectIntakeSummary(category) {
-      if (category === 'cleaning') {
-        const t = document.getElementById('intake-clean-type')?.value || '';
-        const s = document.getElementById('intake-clean-size')?.value || '';
-        return `${t} (${s})`;
-      }
-      if (category === 'czech_courses') {
-        const g = document.getElementById('intake-czech-goal')?.value || '';
-        const l = document.getElementById('intake-czech-level')?.value || '';
-        return `${g} • Level: ${l}`;
-      }
-      if (category === 'psychologist') {
-        const t = document.getElementById('intake-psych-type')?.value || '';
-        const f = document.getElementById('intake-psych-format')?.value || '';
-        return `${t} (${f})`;
-      }
-      if (category === 'handyman' || category === 'relocation' || category === 'childcare') {
-        const d = document.getElementById('intake-district')?.value.trim() || '';
-        return d ? `Location: ${d}` : '';
-      }
-      return '';
-    }
-
+    // ==================== REQUESTS & AUTO-MATCH ====================
     function openRequestModal(providerId) {
-      const provider = state.providers.find(p => p.id === providerId);
-      if (!provider) return;
-
-      document.getElementById('modal-provider-id').value = provider.id;
-      document.getElementById('modal-provider-name').textContent = provider.name;
-      const meta = CATEGORY_META[provider.category] || CATEGORY_META.lawyer;
-      document.getElementById('modal-provider-meta').textContent = `${meta.icon} ${meta.label} • ${provider.mode} • Languages: ${provider.languages.join(', ')}`;
-      document.getElementById('modal-dynamic-intake').innerHTML = getCategoryIntakeFieldsHtml(provider.category);
-      document.getElementById('modal-rate-display').textContent = `€${provider.rateEur} / hour`;
-
-      const modal = document.getElementById('request-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const p = state.providers.find(x => x.id === providerId);
+      if (!p) return;
+      document.getElementById('modal-provider-id').value = p.id;
+      document.getElementById('modal-provider-name').textContent = p.name;
+      const meta = CATEGORY_META[p.category] || CATEGORY_META.lawyer;
+      document.getElementById('modal-provider-meta').textContent = `${meta.icon} ${meta.label} • ${p.mode}`;
+      document.getElementById('modal-rate-display').textContent = `€${p.rateEur} / hour`;
+      const m = document.getElementById('request-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
     function closeRequestModal() {
-      const modal = document.getElementById('request-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('request-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
 
     function submitDirectRequest(event) {
       event.preventDefault();
       const providerId = document.getElementById('modal-provider-id').value;
-      const timeframe = document.getElementById('modal-timeframe').value;
-      const contactMethod = document.getElementById('modal-contact-method').value;
-      const expatName = document.getElementById('modal-expat-name').value.trim();
-      const expatEmail = document.getElementById('modal-expat-email').value.trim();
-      const notes = document.getElementById('modal-notes').value.trim();
+      const p = state.providers.find(x => x.id === providerId);
+      if (!p) return;
 
-      const provider = state.providers.find(p => p.id === providerId);
-      if (!provider) return;
-
-      const intakeSummary = collectIntakeSummary(provider.category);
-      const newRequest = {
+      const req = {
         id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
-        providerId: provider.id,
-        timeframe,
-        contactMethod,
-        expatName,
-        expatEmail,
-        notes,
-        intakeSummary,
-        rateEur: provider.rateEur,
+        providerId: p.id,
+        timeframe: document.getElementById('modal-timeframe').value,
+        contactMethod: document.getElementById('modal-contact-method').value,
+        expatName: document.getElementById('modal-expat-name').value.trim(),
+        expatEmail: document.getElementById('modal-expat-email').value.trim().toLowerCase(),
+        notes: document.getElementById('modal-notes').value.trim(),
+        rateEur: p.rateEur,
         status: 'sent',
         matchType: 'Direct Request',
         createdAt: new Date().toISOString().slice(0, 10)
       };
-
-      state.requests.unshift(newRequest);
-      addLog('SERVICE_REQUEST', `${newRequest.id}: ${expatName} requested ${provider.name} (${timeframe} via ${contactMethod}).`);
-      dispatchAutomationWebhook('NEW_REQUEST', { request: newRequest, provider });
-
-      if (expatEmail) state.viewerEmail = expatEmail.toLowerCase();
+      state.requests.unshift(req);
+      state.viewerEmail = req.expatEmail;
+      addLog('SERVICE_REQUEST', `${req.id}: ${req.expatName} requested ${p.name}.`);
+      dispatchAutomationWebhook('NEW_REQUEST', { request: req, provider: p });
       saveState();
       closeRequestModal();
       renderAll();
-      showToast('Request Sent!', `${provider.name} received your request (${timeframe}).`);
+      showToast('Request Sent!', `${p.name} received your request.`);
       setExpatTab('myrequests');
     }
 
-    // ==================== SMART AUTO-MATCH (BY BAYESIAN SCORE) ====================
     let lastUnmetSearch = null;
 
     function toggleAutoMatchCustomInput() {
-      const cat = document.getElementById('am-category').value;
+      const cat = document.getElementById('am-category')?.value;
       const wrap = document.getElementById('am-custom-service-wrapper');
       if (wrap) wrap.classList.toggle('hidden', cat !== 'other');
     }
@@ -2215,70 +1816,54 @@
     function handleAutoMatchSubmit(event) {
       event.preventDefault();
       state.metrics.autoMatchAttempts += 1;
-
       const category = document.getElementById('am-category').value;
       const customService = (document.getElementById('am-custom-service')?.value || '').trim();
       const language = document.getElementById('am-language').value;
       const timeframe = document.getElementById('am-timeframe').value;
       const contactMethod = document.getElementById('am-contact-method').value;
       const expatName = document.getElementById('am-name').value.trim();
-      const expatEmail = document.getElementById('am-email').value.trim();
+      const expatEmail = document.getElementById('am-email').value.trim().toLowerCase();
       const notes = document.getElementById('am-notes').value.trim();
-
-      const fallbackBox = document.getElementById('automatch-fallback');
+      const fallback = document.getElementById('automatch-fallback');
       const globalAvg = getGlobalAverageRating();
 
       const candidates = category === 'other'
         ? []
         : state.providers
-            .filter(p => p.verified && p.active && p.category === category && p.languages.includes(language))
+            .filter(p => p.verified && p.active && p.category === category && (p.languages || []).includes(language))
             .map(p => ({ ...p, stats: getProviderStats(p, globalAvg) }))
-            .sort((a, b) => {
-              if (b.stats.weightedScore !== a.stats.weightedScore) {
-                return b.stats.weightedScore - a.stats.weightedScore;
-              }
-              return b.stats.count - a.stats.count;
-            });
+            .sort((a, b) => (b.stats.weightedScore - a.stats.weightedScore) || (b.stats.count - a.stats.count));
 
       if (candidates.length === 0) {
-        state.metrics.unmetDemandCount += 1;
         lastUnmetSearch = { category, customService, language, timeframe, expatName, expatEmail, notes };
-        const serviceLabel = category === 'other' && customService ? customService : (CATEGORY_META[category]?.label || category);
-        document.getElementById('fallback-reason-text').textContent =
-          `No verified ${serviceLabel} speaking ${language} is listed yet. Join priority dispatch so we can recruit & match one quickly.`;
-        fallbackBox.classList.remove('hidden');
-        addLog('UNMET_DEMAND', `Auto-Match miss: ${serviceLabel} (${language}, ${timeframe}). Fallback triggered.`);
+        if (fallback) fallback.classList.remove('hidden');
         saveState();
         renderAdminDashboard();
-        showToast('No Specialist Found', 'Unmet demand captured — join Priority Waitlist below.', 'warning');
+        showToast('No Specialist Found', 'Join Priority Waitlist below.', 'warning');
         return;
       }
 
-      fallbackBox.classList.add('hidden');
-      const matched = candidates[0];
-      const newRequest = {
+      if (fallback) fallback.classList.add('hidden');
+      const top = candidates[0];
+      const req = {
         id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
-        providerId: matched.id,
+        providerId: top.id,
         timeframe,
         contactMethod,
         expatName,
         expatEmail,
         notes,
-        intakeSummary: `Top-Rated Bayesian Match (Score ${matched.stats.weightedScore.toFixed(2)})`,
-        rateEur: matched.rateEur,
+        rateEur: top.rateEur,
         status: 'sent',
         matchType: 'Smart Auto-Match',
         createdAt: new Date().toISOString().slice(0, 10)
       };
-
-      state.requests.unshift(newRequest);
-      addLog('AUTO_MATCH_SUCCESS', `Matched ${expatName} with #1 ${matched.name} (score ${matched.stats.weightedScore.toFixed(2)}) for ${timeframe}.`);
-      dispatchAutomationWebhook('NEW_REQUEST', { request: newRequest, provider: matched });
-
-      if (expatEmail) state.viewerEmail = expatEmail.toLowerCase();
+      state.requests.unshift(req);
+      state.viewerEmail = expatEmail;
+      addLog('AUTO_MATCH_SUCCESS', `Matched ${expatName} with #1 ${top.name}.`);
       saveState();
       renderAll();
-      showToast('Matched With Top Specialist!', `Sent to ${matched.name} (score ${matched.stats.weightedScore.toFixed(2)}).`);
+      showToast('Matched!', `Sent to top-ranked ${top.name}.`);
       setExpatTab('myrequests');
     }
 
@@ -2286,602 +1871,330 @@
       if (!lastUnmetSearch) return;
       const lead = {
         id: 'LEAD-' + Math.floor(100 + Math.random() * 899),
-        category: lastUnmetSearch.category,
-        customService: lastUnmetSearch.customService || '',
-        language: lastUnmetSearch.language,
-        timeframe: lastUnmetSearch.timeframe || 'Flexible',
-        expatEmail: lastUnmetSearch.expatEmail,
-        notes: lastUnmetSearch.notes,
-        timestamp: 'Just now'
+        ...lastUnmetSearch,
+        timestamp: new Date().toTimeString().slice(0, 5)
       };
       state.demandLeads.unshift(lead);
-      const serviceTitle = lead.customService ? `${CATEGORY_META[lead.category]?.label || lead.category}: ${lead.customService}` : (CATEGORY_META[lead.category]?.label || lead.category);
-      addLog('DEMAND_LEAD', `Unmet Demand Captured (${lead.id}): ${serviceTitle} in ${lead.language} (${lead.timeframe}).`);
-
-      persistLeadToSupabase(lead);
-      dispatchAutomationWebhook('WAITLIST_LEAD', { lead });
-
-      document.getElementById('automatch-fallback').classList.add('hidden');
+      document.getElementById('automatch-fallback')?.classList.add('hidden');
       saveState();
       renderAdminDashboard();
-      showToast('Added to Priority Dispatch!', 'Operations & standby specialists notified.');
+      showToast('Added to Waitlist', 'Operations team notified.');
     }
 
-    // ==================== MY REQUESTS ====================
-    function updateViewerEmail(emailVal) {
-      state.viewerEmail = (emailVal || '').trim().toLowerCase();
+    function updateViewerEmail(val) {
+      state.viewerEmail = (val || '').trim().toLowerCase();
       saveState();
       renderMyRequests();
     }
 
+    function withdrawRequest(reqId) {
+      const r = state.requests.find(x => x.id === reqId);
+      if (!r) return;
+      r.status = 'withdrawn';
+      saveState();
+      renderMyRequests();
+      showToast('Request Withdrawn', reqId, 'info');
+    }
+
     function renderMyRequests() {
       const list = document.getElementById('expat-requests-list');
-      const filterInput = document.getElementById('my-requests-email-filter');
+      const inp = document.getElementById('my-requests-email-filter');
+      if (!list) return;
       const activeEmail = (state.viewerEmail || '').trim().toLowerCase();
-      if (filterInput && document.activeElement !== filterInput) {
-        filterInput.value = activeEmail;
-      }
+      if (inp && document.activeElement !== inp) inp.value = activeEmail;
 
       if (!activeEmail) {
         document.getElementById('my-requests-count').textContent = '0';
-        list.innerHTML = `<p class="text-sm text-slate-500">Enter the email address you used when sending a request above (or submit a new request) to view and follow up with your matched specialists.</p>`;
+        list.innerHTML = `<p class="text-sm text-slate-500">Enter your email above (or submit a request) to view your requests.</p>`;
         return;
       }
 
-      const personalRequests = state.requests.filter(r => (r.expatEmail || '').toLowerCase() === activeEmail);
-      document.getElementById('my-requests-count').textContent = personalRequests.length;
+      const mine = state.requests.filter(r => (r.expatEmail || '').toLowerCase() === activeEmail);
+      document.getElementById('my-requests-count').textContent = String(mine.filter(r => r.status !== 'withdrawn').length);
 
-      if (personalRequests.length === 0) {
-        list.innerHTML = `<p class="text-sm text-slate-500">No requests found for <strong>${escapeHtml(activeEmail)}</strong> yet.</p>`;
+      if (mine.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-500">No requests found for <strong>${escapeHtml(activeEmail)}</strong>.</p>`;
         return;
       }
 
-      list.innerHTML = personalRequests.map(req => {
-        const provider = state.providers.find(p => p.id === req.providerId) || { name: 'Specialist', category: 'lawyer', mode: 'Online', phone: '', email: '' };
-        const meta = CATEGORY_META[provider.category] || CATEGORY_META.lawyer;
-        const waDigits = (provider.phone || '').replace(/\D/g, '');
-
+      list.innerHTML = mine.map(req => {
+        const p = state.providers.find(x => x.id === req.providerId) || { name: 'Specialist', category: 'lawyer', phone: '', email: '' };
+        const meta = CATEGORY_META[p.category] || CATEGORY_META.lawyer;
+        const wa = (p.phone || '').replace(/\D/g, '');
+        const withdrawn = req.status === 'withdrawn';
         return `
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="rounded-2xl border border-slate-200 ${withdrawn ? 'bg-slate-50 opacity-70' : 'bg-white'} p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-mono font-bold text-slate-500">${escapeHtml(req.id)}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Request Sent</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${withdrawn ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-700'}">${withdrawn ? 'Withdrawn' : 'Sent'}</span>
                 <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold">${escapeHtml(req.matchType)}</span>
               </div>
-              <h3 class="text-base font-bold text-slate-900">${meta.icon} ${escapeHtml(provider.name)}</h3>
-              <p class="text-xs text-slate-600">
-                ⏱ Timeframe: <strong>${escapeHtml(req.timeframe)}</strong> • Preferred: <strong>${escapeHtml(req.contactMethod || 'WhatsApp')}</strong> • €${req.rateEur}/hr
-              </p>
-              ${req.intakeSummary ? `<p class="text-xs text-brand-700 font-medium">📋 ${escapeHtml(req.intakeSummary)}</p>` : ''}
+              <h3 class="text-base font-bold text-slate-900">${meta.icon} ${escapeHtml(p.name)}</h3>
+              <p class="text-xs text-slate-600">⏱ ${escapeHtml(req.timeframe)} • via ${escapeHtml(req.contactMethod || 'Email')}</p>
               ${req.notes ? `<p class="text-xs text-slate-500 italic">"${escapeHtml(req.notes)}"</p>` : ''}
             </div>
-
             <div class="flex flex-wrap items-center gap-2">
-              ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noreferrer" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">WhatsApp</a>` : ''}
-              ${provider.email ? `<a href="mailto:${escapeHtml(provider.email)}" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Email</a>` : ''}
-              <button onclick="openReviewModal('${provider.id}')" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
-                ★ Leave Review
-              </button>
+              ${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noreferrer" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">WhatsApp</a>` : ''}
+              ${p.email ? `<a href="mailto:${escapeHtml(p.email)}" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Email</a>` : ''}
+              <button type="button" onclick="openReviewModal('${p.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">★ Leave Review</button>
+              ${!withdrawn ? `<button type="button" onclick="withdrawRequest('${req.id}')" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-semibold">Withdraw</button>` : ''}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // ==================== PROVIDER AUTH & PRIVATE DASHBOARD ====================
-    let providerLoginChallenge = {
-      providerId: null,
-      email: '',
-      channel: '',
-      codeHash: '',
-      expiresAt: 0
-    };
-
-    function findProviderByEmail(rawEmail) {
-      const clean = (rawEmail || '').trim().toLowerCase();
-      if (!clean) return null;
-      return state.providers.find(p => (p.email || '').trim().toLowerCase() === clean) || null;
-    }
+    // ==================== PROVIDER PORTAL (EMAIL 2FA) ====================
+    let providerLoginChallenge = { providerId: null, email: '', codeHash: '', expiresAt: 0 };
 
     async function sendProviderLoginOtp() {
-      const identifier = document.getElementById('prov-login-identifier')?.value || '';
-      const matched = findProviderByEmail(identifier);
+      const email = (document.getElementById('prov-login-identifier')?.value || '').trim().toLowerCase();
+      const matched = state.providers.find(p => (p.email || '').trim().toLowerCase() === email);
       if (!matched) {
-        showToast('Account Not Found', 'No specialist profile matches this registered email address.', 'warning');
+        showToast('Account Not Found', 'Try petra@expatease.cz or clean@expatease.cz.', 'warning');
         return;
       }
-
       const hint = document.getElementById('prov-login-hint');
       try {
-        if (hint) hint.textContent = 'Sending 6-digit 2FA code to your email via webhook...';
-        const challenge = await dispatchEmailOtp(matched.email, 'provider_login');
-        providerLoginChallenge = {
-          providerId: matched.id,
-          email: challenge.email,
-          channel: challenge.channel,
-          codeHash: challenge.codeHash,
-          expiresAt: Date.now() + 10 * 60 * 1000
-        };
-        if (hint) {
-          hint.textContent = `A 6-digit verification code was sent to ${challenge.email}.`;
+        const ch = await dispatchEmailOtp(matched.email, 'provider_login');
+        providerLoginChallenge = { providerId: matched.id, email: ch.email, codeHash: ch.codeHash, expiresAt: Date.now() + 600000 };
+        if (ch.demoCode) {
+          document.getElementById('prov-login-otp').value = ch.demoCode;
+          if (hint) hint.textContent = `Demo mode: prefilled 6-digit Email 2FA code ${ch.demoCode} for ${ch.email}.`;
+          showToast('Email 2FA Code Ready', `Demo code ${ch.demoCode} filled.`);
+        } else {
+          if (hint) hint.textContent = `6-digit code sent to ${ch.email}.`;
+          showToast('Email Sent', `Check ${ch.email}.`);
         }
-        showToast('Email Code Sent', `Check ${challenge.email} for your 6-digit code.`);
-      } catch (err) {
-        if (hint) hint.textContent = err.message;
-        showToast('Email Webhook Error', err.message, 'warning');
+      } catch (e) {
+        showToast('Email 2FA Error', e.message, 'warning');
       }
     }
 
     async function handleProviderLoginSubmit(event) {
       event.preventDefault();
-      const identifier = document.getElementById('prov-login-identifier')?.value || '';
-      const enteredOtp = (document.getElementById('prov-login-otp')?.value || '').trim();
-      const matched = findProviderByEmail(identifier);
-
-      if (!matched) {
-        showToast('Account Not Found', 'Check your registered email address.', 'warning');
+      const email = (document.getElementById('prov-login-identifier')?.value || '').trim().toLowerCase();
+      const code = (document.getElementById('prov-login-otp')?.value || '').trim();
+      const matched = state.providers.find(p => (p.email || '').trim().toLowerCase() === email);
+      if (!matched || providerLoginChallenge.providerId !== matched.id || Date.now() > providerLoginChallenge.expiresAt) {
+        showToast('Send Code First', 'Click "Send Email Code" to get your 6-digit code.', 'warning');
         return;
       }
-      if (!providerLoginChallenge.channel || providerLoginChallenge.providerId !== matched.id) {
-        showToast('Send Code First', 'Click "Send Email Code" to receive your 6-digit login code.', 'warning');
+      if (!(await verifyEmailOtp(providerLoginChallenge, code))) {
+        showToast('Invalid Code', 'Check the 6-digit Email 2FA code.', 'warning');
         return;
       }
-      if (Date.now() > providerLoginChallenge.expiresAt) {
-        showToast('Code Expired', 'Your email code expired. Request a new one.', 'warning');
-        return;
-      }
-
-      const isValid = await verifyEmailOtp(providerLoginChallenge, enteredOtp);
-      if (!isValid) {
-        showToast('Invalid Code', 'The 6-digit email code is incorrect.', 'warning');
-        return;
-      }
-
       state.loggedInProviderId = matched.id;
-      providerLoginChallenge = { providerId: null, email: '', channel: '', codeHash: '', expiresAt: 0 };
+      providerLoginChallenge = { providerId: null, email: '', codeHash: '', expiresAt: 0 };
       saveState();
-      addLog('EMAIL_2FA_VERIFIED', `Specialist ${matched.name} authenticated via Email 2FA.`);
       renderProviderDashboard();
-      showToast('Welcome Back!', `Signed in as ${matched.name}.`);
+      showToast('Signed In', `Welcome, ${matched.name}.`);
     }
 
     function logoutProvider() {
-      const prev = state.providers.find(p => p.id === state.loggedInProviderId);
       state.loggedInProviderId = null;
-      providerLoginChallenge = { providerId: null, email: '', channel: '', codeHash: '', expiresAt: 0 };
       saveState();
-      if (prev) addLog('PROVIDER_LOGOUT', `Specialist ${prev.name} signed out.`);
       renderProviderDashboard();
       showToast('Signed Out', 'Provider workspace locked.', 'info');
     }
 
-    function renderProviderDashboard() {
-      const gateEl = document.getElementById('provider-login-gate');
-      const authedEl = document.getElementById('provider-authenticated-workspace');
-      const container = document.getElementById('provider-dashboard-content');
-      if (!gateEl || !authedEl || !container) return;
-
-      const provider = state.loggedInProviderId
-        ? state.providers.find(p => p.id === state.loggedInProviderId)
-        : null;
-
-      if (!provider) {
-        gateEl.classList.remove('hidden');
-        authedEl.classList.add('hidden');
-        return;
-      }
-
-      gateEl.classList.add('hidden');
-      authedEl.classList.remove('hidden');
-
-      const headingEl = document.getElementById('auth-provider-heading');
-      if (headingEl) {
-        headingEl.textContent = `${provider.name} — My Reviews & Requests`;
-      }
-
-      const globalAvg = getGlobalAverageRating();
-      const stats = getProviderStats(provider, globalAvg);
-      const myRequests = state.requests.filter(r => r.providerId === provider.id);
-
-      container.innerHTML = `
-        <!-- Left Col: Own Profile & Status -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${provider.verified ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-              ${provider.verified ? '✓ Verified Specialist' : '⏳ Pending Admin Approval'}
-            </span>
-            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
-              <input type="checkbox" ${provider.active ? 'checked' : ''} onchange="toggleProviderActive('${provider.id}')" class="rounded text-brand-600 focus:ring-brand-500" />
-              Accepting Requests
-            </label>
-          </div>
-
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">${escapeHtml(provider.name)}</h2>
-            <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(provider.badge)} • €${provider.rateEur}/hr</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(provider.email || '')} ${provider.phone ? `• ${escapeHtml(provider.phone)}` : ''}</p>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(provider.bio)}</p>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2 text-xs">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-700">Average Rating</span>
-              <span class="font-extrabold text-slate-900">${stats.count > 0 ? stats.avg.toFixed(2) : '—'} ★ (${stats.count})</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-700">Bayesian Weighted Score</span>
-              <span class="text-indigo-700 font-bold">${stats.weightedScore.toFixed(2)}</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-700">Direct Contact</span>
-              <span class="text-emerald-600 font-bold">WhatsApp & Email Live</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Middle Col: My Reviews & Client Feedback -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">My Reviews & Client Feedback</h3>
-            <p class="text-xs text-slate-500">${stats.count} verified expat review(s) affecting your rank.</p>
-          </div>
-          <div class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
-            ${(provider.reviews || []).length === 0
-              ? `<p class="text-xs text-slate-400 py-6 text-center">No reviews yet. Ask your recent expat clients to rate you!</p>`
-              : provider.reviews.map(r => `
-                  <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1 text-xs">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-bold text-slate-900">${escapeHtml(r.author)}</span>
-                      <span class="text-[10px] text-slate-400">${escapeHtml(r.date || '')}</span>
-                    </div>
-                    <div>${renderStarsHtml(r.rating, 'text-xs')}</div>
-                    <p class="text-slate-600 leading-relaxed">${escapeHtml(r.comment)}</p>
-                  </div>
-                `).join('')
-            }
-          </div>
-        </div>
-
-        <!-- Right Col: Incoming Service Requests -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Incoming Service Requests</h3>
-            <p class="text-xs text-slate-500">Only requests sent to your profile appear here.</p>
-          </div>
-          ${myRequests.length === 0
-            ? `<p class="text-xs text-slate-400 py-6 text-center">No incoming requests yet for your profile.</p>`
-            : myRequests.map(r => `
-                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1 text-xs">
-                  <div class="flex justify-between font-bold text-slate-900">
-                    <span>${escapeHtml(r.expatName)}</span>
-                    <span class="text-brand-700">${escapeHtml(r.timeframe)}</span>
-                  </div>
-                  <p class="text-slate-600">📧 ${escapeHtml(r.expatEmail)} • via ${escapeHtml(r.contactMethod || 'WhatsApp')}</p>
-                  ${r.intakeSummary ? `<p class="text-brand-700 font-medium">📋 ${escapeHtml(r.intakeSummary)}</p>` : ''}
-                  <p class="text-slate-500 italic">"${escapeHtml(r.notes || '')}"</p>
-                </div>
-              `).join('')
-          }
-        </div>
-      `;
-    }
-
-    function toggleProviderActive(providerId) {
-      if (state.loggedInProviderId !== providerId) return;
-      const provider = state.providers.find(p => p.id === providerId);
-      if (!provider) return;
-      provider.active = !provider.active;
-      addLog('SUPPLY_STATUS', `${provider.name} status set to ${provider.active ? 'ACCEPTING REQUESTS' : 'PAUSED'}.`);
-      persistProviderToSupabase(provider);
+    function toggleProviderActive(id) {
+      if (state.loggedInProviderId !== id) return;
+      const p = state.providers.find(x => x.id === id);
+      if (!p) return;
+      p.active = !p.active;
       saveState();
       renderAll();
     }
 
-    // ==================== PROVIDER ONBOARDING (ANTI-SPAM + MFA SMS) ====================
-    let onboardingSmsState = {
-    // ==================== PROVIDER ONBOARDING (ANTI-SPAM + EMAIL 2FA) ====================
-    let onboardingEmailState = {
-      email: '',
-      channel: '',
-      codeHash: '',
-      verified: false,
-      lastSentAt: 0,
-      expiresAt: 0
-    };
+    function renderProviderDashboard() {
+      const gate = document.getElementById('provider-login-gate');
+      const authed = document.getElementById('provider-authenticated-workspace');
+      const cont = document.getElementById('provider-dashboard-content');
+      if (!gate || !authed || !cont) return;
 
-    function resetOnboardingEmailState() {
-      onboardingEmailState = { email: '', channel: '', codeHash: '', verified: false, lastSentAt: 0, expiresAt: 0 };
-      const pill = document.getElementById('mfa-status-pill');
-      const otpRow = document.getElementById('ob-otp-row');
-      const otpInp = document.getElementById('ob-otp-input');
-      const hint = document.getElementById('ob-otp-hint');
-      if (pill) {
-        pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800';
-        pill.textContent = 'Email 2FA Unverified';
-      }
-      if (otpRow) otpRow.classList.add('hidden');
-      if (otpInp) otpInp.value = '';
-      if (hint) hint.textContent = 'A 6-digit code is sent straight to your email via webhook to block fake/spam listings.';
+      const p = state.loggedInProviderId ? state.providers.find(x => x.id === state.loggedInProviderId) : null;
+      if (!p) { gate.classList.remove('hidden'); authed.classList.add('hidden'); return; }
+      gate.classList.add('hidden'); authed.classList.remove('hidden');
+
+      const heading = document.getElementById('auth-provider-heading');
+      if (heading) heading.textContent = `${p.name} — My Reviews & Requests`;
+
+      const stats = getProviderStats(p, getGlobalAverageRating());
+      const myReqs = state.requests.filter(r => r.providerId === p.id);
+
+      cont.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${p.verified ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${p.verified ? '✓ Verified' : '⏳ Pending'}</span>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" ${p.active ? 'checked' : ''} onchange="toggleProviderActive('${p.id}')" /> Accepting Requests
+            </label>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900">${escapeHtml(p.name)}</h2>
+          <p class="text-xs text-slate-600">${escapeHtml(p.bio)}</p>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1">
+            <div class="flex justify-between"><span>Avg Rating</span><strong>${stats.count ? stats.avg.toFixed(2) + ' ★' : '—'}</strong></div>
+            <div class="flex justify-between"><span>Bayesian Score</span><strong>${stats.weightedScore.toFixed(2)}</strong></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-slate-900">My Reviews (${stats.count})</h3>
+          ${p.reviews.map(r => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs"><div class="flex justify-between font-bold"><span>${escapeHtml(r.author)}</span><span>${renderStarsHtml(r.rating, 'text-xs')}</span></div><p class="mt-1 text-slate-600">${escapeHtml(r.comment)}</p></div>`).join('') || '<p class="text-xs text-slate-400">No reviews yet.</p>'}
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-slate-900">Incoming Requests (${myReqs.length})</h3>
+          ${myReqs.map(r => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs"><div class="flex justify-between font-bold"><span>${escapeHtml(r.expatName)}</span><span>${escapeHtml(r.timeframe)}</span></div><p class="text-slate-600 mt-0.5">${escapeHtml(r.notes || '')}</p></div>`).join('') || '<p class="text-xs text-slate-400">No requests yet.</p>'}
+        </div>
+      `;
     }
 
-    async function sendOnboardingEmailOtp() {
-      const emailRaw = (document.getElementById('ob-email')?.value || '').trim().toLowerCase();
-      if (!isValidEmailAddress(emailRaw)) {
-        showToast('Invalid Email', 'Enter a valid Portal Login Email address first.', 'warning');
-        return;
-      }
-      const now = Date.now();
-      if (now - onboardingEmailState.lastSentAt < 15000) {
-        showToast('Please Wait', 'Wait 15 seconds before requesting another email code.', 'warning');
-        return;
-      }
-
-      const otpRow = document.getElementById('ob-otp-row');
-      const hint = document.getElementById('ob-otp-hint');
-      try {
-        if (hint) hint.textContent = `Sending 6-digit verification code to ${emailRaw}...`;
-        const challenge = await dispatchEmailOtp(emailRaw, 'provider_onboarding');
-        onboardingEmailState = {
-          email: challenge.email,
-          channel: challenge.channel,
-          codeHash: challenge.codeHash,
-          verified: false,
-          lastSentAt: now,
-          expiresAt: now + 10 * 60 * 1000
-        };
-        if (otpRow) otpRow.classList.remove('hidden');
-        if (hint) hint.textContent = `6-digit code sent via email to ${challenge.email}. Enter it above.`;
-        showToast('Email Code Sent', `Check ${challenge.email} for your 6-digit code.`);
-      } catch (err) {
-        if (hint) hint.textContent = err.message;
-        showToast('Email Webhook Error', err.message, 'warning');
-      }
-    }
-
-    async function verifyOnboardingEmailOtp() {
-      const currentEmail = (document.getElementById('ob-email')?.value || '').trim().toLowerCase();
-      const enteredCode = (document.getElementById('ob-otp-input')?.value || '').trim();
-
-      if (!onboardingEmailState.channel || currentEmail !== onboardingEmailState.email) {
-        showToast('Send Code First', 'Request an email code for this address first.', 'warning');
-        return;
-      }
-      if (Date.now() > onboardingEmailState.expiresAt) {
-        showToast('Code Expired', 'Email code expired. Request a new code.', 'warning');
-        return;
-      }
-
-      const isValid = await verifyEmailOtp(onboardingEmailState, enteredCode);
-      if (!isValid) {
-        showToast('Incorrect Code', 'The 6-digit email code does not match.', 'warning');
-        return;
-      }
-
-      onboardingEmailState.verified = true;
-      const pill = document.getElementById('mfa-status-pill');
-      const hint = document.getElementById('ob-otp-hint');
-      if (pill) {
-        pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800';
-        pill.textContent = '✓ Email Verified';
-      }
-      if (hint) hint.textContent = `Email ${currentEmail} verified via webhook.`;
-      addLog('EMAIL_2FA_VERIFIED', `Verified email ${currentEmail} via webhook.`);
-      showToast('Email 2FA Verified!', 'Email address confirmed.');
-    }
+    // ==================== ONBOARDING (EMAIL 2FA) ====================
+    let onboardingEmailState = { email: '', codeHash: '', verified: false, expiresAt: 0 };
 
     function toggleOnboardingSpecialty() {
       const cat = document.getElementById('ob-category')?.value || 'lawyer';
-      const cleanWrap = document.getElementById('ob-cleaning-subwrap');
-      const czechWrap = document.getElementById('ob-czech-subwrap');
-      const psychWrap = document.getElementById('ob-psych-subwrap');
-
-      if (cleanWrap) cleanWrap.classList.toggle('hidden', cat !== 'cleaning');
-      if (czechWrap) czechWrap.classList.toggle('hidden', cat !== 'czech_courses');
-      if (psychWrap) psychWrap.classList.toggle('hidden', cat !== 'psychologist');
+      document.getElementById('ob-cleaning-subwrap')?.classList.toggle('hidden', cat !== 'cleaning');
+      document.getElementById('ob-czech-subwrap')?.classList.toggle('hidden', cat !== 'czech_courses');
+      document.getElementById('ob-psych-subwrap')?.classList.toggle('hidden', cat !== 'psychologist');
     }
 
     function openOnboardingModal() {
+      onboardingEmailState = { email: '', codeHash: '', verified: false, expiresAt: 0 };
+      const pill = document.getElementById('mfa-status-pill');
+      if (pill) { pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800'; pill.textContent = 'Email 2FA Unverified'; }
+      document.getElementById('ob-otp-row')?.classList.add('hidden');
       const m = document.getElementById('onboarding-modal');
-      resetOnboardingEmailState();
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      m.classList.remove('hidden'); m.classList.add('flex');
       toggleOnboardingSpecialty();
     }
 
     function closeOnboardingModal() {
       const m = document.getElementById('onboarding-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    async function sendOnboardingEmailOtp() {
+      const email = (document.getElementById('ob-email')?.value || '').trim().toLowerCase();
+      if (!isValidEmailAddress(email)) {
+        showToast('Invalid Email', 'Enter a valid Portal Login Email first.', 'warning');
+        return;
+      }
+      const hint = document.getElementById('ob-otp-hint');
+      try {
+        const ch = await dispatchEmailOtp(email, 'provider_onboarding');
+        onboardingEmailState = { email: ch.email, codeHash: ch.codeHash, verified: false, expiresAt: Date.now() + 600000 };
+        const row = document.getElementById('ob-otp-row');
+        if (row) { row.classList.remove('hidden'); row.classList.add('grid'); }
+        if (ch.demoCode) {
+          document.getElementById('ob-otp-input').value = ch.demoCode;
+          if (hint) hint.textContent = `Demo mode: prefilled 6-digit Email 2FA code ${ch.demoCode}.`;
+          showToast('Email 2FA Code Ready', `Demo code ${ch.demoCode} filled.`);
+        } else {
+          if (hint) hint.textContent = `6-digit code sent to ${ch.email}.`;
+          showToast('Email Sent', `Check ${ch.email}.`);
+        }
+      } catch (e) {
+        showToast('Email 2FA Error', e.message, 'warning');
+      }
+    }
+
+    async function verifyOnboardingEmailOtp() {
+      const email = (document.getElementById('ob-email')?.value || '').trim().toLowerCase();
+      const code = (document.getElementById('ob-otp-input')?.value || '').trim();
+      if (onboardingEmailState.email !== email || Date.now() > onboardingEmailState.expiresAt) {
+        showToast('Send Code First', 'Request an Email 2FA code for this address.', 'warning');
+        return;
+      }
+      if (!(await verifyEmailOtp(onboardingEmailState, code))) {
+        showToast('Invalid Code', 'Check the 6-digit Email 2FA code.', 'warning');
+        return;
+      }
+      onboardingEmailState.verified = true;
+      const pill = document.getElementById('mfa-status-pill');
+      if (pill) { pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800'; pill.textContent = '✓ Email Verified'; }
+      showToast('Email 2FA Verified', 'Ready to submit your listing.');
     }
 
     function submitProviderOnboarding(event) {
       event.preventDefault();
-
-      const honeypot = (document.getElementById('ob-hp-website')?.value || '').trim();
-      if (honeypot) {
-        addLog('ANTISPAM_BLOCK', 'Blocked automated bot submission via honeypot field.');
-        showToast('Submission Blocked', 'Automated spam check triggered.', 'warning');
-        return;
-      }
-
-      const recentSubs = JSON.parse(localStorage.getItem('expatease_ob_timestamps') || '[]')
-        .filter(ts => Date.now() - ts < 10 * 60 * 1000);
-      if (recentSubs.length >= 3) {
-        showToast('Rate Limit Reached', 'Too many registration attempts in a short time. Please try again later.', 'warning');
-        return;
-      }
-
-      const name = document.getElementById('ob-name').value.trim();
-      const category = document.getElementById('ob-category').value;
-      const specialty = (document.getElementById('ob-specialty')?.value || '').trim();
-      const rateEur = Number(document.getElementById('ob-rate').value);
-      const languages = document.getElementById('ob-languages').value.split(',').map(s => s.trim()).filter(Boolean);
-      const mode = document.getElementById('ob-mode').value;
+      if ((document.getElementById('ob-hp-website')?.value || '').trim()) return;
       const email = (document.getElementById('ob-email')?.value || '').trim().toLowerCase();
-      const bio = document.getElementById('ob-bio').value.trim();
-      const phone = (document.getElementById('ob-phone')?.value || '').trim();
-      const agreed = Boolean(document.getElementById('ob-anti-scam-agree')?.checked);
-
-      if (name.length < 3 || bio.length < 15) {
-        showToast('Incomplete Details', 'Provide a valid name and at least 15 characters in bio/credentials.', 'warning');
-        return;
-      }
-      if (/https?:\/\/|t\.me\/|whatsapp\.com\/invite|free money|crypto giveaway/i.test(`${name} ${specialty} ${bio}`)) {
-        addLog('ANTISPAM_BLOCK', `Flagged suspicious promotional/scam link in onboarding application from "${name}".`);
-        showToast('Security Check Failed', 'External links or promotional spam patterns are not allowed in listings.', 'warning');
-        return;
-      }
-
       if (!onboardingEmailState.verified || onboardingEmailState.email !== email) {
-        showToast('Email 2FA Required', 'Please send and verify the 6-digit email code before submitting.', 'warning');
+        showToast('Email 2FA Required', 'Send and verify your 6-digit Email 2FA code first.', 'warning');
         return;
       }
-
-      if (!agreed) {
-        showToast('Confirmation Required', 'Please confirm authenticity and Terms of Use.', 'warning');
-        return;
-      }
-
-      recentSubs.push(Date.now());
-      localStorage.setItem('expatease_ob_timestamps', JSON.stringify(recentSubs));
-
-      let subTags = [];
-      if (category === 'cleaning') {
-        subTags = Array.from(document.querySelectorAll('input[name="ob-sub-clean"]:checked')).map(el => el.value);
-      } else if (category === 'czech_courses') {
-        subTags = Array.from(document.querySelectorAll('input[name="ob-sub-czech"]:checked')).map(el => el.value);
-      } else if (category === 'psychologist') {
-        subTags = Array.from(document.querySelectorAll('input[name="ob-sub-psych"]:checked')).map(el => el.value);
-      }
-
       const newProv = {
         id: 'prov-' + Date.now(),
-        name,
+        name: document.getElementById('ob-name').value.trim(),
         email,
-        phone,
-        category,
-        specialty,
-        subTags,
-        emailVerified: true,
-        languages: languages.length ? languages : ['English'],
-        rateEur,
-        mode,
+        phone: (document.getElementById('ob-phone')?.value || '').trim(),
+        category: document.getElementById('ob-category').value,
+        specialty: (document.getElementById('ob-specialty')?.value || '').trim(),
+        subTags: [],
+        languages: document.getElementById('ob-languages').value.split(',').map(s => s.trim()).filter(Boolean),
+        rateEur: Number(document.getElementById('ob-rate').value) || 35,
+        mode: document.getElementById('ob-mode').value,
         verified: false,
         active: true,
         badge: 'Email 2FA Verified • Pending Admin Review',
-        bio,
+        bio: document.getElementById('ob-bio').value.trim(),
         reviews: []
       };
-
       state.providers.push(newProv);
       state.loggedInProviderId = newProv.id;
-      addLog('ONBOARDING', `New provider application submitted: ${name} (${CATEGORY_META[category]?.icon || ''} ${CATEGORY_META[category]?.label || category}). Queued for Admin verification.`);
-
-      persistProviderToSupabase(newProv);
-      dispatchAutomationWebhook('NEW_PROVIDER', { provider: newProv });
-
+      addLog('ONBOARDING', `New provider application: ${newProv.name}.`);
       saveState();
       closeOnboardingModal();
       renderAll();
-      showToast('Application Submitted!', 'Signed in to your private Provider Portal while Admin reviews your credentials.');
+      showToast('Application Submitted', 'Queued for Admin approval.');
     }
 
-    // ==================== ADMIN & DEMAND VALIDATION ====================
+    // ==================== ADMIN & LEGAL ====================
     function renderAdminDashboard() {
+      const kpis = document.getElementById('admin-kpi-cards');
+      if (!kpis) return;
       const globalAvg = getGlobalAverageRating();
       const totalReviews = getTotalReviewsCount();
-      const activeCount = state.providers.filter(p => p.verified && p.active).length;
+      const verifiedCount = state.providers.filter(p => p.verified && p.active).length;
 
-      document.getElementById('admin-kpi-cards').innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <span class="text-xs font-semibold text-slate-500">Verified Specialists</span>
-          <p class="text-2xl font-extrabold text-slate-900 mt-1">${activeCount}</p>
-          <span class="text-[11px] text-emerald-600 font-semibold">Live in ranked directory</span>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <span class="text-xs font-semibold text-slate-500">Total Expat Reviews</span>
-          <p class="text-2xl font-extrabold text-slate-900 mt-1">${totalReviews}</p>
-          <span class="text-[11px] text-amber-600 font-semibold">Platform avg: ${globalAvg.toFixed(2)} ★</span>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <span class="text-xs font-semibold text-slate-500">Service Requests</span>
-          <p class="text-2xl font-extrabold text-slate-900 mt-1">${state.requests.length}</p>
-          <span class="text-[11px] text-brand-600 font-semibold">Direct & Auto-Match</span>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <span class="text-xs font-semibold text-slate-500">Unmet Demand Signals</span>
-          <p class="text-2xl font-extrabold text-amber-600 mt-1">${state.demandLeads.length}</p>
-          <span class="text-[11px] text-slate-500">Guides next provider recruitment</span>
-        </div>
+      kpis.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Verified Specialists</span><p class="text-2xl font-extrabold text-slate-900 mt-1">${verifiedCount}</p></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Total Expat Reviews</span><p class="text-2xl font-extrabold text-slate-900 mt-1">${totalReviews}</p><span class="text-[11px] text-amber-600 font-semibold">Avg ${globalAvg.toFixed(2)} ★</span></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Service Requests</span><p class="text-2xl font-extrabold text-slate-900 mt-1">${state.requests.length}</p></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Unmet Demand Leads</span><p class="text-2xl font-extrabold text-amber-600 mt-1">${state.demandLeads.length}</p></div>
       `;
 
       const pending = state.providers.filter(p => !p.verified);
       document.getElementById('pending-count-badge').textContent = `${pending.length} Pending`;
-      const pendingContainer = document.getElementById('admin-pending-providers');
+      document.getElementById('admin-pending-providers').innerHTML = pending.length === 0
+        ? `<p class="text-xs text-slate-400 py-4 text-center">All providers are verified.</p>`
+        : pending.map(p => `<div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 flex items-center justify-between gap-3"><div><h4 class="text-sm font-bold">${escapeHtml(p.name)}</h4><p class="text-xs text-slate-600">${escapeHtml(p.email)} • €${p.rateEur}/hr</p></div><button type="button" onclick="approveProvider('${p.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">✓ Approve</button></div>`).join('');
 
-      if (pending.length === 0) {
-        pendingContainer.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">All onboarded providers are verified and live.</p>`;
-      } else {
-        pendingContainer.innerHTML = pending.map(p => {
-          const meta = CATEGORY_META[p.category] || CATEGORY_META.lawyer;
-          return `
-            <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h4 class="text-sm font-bold text-slate-900">${escapeHtml(p.name)}</h4>
-                <p class="text-xs text-slate-600">${meta.icon} ${meta.label}${p.specialty ? ` • ${escapeHtml(p.specialty)}` : ''} • €${p.rateEur}/hr • ${escapeHtml(p.languages.join(', '))}</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(p.bio)}</p>
-              </div>
-              <button onclick="approveProvider('${p.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">
-                ✓ Approve & Publish
-              </button>
-            </div>
-          `;
-        }).join('');
-      }
-
-      document.getElementById('leads-count-badge').textContent = `${state.demandLeads.length} Leads`;
-      const leadsContainer = document.getElementById('admin-demand-leads');
-      leadsContainer.innerHTML = state.demandLeads.length === 0
-        ? `<p class="text-xs text-slate-400 py-4 text-center">No unmet demand leads captured yet.</p>`
-        : state.demandLeads.map(l => {
-            const meta = CATEGORY_META[l.category] || CATEGORY_META.other;
-            const customBadge = l.customService ? `<span class="block text-[11px] font-semibold text-brand-700">Requested: ${escapeHtml(l.customService)}</span>` : '';
-            return `
-              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-2 text-xs">
-                <div>
-                  <span class="font-bold text-slate-900">${meta.icon} ${meta.label} (${escapeHtml(l.language)})</span>
-                  ${customBadge}
-                  <p class="text-slate-600">Timeframe: ${escapeHtml(l.timeframe || 'Flexible')} • <strong>${escapeHtml(l.expatEmail)}</strong></p>
-                  ${l.notes ? `<p class="text-slate-500 italic mt-0.5">"${escapeHtml(l.notes)}"</p>` : ''}
-                </div>
-                <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(l.timestamp)}</span>
-              </div>
-            `;
-          }).join('');
+      const leads = state.demandLeads;
+      document.getElementById('leads-count-badge').textContent = `${leads.length} Leads`;
+      document.getElementById('admin-demand-leads').innerHTML = leads.length === 0
+        ? `<p class="text-xs text-slate-400 py-4 text-center">No waitlist leads yet.</p>`
+        : leads.map(l => `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs"><strong>${escapeHtml(l.category)}</strong> (${escapeHtml(l.language)}) • ${escapeHtml(l.expatEmail)}</div>`).join('');
 
       renderAutomationLogs();
     }
 
-    function approveProvider(providerId) {
-      const provider = state.providers.find(p => p.id === providerId);
-      if (!provider) return;
-      provider.verified = true;
-      provider.badge = 'Verified Credential & Background Check';
-      addLog('ADMIN_VERIFY', `Verified credentials for ${provider.name}. Profile is now live in ranked directory.`);
-
-      persistProviderToSupabase(provider);
-      dispatchAutomationWebhook('PROVIDER_VERIFIED', { provider });
-
+    function approveProvider(id) {
+      const p = state.providers.find(x => x.id === id);
+      if (!p) return;
+      p.verified = true;
+      p.badge = 'Verified Credential';
       saveState();
       renderAll();
-      showToast('Provider Verified & Live!', `${provider.name} is now visible in ExpatEase search.`);
+      showToast('Approved', `${p.name} is now live.`);
     }
 
     function renderAutomationLogs() {
-      const container = document.getElementById('automation-log-list');
-      if (!container) return;
-      container.innerHTML = state.logs.map(item => `
+      const el = document.getElementById('automation-log-list');
+      if (!el) return;
+      el.innerHTML = state.logs.map(item => `
         <div class="flex items-start gap-2.5 border-b border-slate-800 pb-1.5">
           <span class="text-slate-500 shrink-0">[${escapeHtml(item.time)}]</span>
           <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 text-[10px] font-bold shrink-0">${escapeHtml(item.type)}</span>
@@ -2890,83 +2203,46 @@
       `).join('');
     }
 
-    // ==================== LEGAL & FOOTER MODAL ====================
-    function openLegalModal(docKey) {
-      const modal = document.getElementById('legal-modal');
-      const titleEl = document.getElementById('legal-modal-title');
-      const bodyEl = document.getElementById('legal-modal-body');
-      if (!modal || !titleEl || !bodyEl) return;
-
+    function openLegalModal(key) {
       const docs = {
-        about: {
-          title: 'About Us — ExpatEase',
-          html: `
-            <p><strong>ExpatEase</strong> connects expats and international residents in Prague and online with verified local specialists across legal, tax, home care, translation, childcare, relocation, Czech courses, and therapy.</p>
-            <p>Our directory uses real 1–5★ expat reviews and Bayesian weighted ranking so consistently trusted specialists always rise to the top.</p>
-          `
-        },
-        contact: {
-          title: 'Contact Us',
-          html: `
-            <p>Have a question about a specialist, review moderation, or partnership?</p>
-            <p><strong>Support Email:</strong> support@expatease.cz<br/><strong>Location:</strong> Prague, Czech Republic (CET/CEST)</p>
-          `
-        },
-        terms: {
-          title: 'Terms of Use',
-          html: `
-            <p>By using ExpatEase, clients and service providers agree to provide accurate information, submit honest reviews, and refrain from spam, fraud, or deceptive listings.</p>
-            <p>All provider applications undergo Email 2FA verification and administrative review prior to public activation.</p>
-          `
-        },
-        gdpr: {
-          title: 'GDPR Compliance Notice',
-          html: `
-            <p>We process personal data in accordance with Regulation (EU) 2016/679 (GDPR) strictly to deliver service matching, review integrity, and requested support.</p>
-            <p>You may request access, correction, or deletion of your personal data at any time via <strong>support@expatease.cz</strong>.</p>
-          `
-        },
-        privacy: {
-          title: 'Privacy Policy',
-          html: `
-            <p>ExpatEase collects only the contact, review, and intake details necessary to fulfill your selected service request and prevent abuse or spam.</p>
-            <p>We do not sell personal user data to third-party data brokers.</p>
-          `
-        }
+        about: ['About Us — ExpatEase', '<p>ExpatEase connects expats in Prague & online with verified specialists ranked by 1–5★ reviews.</p>'],
+        contact: ['Contact Us', '<p>Email: <strong>support@expatease.cz</strong></p>'],
+        terms: ['Terms of Use', '<p>Submit honest reviews and accurate listings. All provider accounts use Email 2FA.</p>'],
+        gdpr: ['GDPR Notice', '<p>Processed strictly for service matching and review integrity under EU GDPR.</p>'],
+        privacy: ['Privacy Policy', '<p>We never sell personal data to third parties.</p>']
       };
-
-      const selected = docs[docKey] || docs.about;
-      titleEl.textContent = selected.title;
-      bodyEl.innerHTML = selected.html;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const [t, h] = docs[key] || docs.about;
+      document.getElementById('legal-modal-title').textContent = t;
+      document.getElementById('legal-modal-body').innerHTML = h;
+      const m = document.getElementById('legal-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
     function closeLegalModal() {
-      const modal = document.getElementById('legal-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
+      const m = document.getElementById('legal-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
 
-    // ==================== MASTER RENDER ====================
     function renderAll() {
-      syncAdminNavUI();
-      applyTranslations();
-      renderProvidersGrid();
-      renderMyRequests();
-      renderProviderDashboard();
-      renderAdminDashboard();
+      try {
+        syncAdminNavUI();
+        applyTranslations();
+        renderProvidersGrid();
+        renderMyRequests();
+        renderProviderDashboard();
+        renderAdminDashboard();
+      } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      initBackendClients();
-      const initialRole = state.role === 'admin' && !state.isAdminAuthenticated ? 'expat' : (state.role || 'expat');
-      switchRole(initialRole);
-      setExpatTab(state.expatTab || 'browse');
-      if (supabaseClient) {
-        syncFromSupabase(false);
+      try {
+        initBackendClients();
+        const role = state.role === 'admin' && !state.isAdminAuthenticated ? 'expat' : (state.role || 'expat');
+        switchRole(role);
+        setExpatTab(state.expatTab || 'browse');
+        if (supabaseClient) syncFromSupabase(false);
+      } catch (e) {
+        renderAll();
       }
     });
   </script>
