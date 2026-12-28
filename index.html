@@ -128,7 +128,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openOnboardingModal('FREE')" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3.5 py-2 rounded-xl border border-brand-200 transition">
+          <button type="button" onclick="openOnboardingModal('STARTER')" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3.5 py-2 rounded-xl border border-brand-200 transition">
             + <span data-i18n="applyProviderCta">Offer Your Service on ExpatEase</span>
           </button>
         </div>
@@ -351,8 +351,8 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-brand-600" data-i18n="pricingKicker">Transparent Plans for Specialists &amp; Agencies</span>
-              <h2 class="text-2xl font-extrabold text-slate-900 mt-1" data-i18n="pricingTitle">Pricing &amp; Plans (FREE / PRO / AGENCY)</h2>
-              <p class="text-sm text-slate-500 mt-1" data-i18n="pricingSubtitle">Start free with verified directory placement, or upgrade for priority Bayesian visibility, direct leads, and multi-specialist team tools.</p>
+              <h2 class="text-2xl font-extrabold text-slate-900 mt-1" data-i18n="pricingTitle">Pricing &amp; Plans (STARTER / PRO / AGENCY)</h2>
+              <p class="text-sm text-slate-500 mt-1" data-i18n="pricingSubtitle">Paid specialist memberships with verified directory placement, Bayesian visibility, direct leads, and multi-specialist team tools.</p>
             </div>
 
             <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start md:self-auto">
@@ -367,27 +367,27 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <!-- FREE -->
+            <!-- STARTER -->
             <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-800">FREE</span>
-                  <span class="text-xs font-semibold text-slate-500" data-i18n="planFreeTag">Solo Starter</span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900 text-white">STARTER</span>
+                  <span class="text-xs font-semibold text-slate-500" data-i18n="planStarterTag">Solo Specialist</span>
                 </div>
                 <div class="mt-4 flex items-baseline gap-1">
-                  <span class="text-3xl font-extrabold text-slate-900">€0</span>
+                  <span id="price-starter" class="text-3xl font-extrabold text-slate-900">€15</span>
                   <span class="text-xs text-slate-500" data-i18n="perMonth">/ month</span>
                 </div>
-                <p class="text-xs text-slate-600 mt-2" data-i18n="planFreeDesc">Ideal for independent expat specialists testing demand and collecting verified 1–5★ reviews.</p>
+                <p class="text-xs text-slate-600 mt-2" data-i18n="planStarterDesc">For independent expat specialists establishing a verified presence and collecting 1–5★ reviews.</p>
                 <ul class="mt-4 space-y-2 text-xs text-slate-700">
-                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="freeFeat1">Verified directory profile &amp; Email 2FA portal</span></li>
-                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="freeFeat2">1–5★ expat reviews &amp; comments</span></li>
-                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="freeFeat3">Direct WhatsApp &amp; Email contact links</span></li>
-                  <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">•</span><span data-i18n="freeFeat4">Standard Bayesian ranking placement</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="starterFeat1">Verified directory profile &amp; Email 2FA portal</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="starterFeat2">1–5★ expat reviews &amp; comments</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="starterFeat3">Direct WhatsApp &amp; Email contact links</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="starterFeat4">Standard Bayesian ranking placement</span></li>
                 </ul>
               </div>
-              <button type="button" onclick="openOnboardingModal('FREE')" class="mt-6 w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold transition" data-i18n="planFreeCta">
-                Start with FREE
+              <button type="button" onclick="openOnboardingModal('STARTER')" class="mt-6 w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold transition" data-i18n="planStarterCta">
+                Apply with STARTER
               </button>
             </div>
 
@@ -404,7 +404,7 @@
                 </div>
                 <p class="text-xs text-slate-600 mt-2" data-i18n="planProDesc">Built for full-time lawyers, accountants, therapists, and tutors growing steady Prague expat client flow.</p>
                 <ul class="mt-4 space-y-2 text-xs text-slate-700">
-                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat1">Everything in FREE + Priority Auto-Match eligibility</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat1">Everything in STARTER + Priority Auto-Match eligibility</span></li>
                   <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat2">Sub-service tags &amp; highlighted specialty badge</span></li>
                   <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat3">Instant webhook alerts for incoming requests</span></li>
                   <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat4">Review response &amp; trust score insights</span></li>
@@ -791,7 +791,7 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Selected Plan</label>
           <select id="ob-plan" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-800">
-            <option value="FREE">FREE — €0/mo (Starter Directory)</option>
+            <option value="STARTER">STARTER — €15/mo (Verified Directory)</option>
             <option value="PRO">PRO — €29/mo (Priority Auto-Match &amp; Alerts)</option>
             <option value="AGENCY">AGENCY — €89/mo (Multi-Specialist Team)</option>
           </select>
@@ -1003,21 +1003,21 @@
         tabPricing: 'Pricing',
         navPricing: 'Pricing',
         pricingKicker: 'Transparent Plans for Specialists & Agencies',
-        pricingTitle: 'Pricing & Plans (FREE / PRO / AGENCY)',
-        pricingSubtitle: 'Start free with verified directory placement, or upgrade for priority Bayesian visibility, direct leads, and multi-specialist team tools.',
+        pricingTitle: 'Pricing & Plans (STARTER / PRO / AGENCY)',
+        pricingSubtitle: 'Paid specialist memberships with verified directory placement, Bayesian visibility, direct leads, and multi-specialist team tools.',
         billingMonthly: 'Monthly',
         billingAnnual: 'Annual',
         perMonth: '/ month',
         mostPopular: 'Most Popular',
-        planFreeTag: 'Solo Starter',
-        planFreeDesc: 'Ideal for independent expat specialists testing demand and collecting verified 1–5★ reviews.',
-        freeFeat1: 'Verified directory profile & Email 2FA portal',
-        freeFeat2: '1–5★ expat reviews & comments',
-        freeFeat3: 'Direct WhatsApp & Email contact links',
-        freeFeat4: 'Standard Bayesian ranking placement',
-        planFreeCta: 'Start with FREE',
+        planStarterTag: 'Solo Specialist',
+        planStarterDesc: 'For independent expat specialists establishing a verified presence and collecting 1–5★ reviews.',
+        starterFeat1: 'Verified directory profile & Email 2FA portal',
+        starterFeat2: '1–5★ expat reviews & comments',
+        starterFeat3: 'Direct WhatsApp & Email contact links',
+        starterFeat4: 'Standard Bayesian ranking placement',
+        planStarterCta: 'Apply with STARTER',
         planProDesc: 'Built for full-time lawyers, accountants, therapists, and tutors growing steady Prague expat client flow.',
-        proFeat1: 'Everything in FREE + Priority Auto-Match eligibility',
+        proFeat1: 'Everything in STARTER + Priority Auto-Match eligibility',
         proFeat2: 'Sub-service tags & highlighted specialty badge',
         proFeat3: 'Instant webhook alerts for incoming requests',
         proFeat4: 'Review response & trust score insights',
@@ -1051,21 +1051,21 @@
         tabPricing: 'Ceník',
         navPricing: 'Ceník',
         pricingKicker: 'Přehledné tarify pro specialisty i agentury',
-        pricingTitle: 'Ceník a verze (FREE / PRO / AGENCY)',
-        pricingSubtitle: 'Začněte zdarma s ověřeným profilem nebo přejděte na vyšší tarif pro přednostní Auto-Match, webhook notifikace a správu týmu.',
+        pricingTitle: 'Ceník a verze (STARTER / PRO / AGENCY)',
+        pricingSubtitle: 'Placené tarify pro specialisty s ověřeným profilem, přednostním Auto-Match, webhook notifikacemi a správou týmu.',
         billingMonthly: 'Měsíčně',
         billingAnnual: 'Ročně',
         perMonth: '/ měsíc',
         mostPopular: 'Nejoblíbenější',
-        planFreeTag: 'Solo start',
-        planFreeDesc: 'Ideální pro nezávislé specialisty, kteří chtějí sbírat ověřené 1–5★ recenze a první poptávky.',
-        freeFeat1: 'Ověřený profil v katalogu & portál s Email 2FA',
-        freeFeat2: '1–5★ recenze expatů včetně komentářů',
-        freeFeat3: 'Přímý kontakt přes WhatsApp a e-mail',
-        freeFeat4: 'Standardní zařazení ve váženém žebříčku',
-        planFreeCta: 'Začít s FREE',
+        planStarterTag: 'Solo specialista',
+        planStarterDesc: 'Pro nezávislé specialisty, kteří chtějí ověřený profil, přímé kontakty a sběr 1–5★ recenzí.',
+        starterFeat1: 'Ověřený profil v katalogu & portál s Email 2FA',
+        starterFeat2: '1–5★ recenze expatů včetně komentářů',
+        starterFeat3: 'Přímý kontakt přes WhatsApp a e-mail',
+        starterFeat4: 'Standardní zařazení ve váženém žebříčku',
+        planStarterCta: 'Registrovat tarif STARTER',
         planProDesc: 'Pro právníky, účetní, psychology a lektory, kteří chtějí stabilní přísun poptávek v Praze.',
-        proFeat1: 'Vše z FREE + přednostní zařazení v Auto-Match',
+        proFeat1: 'Vše ze STARTER + přednostní zařazení v Auto-Match',
         proFeat2: 'Podkategorie služeb a zvýrazněný odznak',
         proFeat3: 'Okamžitá webhook upozornění na nové poptávky',
         proFeat4: 'Přehled reakcí na recenze a skóre důvěry',
@@ -1554,8 +1554,10 @@
 
     function renderPricingUI() {
       const isAnnual = state.billingCycle === 'annual';
+      const starterEl = document.getElementById('price-starter');
       const proEl = document.getElementById('price-pro');
       const agencyEl = document.getElementById('price-agency');
+      if (starterEl) starterEl.textContent = isAnnual ? '€12' : '€15';
       if (proEl) proEl.textContent = isAnnual ? '€23' : '€29';
       if (agencyEl) agencyEl.textContent = isAnnual ? '€71' : '€89';
 
@@ -2418,10 +2420,10 @@
       document.getElementById('ob-psych-subwrap')?.classList.toggle('hidden', cat !== 'psychologist');
     }
 
-    function openOnboardingModal(selectedPlan = 'FREE') {
+    function openOnboardingModal(selectedPlan = 'STARTER') {
       onboardingEmailState = { email: '', codeHash: '', verified: false, expiresAt: 0 };
       const planSel = document.getElementById('ob-plan');
-      if (planSel && ['FREE', 'PRO', 'AGENCY'].includes(selectedPlan)) {
+      if (planSel && ['STARTER', 'PRO', 'AGENCY'].includes(selectedPlan)) {
         planSel.value = selectedPlan;
       }
       const pill = document.getElementById('mfa-status-pill');
@@ -2493,7 +2495,7 @@
         name: document.getElementById('ob-name').value.trim(),
         email,
         phone: (document.getElementById('ob-phone')?.value || '').trim(),
-        plan: document.getElementById('ob-plan')?.value || 'FREE',
+        plan: document.getElementById('ob-plan')?.value || 'STARTER',
         category: document.getElementById('ob-category').value,
         specialty: (document.getElementById('ob-specialty')?.value || '').trim(),
         subTags: [],
