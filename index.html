@@ -125,13 +125,13 @@
             📩 <span data-i18n="tabMyRequests">My Requests</span>
             <span id="my-requests-count" class="px-2 py-0.5 text-xs rounded-full bg-brand-100 text-brand-700 font-bold">0</span>
           </button>
+          <button type="button" onclick="setExpatTab('pricing')" id="expat-tab-pricing" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+            💎 <span data-i18n="tabPricing">Pricing</span>
+          </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="resetDemoData()" class="text-xs font-medium text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 transition">
-            ↻ Reset Demo Data
-          </button>
-          <button type="button" onclick="openOnboardingModal()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3.5 py-2 rounded-xl border border-brand-200 transition">
+          <button type="button" onclick="openOnboardingModal('FREE')" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3.5 py-2 rounded-xl border border-brand-200 transition">
             + <span data-i18n="applyProviderCta">Offer Your Service on ExpatEase</span>
           </button>
         </div>
@@ -348,6 +348,103 @@
           </div>
         </div>
       </div>
+
+      <!-- EXPAT TAB D: PRICING / CENÍK -->
+      <div id="expat-panel-pricing" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600" data-i18n="pricingKicker">Transparent Plans for Specialists &amp; Agencies</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 mt-1" data-i18n="pricingTitle">Pricing &amp; Plans (FREE / PRO / AGENCY)</h2>
+              <p class="text-sm text-slate-500 mt-1" data-i18n="pricingSubtitle">Start free with verified directory placement, or upgrade for priority Bayesian visibility, direct leads, and multi-specialist team tools.</p>
+            </div>
+
+            <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start md:self-auto">
+              <button type="button" id="billing-btn-monthly" onclick="setBillingCycle('monthly')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition">
+                <span data-i18n="billingMonthly">Monthly</span>
+              </button>
+              <button type="button" id="billing-btn-annual" onclick="setBillingCycle('annual')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+                <span data-i18n="billingAnnual">Annual</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">-20%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- FREE -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-800">FREE</span>
+                  <span class="text-xs font-semibold text-slate-500" data-i18n="planFreeTag">Solo Starter</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span class="text-3xl font-extrabold text-slate-900">€0</span>
+                  <span class="text-xs text-slate-500" data-i18n="perMonth">/ month</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-2" data-i18n="planFreeDesc">Ideal for independent expat specialists testing demand and collecting verified 1–5★ reviews.</p>
+                <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="freeFeat1">Verified directory profile &amp; Email 2FA portal</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="freeFeat2">1–5★ expat reviews &amp; comments</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="freeFeat3">Direct WhatsApp &amp; Email contact links</span></li>
+                  <li class="flex items-start gap-2"><span class="text-slate-400 font-bold">•</span><span data-i18n="freeFeat4">Standard Bayesian ranking placement</span></li>
+                </ul>
+              </div>
+              <button type="button" onclick="openOnboardingModal('FREE')" class="mt-6 w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold transition" data-i18n="planFreeCta">
+                Start with FREE
+              </button>
+            </div>
+
+            <!-- PRO -->
+            <div class="rounded-2xl border-2 border-brand-600 bg-white p-6 shadow-md flex flex-col justify-between relative">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-600 text-white">PRO</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800" data-i18n="mostPopular">Most Popular</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span id="price-pro" class="text-3xl font-extrabold text-slate-900">€29</span>
+                  <span class="text-xs text-slate-500" data-i18n="perMonth">/ month</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-2" data-i18n="planProDesc">Built for full-time lawyers, accountants, therapists, and tutors growing steady Prague expat client flow.</p>
+                <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat1">Everything in FREE + Priority Auto-Match eligibility</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat2">Sub-service tags &amp; highlighted specialty badge</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat3">Instant webhook alerts for incoming requests</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span data-i18n="proFeat4">Review response &amp; trust score insights</span></li>
+                </ul>
+              </div>
+              <button type="button" onclick="openOnboardingModal('PRO')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition" data-i18n="planProCta">
+                Apply with PRO
+              </button>
+            </div>
+
+            <!-- AGENCY -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-900 text-white p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-900">AGENCY</span>
+                  <span class="text-xs font-semibold text-slate-300" data-i18n="planAgencyTag">Teams &amp; Multi-Staff</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span id="price-agency" class="text-3xl font-extrabold text-white">€89</span>
+                  <span class="text-xs text-slate-400" data-i18n="perMonth">/ month</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-2" data-i18n="planAgencyDesc">Designed for relocation firms, cleaning companies, and legal practices managing multiple specialists.</p>
+                <ul class="mt-4 space-y-2 text-xs text-slate-200">
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-i18n="agencyFeat1">Everything in PRO + up to 10 specialist profiles</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-i18n="agencyFeat2">Shared request routing &amp; multi-language coverage</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-i18n="agencyFeat3">Custom Supabase / CRM webhook sync</span></li>
+                  <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-i18n="agencyFeat4">Dedicated onboarding &amp; compliance review</span></li>
+                </ul>
+              </div>
+              <button type="button" onclick="openOnboardingModal('AGENCY')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold transition" data-i18n="planAgencyCta">
+                Apply with AGENCY
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 2: SERVICE PROVIDER (EMAIL 2FA LOGIN) ==================== -->
@@ -517,18 +614,32 @@
   <div id="admin-auth-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h3 class="text-lg font-bold text-slate-900">🔒 Admin Section Access</h3>
+        <h3 class="text-lg font-bold text-slate-900">🔒 Admin Email 2FA Access</h3>
         <button type="button" onclick="closeAdminUnlockModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
       </div>
-      <form onsubmit="verifyAdminPin(event)" class="mt-4 space-y-4">
-        <p class="text-xs text-slate-600">Enter the administrator passcode (<code class="font-mono">EXPAT2026</code>) to access demand analytics, provider approvals, and logs.</p>
+      <form onsubmit="verifyAdminOtpLogin(event)" class="mt-4 space-y-4">
+        <p class="text-xs text-slate-600">Enter an allowlisted administrator email and verify the 6-digit Email OTP code to reveal <strong>Admin &amp; Demand</strong>.</p>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Admin Passcode</label>
-          <input type="password" id="admin-passcode-input" required placeholder="EXPAT2026" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Admin Email</label>
+          <input type="email" id="admin-email-input" required placeholder="admin@expatease.cz" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">6-Digit Email OTP</label>
+            <input type="text" id="admin-otp-input" maxlength="6" pattern="\d{6}" required placeholder="123456" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="sendAdminLoginOtp()" class="w-full py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+              📧 Send Email OTP
+            </button>
+          </div>
+        </div>
+        <p id="admin-otp-hint" class="text-[11px] text-slate-500">
+          Uses your configured webhook (<code>SEND_EMAIL_OTP</code>). If no webhook URL is saved, a clearly marked Demo OTP is shown.
+        </p>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" onclick="closeAdminUnlockModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Unlock Admin</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">Verify &amp; Unlock</button>
         </div>
       </form>
     </div>
@@ -681,6 +792,15 @@
           </div>
         </div>
 
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Selected Plan</label>
+          <select id="ob-plan" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-800">
+            <option value="FREE">FREE — €0/mo (Starter Directory)</option>
+            <option value="PRO">PRO — €29/mo (Priority Auto-Match &amp; Alerts)</option>
+            <option value="AGENCY">AGENCY — €89/mo (Multi-Specialist Team)</option>
+          </select>
+        </div>
+
         <div id="ob-cleaning-subwrap" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 space-y-2">
           <label class="block text-xs font-bold text-indigo-900 uppercase">Select Cleaning Services You Offer</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
@@ -817,6 +937,7 @@
         <span>Prague & Online</span>
       </div>
       <nav aria-label="Legal and company links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <button type="button" onclick="openExpatPricing()" class="hover:text-brand-600 transition" data-i18n="navPricing">Pricing</button>
         <button type="button" onclick="openLegalModal('about')" class="hover:text-brand-600 transition">About Us</button>
         <button type="button" onclick="openLegalModal('contact')" class="hover:text-brand-600 transition">Contact Us</button>
         <button type="button" onclick="openLegalModal('terms')" class="hover:text-brand-600 transition">Terms of Use</button>
@@ -831,6 +952,9 @@
     const BAYESIAN_M = 3;
     const STORAGE_KEY = 'expatease_reviews_state_v2';
     const CONFIG_STORAGE_KEY = 'expatease_mvp_config_v2';
+    const ADMIN_ALLOWLIST_KEY = 'expatease_admin_allowlist_v1';
+    const ADMIN_SESSION_KEY = 'expatease_admin_session_v1';
+    const DEFAULT_ADMIN_ALLOWLIST = ['admin@expatease.cz', 'mahdalviktor8@gmail.com'];
 
     const DEFAULT_MVP_CONFIG = { supabaseUrl: '', supabaseAnonKey: '', webhookUrl: '' };
     let supabaseClient = null;
@@ -880,6 +1004,35 @@
         tabBrowse: 'Browse Top-Rated Specialists',
         tabAutoMatch: 'Smart Auto-Match',
         tabMyRequests: 'My Requests',
+        tabPricing: 'Pricing',
+        navPricing: 'Pricing',
+        pricingKicker: 'Transparent Plans for Specialists & Agencies',
+        pricingTitle: 'Pricing & Plans (FREE / PRO / AGENCY)',
+        pricingSubtitle: 'Start free with verified directory placement, or upgrade for priority Bayesian visibility, direct leads, and multi-specialist team tools.',
+        billingMonthly: 'Monthly',
+        billingAnnual: 'Annual',
+        perMonth: '/ month',
+        mostPopular: 'Most Popular',
+        planFreeTag: 'Solo Starter',
+        planFreeDesc: 'Ideal for independent expat specialists testing demand and collecting verified 1–5★ reviews.',
+        freeFeat1: 'Verified directory profile & Email 2FA portal',
+        freeFeat2: '1–5★ expat reviews & comments',
+        freeFeat3: 'Direct WhatsApp & Email contact links',
+        freeFeat4: 'Standard Bayesian ranking placement',
+        planFreeCta: 'Start with FREE',
+        planProDesc: 'Built for full-time lawyers, accountants, therapists, and tutors growing steady Prague expat client flow.',
+        proFeat1: 'Everything in FREE + Priority Auto-Match eligibility',
+        proFeat2: 'Sub-service tags & highlighted specialty badge',
+        proFeat3: 'Instant webhook alerts for incoming requests',
+        proFeat4: 'Review response & trust score insights',
+        planProCta: 'Apply with PRO',
+        planAgencyTag: 'Teams & Multi-Staff',
+        planAgencyDesc: 'Designed for relocation firms, cleaning companies, and legal practices managing multiple specialists.',
+        agencyFeat1: 'Everything in PRO + up to 10 specialist profiles',
+        agencyFeat2: 'Shared request routing & multi-language coverage',
+        agencyFeat3: 'Custom Supabase / CRM webhook sync',
+        agencyFeat4: 'Dedicated onboarding & compliance review',
+        planAgencyCta: 'Apply with AGENCY',
         applyProviderCta: 'Offer Your Service on ExpatEase',
         filterCategory: 'Service Category',
         filterLanguage: 'Spoken Language',
@@ -899,6 +1052,35 @@
         tabBrowse: 'Vybrat top specialistu',
         tabAutoMatch: 'Chytrý Auto-Match',
         tabMyRequests: 'Moje poptávky',
+        tabPricing: 'Ceník',
+        navPricing: 'Ceník',
+        pricingKicker: 'Přehledné tarify pro specialisty i agentury',
+        pricingTitle: 'Ceník a verze (FREE / PRO / AGENCY)',
+        pricingSubtitle: 'Začněte zdarma s ověřeným profilem nebo přejděte na vyšší tarif pro přednostní Auto-Match, webhook notifikace a správu týmu.',
+        billingMonthly: 'Měsíčně',
+        billingAnnual: 'Ročně',
+        perMonth: '/ měsíc',
+        mostPopular: 'Nejoblíbenější',
+        planFreeTag: 'Solo start',
+        planFreeDesc: 'Ideální pro nezávislé specialisty, kteří chtějí sbírat ověřené 1–5★ recenze a první poptávky.',
+        freeFeat1: 'Ověřený profil v katalogu & portál s Email 2FA',
+        freeFeat2: '1–5★ recenze expatů včetně komentářů',
+        freeFeat3: 'Přímý kontakt přes WhatsApp a e-mail',
+        freeFeat4: 'Standardní zařazení ve váženém žebříčku',
+        planFreeCta: 'Začít s FREE',
+        planProDesc: 'Pro právníky, účetní, psychology a lektory, kteří chtějí stabilní přísun poptávek v Praze.',
+        proFeat1: 'Vše z FREE + přednostní zařazení v Auto-Match',
+        proFeat2: 'Podkategorie služeb a zvýrazněný odznak',
+        proFeat3: 'Okamžitá webhook upozornění na nové poptávky',
+        proFeat4: 'Přehled reakcí na recenze a skóre důvěry',
+        planProCta: 'Registrovat tarif PRO',
+        planAgencyTag: 'Týmy & agentury',
+        planAgencyDesc: 'Navrženo pro stěhovací firmy, úklidové týmy a kanceláře s více specialisty.',
+        agencyFeat1: 'Vše z PRO + až 10 profilů specialistů',
+        agencyFeat2: 'Sdílené směrování poptávek a více jazyků',
+        agencyFeat3: 'Napojení na vlastní Supabase / CRM webhook',
+        agencyFeat4: 'Přednostní onboarding a kontrola podkladů',
+        planAgencyCta: 'Registrovat tarif AGENCY',
         applyProviderCta: 'Nabídnout službu na ExpatEase',
         filterCategory: 'Kategorie služby',
         filterLanguage: 'Jazyk komunikace',
@@ -1100,8 +1282,9 @@
         lang: 'en',
         role: 'expat',
         expatTab: 'browse',
+        billingCycle: 'monthly',
         isAdminAuthenticated: false,
-        adminPasscode: 'EXPAT2026',
+        adminEmail: '',
         loggedInProviderId: null,
         viewerEmail: '',
         metrics: { searches: 0, autoMatchAttempts: 0, unmetDemandCount: 0 },
@@ -1112,18 +1295,79 @@
           {
             time: new Date().toTimeString().split(' ')[0],
             type: 'SYSTEM_LIVE',
-            msg: 'ExpatEase initialized with Bayesian weighted ranking (m = 3), Email 2FA, and 9 seeded specialists.'
+            msg: 'ExpatEase initialized with Bayesian weighted ranking (m = 3), Email 2FA, and hidden Admin OTP gate.'
           }
         ]
       };
     }
 
+    function getAdminAllowlist() {
+      try {
+        const raw = localStorage.getItem(ADMIN_ALLOWLIST_KEY);
+        if (!raw) {
+          localStorage.setItem(ADMIN_ALLOWLIST_KEY, JSON.stringify(DEFAULT_ADMIN_ALLOWLIST));
+          return [...DEFAULT_ADMIN_ALLOWLIST];
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) return [...DEFAULT_ADMIN_ALLOWLIST];
+        return parsed.map(e => String(e || '').trim().toLowerCase()).filter(isValidEmailAddress);
+      } catch (e) {
+        return [...DEFAULT_ADMIN_ALLOWLIST];
+      }
+    }
+
+    function isAllowedAdminEmail(email) {
+      const normalized = (email || '').trim().toLowerCase();
+      if (!isValidEmailAddress(normalized)) return false;
+      return getAdminAllowlist().includes(normalized);
+    }
+
+    function loadAdminSession() {
+      try {
+        const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.email || !parsed.expiresAt || Date.now() > Number(parsed.expiresAt)) {
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          return null;
+        }
+        const normalized = String(parsed.email).trim().toLowerCase();
+        if (!isAllowedAdminEmail(normalized)) return null;
+        return { email: normalized, expiresAt: Number(parsed.expiresAt) };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveAdminSession(email) {
+      try {
+        const session = {
+          email: String(email || '').trim().toLowerCase(),
+          expiresAt: Date.now() + 12 * 60 * 60 * 1000
+        };
+        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
+      } catch (e) {}
+    }
+
+    function clearAdminSession() {
+      try {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getInitialState();
-        const parsed = JSON.parse(raw);
         const seed = getInitialState();
+        const session = loadAdminSession();
+        if (!raw) {
+          return {
+            ...seed,
+            isAdminAuthenticated: Boolean(session),
+            adminEmail: session ? session.email : ''
+          };
+        }
+        const parsed = JSON.parse(raw);
         const providers = Array.isArray(parsed.providers) && parsed.providers.length > 0
           ? parsed.providers.map(p => ({ ...p, reviews: Array.isArray(p.reviews) ? p.reviews : [] }))
           : seed.providers;
@@ -1133,7 +1377,9 @@
           providers,
           requests: Array.isArray(parsed.requests) ? parsed.requests : [],
           demandLeads: Array.isArray(parsed.demandLeads) ? parsed.demandLeads : [],
-          logs: Array.isArray(parsed.logs) && parsed.logs.length > 0 ? parsed.logs : seed.logs
+          logs: Array.isArray(parsed.logs) && parsed.logs.length > 0 ? parsed.logs : seed.logs,
+          isAdminAuthenticated: Boolean(session),
+          adminEmail: session ? session.email : ''
         };
       } catch (e) {
         return getInitialState();
@@ -1145,16 +1391,191 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Dispatches Email OTP via webhook if configured; otherwise returns a clearly labeled demo code fallback
+    async function dispatchEmailOtp(rawEmail, purpose) {
+      const cleanEmail = (rawEmail || '').trim().toLowerCase();
+      if (!isValidEmailAddress(cleanEmail)) {
+        throw new Error('Enter a valid email address.');
+      }
+
+      const array = new Uint32Array(1);
+      crypto.getRandomValues(array);
+      const otpCode = String(100000 + (array[0] % 900000));
+      const codeHash = await sha256Hex(`${cleanEmail}:${otpCode}`);
+      const subject = purpose === 'admin_login'
+        ? 'ExpatEase Admin 2FA Code'
+        : purpose === 'provider_login'
+        ? 'ExpatEase Provider Portal 2FA Code'
+        : 'ExpatEase Verification Code';
+      const message = `Your ExpatEase 6-digit verification code is ${otpCode}. Valid for 10 minutes.`;
+
+      if (integrationConfig.webhookUrl) {
+        try {
+          const res = await fetch(integrationConfig.webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              event: 'SEND_EMAIL_OTP',
+              timestamp: new Date().toISOString(),
+              source: 'ExpatEase',
+              email: {
+                to: cleanEmail,
+                code: otpCode,
+                subject,
+                message,
+                purpose
+              }
+            })
+          });
+          if (!res.ok) throw new Error(`Webhook HTTP ${res.status}`);
+          addLog('EMAIL_2FA', `Sent 6-digit Email OTP to ${cleanEmail} (${purpose}).`);
+          return { email: cleanEmail, codeHash, demoCode: null, fallbackDemo: false };
+        } catch (err) {
+          addLog('EMAIL_2FA_FALLBACK', `Webhook failed (${err.message}); using local Demo OTP fallback for ${cleanEmail}.`);
+          return { email: cleanEmail, codeHash, demoCode: otpCode, fallbackDemo: true, error: err.message };
+        }
+      }
+
+      addLog('EMAIL_2FA_DEMO', `No webhook configured; generated Demo OTP (${otpCode}) for ${cleanEmail} (${purpose}).`);
+      return { email: cleanEmail, codeHash, demoCode: otpCode, fallbackDemo: true };
+    }
+    let adminLoginChallenge = { email: '', codeHash: '', expiresAt: 0 };
+
+    function openAdminUnlockModal() {
+      const session = loadAdminSession();
+      if (session && state.isAdminAuthenticated) {
+        switchRole('admin');
+        return;
+      }
+      const m = document.getElementById('admin-auth-modal');
+      const emailInp = document.getElementById('admin-email-input');
+      const otpInp = document.getElementById('admin-otp-input');
+      const hint = document.getElementById('admin-otp-hint');
+      if (emailInp && !emailInp.value) emailInp.value = state.adminEmail || DEFAULT_ADMIN_ALLOWLIST[0];
+      if (otpInp) otpInp.value = '';
+      if (hint) {
+        hint.innerHTML = 'Uses your configured webhook (<code>SEND_EMAIL_OTP</code>). If no webhook URL is saved, a clearly marked Demo OTP is shown.';
+      }
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+
+    function closeAdminUnlockModal() {
+      const m = document.getElementById('admin-auth-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    async function sendAdminLoginOtp() {
+      const email = (document.getElementById('admin-email-input')?.value || '').trim().toLowerCase();
+      if (!isAllowedAdminEmail(email)) {
+        showToast('Unauthorized Admin Email', 'This email is not on the Admin allowlist.', 'warning');
+        return;
+      }
+      const hint = document.getElementById('admin-otp-hint');
+      const otpInp = document.getElementById('admin-otp-input');
+      try {
+        if (hint) hint.textContent = `Sending 6-digit Email OTP to ${email}...`;
+        const ch = await dispatchEmailOtp(email, 'admin_login');
+        adminLoginChallenge = { email: ch.email, codeHash: ch.codeHash, expiresAt: Date.now() + 10 * 60 * 1000 };
+        if (ch.demoCode) {
+          if (otpInp) otpInp.value = ch.demoCode;
+          const prefix = ch.fallbackDemo && integrationConfig.webhookUrl ? 'Webhook fallback — Demo OTP' : 'Demo OTP';
+          if (hint) hint.textContent = `${prefix}: ${ch.demoCode} (valid 10 min for ${ch.email}).`;
+          showToast(`${prefix} Generated`, `Use code ${ch.demoCode} to sign in.`, 'info');
+        } else {
+          if (hint) hint.textContent = `6-digit Email OTP sent to ${ch.email} (valid 10 min).`;
+          showToast('Admin OTP Sent', `Check ${ch.email} for your 6-digit code.`);
+        }
       } catch (e) {
-        // Ignore storage quota errors
+        showToast('OTP Dispatch Failed', e.message, 'warning');
       }
     }
 
-    function resetDemoData() {
-      state = getInitialState();
+    async function verifyAdminOtpLogin(event) {
+      event.preventDefault();
+      const email = (document.getElementById('admin-email-input')?.value || '').trim().toLowerCase();
+      const code = (document.getElementById('admin-otp-input')?.value || '').trim();
+
+      if (!isAllowedAdminEmail(email)) {
+        showToast('Unauthorized Admin Email', 'This email is not allowed to access Admin.', 'warning');
+        return;
+      }
+      if (!adminLoginChallenge.codeHash || adminLoginChallenge.email !== email || Date.now() > adminLoginChallenge.expiresAt) {
+        showToast('OTP Required', 'Click "Send Email OTP" first (or request a fresh code).', 'warning');
+        return;
+      }
+      if (!(await verifyEmailOtp(adminLoginChallenge, code))) {
+        showToast('Invalid OTP', 'The 6-digit Email OTP code does not match.', 'warning');
+        return;
+      }
+
+      adminLoginChallenge = { email: '', codeHash: '', expiresAt: 0 };
+      state.isAdminAuthenticated = true;
+      state.adminEmail = email;
+      saveAdminSession(email);
       saveState();
-      renderAll();
-      showToast('Demo Data Restored', 'All 9 specialists and verified 1–5★ reviews have been restored.');
+      closeAdminUnlockModal();
+      addLog('ADMIN_OTP_LOGIN', `Admin authenticated via Email OTP: ${email}.`);
+      switchRole('admin');
+      showToast('Admin Unlocked', `Signed in as ${email}.`);
+    }
+
+    function logoutAdmin() {
+      state.isAdminAuthenticated = false;
+      state.adminEmail = '';
+      if (btn) lbl.textContent = unlocked ? 'Admin ✓' : 'Admin';
+    }
+
+    function setExpatTab(tab) {
+      state.expatTab = tab;
+      saveState();
+      ['browse', 'automatch', 'myrequests', 'pricing'].forEach(t => {
+        const panel = document.getElementById(`expat-panel-${t}`);
+        const btn = document.getElementById(`expat-tab-${t}`);
+        if (!panel || !btn) return;
+        const active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.className = active
+          ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-xs transition flex items-center gap-2'
+          : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2';
+      });
+      if (tab === 'myrequests') renderMyRequests();
+      if (tab === 'pricing') renderPricingUI();
+    }
+
+    function setBillingCycle(cycle) {
+      state.billingCycle = cycle === 'annual' ? 'annual' : 'monthly';
+      saveState();
+      renderPricingUI();
+    }
+
+    function renderPricingUI() {
+      const isAnnual = state.billingCycle === 'annual';
+      const proEl = document.getElementById('price-pro');
+      const agencyEl = document.getElementById('price-agency');
+      if (proEl) proEl.textContent = isAnnual ? '€23' : '€29';
+      if (agencyEl) agencyEl.textContent = isAnnual ? '€71' : '€89';
+
+      const mBtn = document.getElementById('billing-btn-monthly');
+      const aBtn = document.getElementById('billing-btn-annual');
+      if (mBtn) {
+        mBtn.className = !isAnnual
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+      if (aBtn) {
+        aBtn.className = isAnnual
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition flex items-center gap-1.5'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5';
+      }
+    }
+
+    function openExpatPricing() {
+      switchRole('expat');
+      setExpatTab('pricing');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function addLog(type, msg) {
@@ -1472,66 +1893,6 @@
 
       syncAdminNavUI();
       renderAll();
-    }
-
-    function openAdminUnlockModal() {
-      if (state.isAdminAuthenticated) {
-        switchRole('admin');
-        return;
-      }
-      const m = document.getElementById('admin-auth-modal');
-      const inp = document.getElementById('admin-passcode-input');
-      if (inp) inp.value = '';
-      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
-    }
-
-    function closeAdminUnlockModal() {
-      const m = document.getElementById('admin-auth-modal');
-      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-    }
-
-    function verifyAdminPin(event) {
-      event.preventDefault();
-      const entered = (document.getElementById('admin-passcode-input')?.value || '').trim();
-      if (entered !== (state.adminPasscode || 'EXPAT2026')) {
-        showToast('Invalid Passcode', 'Try EXPAT2026.', 'warning');
-        return;
-      }
-      state.isAdminAuthenticated = true;
-      saveState();
-      closeAdminUnlockModal();
-      switchRole('admin');
-      showToast('Admin Unlocked', 'Access granted to Admin & Demand.');
-    }
-
-    function logoutAdmin() {
-      state.isAdminAuthenticated = false;
-      saveState();
-      switchRole('expat');
-      showToast('Admin Locked', 'Returned to Expat Client view.', 'info');
-    }
-
-    function syncAdminNavUI() {
-      const btn = document.getElementById('role-btn-admin');
-      const lbl = document.getElementById('admin-lock-label-desktop');
-      if (btn) btn.classList.toggle('hidden', !state.isAdminAuthenticated);
-      if (lbl) lbl.textContent = state.isAdminAuthenticated ? 'Admin ✓' : 'Admin';
-    }
-
-    function setExpatTab(tab) {
-      state.expatTab = tab;
-      saveState();
-      ['browse', 'automatch', 'myrequests'].forEach(t => {
-        const panel = document.getElementById(`expat-panel-${t}`);
-        const btn = document.getElementById(`expat-tab-${t}`);
-        if (!panel || !btn) return;
-        const active = t === tab;
-        panel.classList.toggle('hidden', !active);
-        btn.className = active
-          ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-xs transition flex items-center gap-2'
-          : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2';
-      });
-      if (tab === 'myrequests') renderMyRequests();
     }
 
     // ==================== FILTERS & DIRECTORY RENDER ====================
@@ -1961,8 +2322,9 @@
         providerLoginChallenge = { providerId: matched.id, email: ch.email, codeHash: ch.codeHash, expiresAt: Date.now() + 600000 };
         if (ch.demoCode) {
           document.getElementById('prov-login-otp').value = ch.demoCode;
-          if (hint) hint.textContent = `Demo mode: prefilled 6-digit Email 2FA code ${ch.demoCode} for ${ch.email}.`;
-          showToast('Email 2FA Code Ready', `Demo code ${ch.demoCode} filled.`);
+          const prefix = ch.fallbackDemo && integrationConfig.webhookUrl ? 'Webhook fallback — Demo OTP' : 'Demo OTP';
+          if (hint) hint.textContent = `${prefix}: prefilled 6-digit Email 2FA code ${ch.demoCode} for ${ch.email}.`;
+          showToast(`${prefix} Ready`, `Demo code ${ch.demoCode} filled.`, 'info');
         } else {
           if (hint) hint.textContent = `6-digit code sent to ${ch.email}.`;
           showToast('Email Sent', `Check ${ch.email}.`);
@@ -2060,8 +2422,12 @@
       document.getElementById('ob-psych-subwrap')?.classList.toggle('hidden', cat !== 'psychologist');
     }
 
-    function openOnboardingModal() {
+    function openOnboardingModal(selectedPlan = 'FREE') {
       onboardingEmailState = { email: '', codeHash: '', verified: false, expiresAt: 0 };
+      const planSel = document.getElementById('ob-plan');
+      if (planSel && ['FREE', 'PRO', 'AGENCY'].includes(selectedPlan)) {
+        planSel.value = selectedPlan;
+      }
       const pill = document.getElementById('mfa-status-pill');
       if (pill) { pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800'; pill.textContent = 'Email 2FA Unverified'; }
       document.getElementById('ob-otp-row')?.classList.add('hidden');
@@ -2089,8 +2455,9 @@
         if (row) { row.classList.remove('hidden'); row.classList.add('grid'); }
         if (ch.demoCode) {
           document.getElementById('ob-otp-input').value = ch.demoCode;
-          if (hint) hint.textContent = `Demo mode: prefilled 6-digit Email 2FA code ${ch.demoCode}.`;
-          showToast('Email 2FA Code Ready', `Demo code ${ch.demoCode} filled.`);
+          const prefix = ch.fallbackDemo && integrationConfig.webhookUrl ? 'Webhook fallback — Demo OTP' : 'Demo OTP';
+          if (hint) hint.textContent = `${prefix}: prefilled 6-digit Email 2FA code ${ch.demoCode}.`;
+          showToast(`${prefix} Ready`, `Demo code ${ch.demoCode} filled.`, 'info');
         } else {
           if (hint) hint.textContent = `6-digit code sent to ${ch.email}.`;
           showToast('Email Sent', `Check ${ch.email}.`);
@@ -2130,6 +2497,7 @@
         name: document.getElementById('ob-name').value.trim(),
         email,
         phone: (document.getElementById('ob-phone')?.value || '').trim(),
+        plan: document.getElementById('ob-plan')?.value || 'FREE',
         category: document.getElementById('ob-category').value,
         specialty: (document.getElementById('ob-specialty')?.value || '').trim(),
         subTags: [],
@@ -2138,17 +2506,17 @@
         mode: document.getElementById('ob-mode').value,
         verified: false,
         active: true,
-        badge: 'Email 2FA Verified • Pending Admin Review',
+        badge: `${document.getElementById('ob-plan')?.value || 'FREE'} Plan • Email 2FA Verified`,
         bio: document.getElementById('ob-bio').value.trim(),
         reviews: []
       };
       state.providers.push(newProv);
       state.loggedInProviderId = newProv.id;
-      addLog('ONBOARDING', `New provider application: ${newProv.name}.`);
+      addLog('ONBOARDING', `New provider application (${newProv.plan}): ${newProv.name}.`);
       saveState();
       closeOnboardingModal();
       renderAll();
-      showToast('Application Submitted', 'Queued for Admin approval.');
+      showToast('Application Submitted', `Queued for Admin approval on ${newProv.plan} plan.`);
     }
 
     // ==================== ADMIN & LEGAL ====================
@@ -2227,6 +2595,7 @@
       try {
         syncAdminNavUI();
         applyTranslations();
+        renderPricingUI();
         renderProvidersGrid();
         renderMyRequests();
         renderProviderDashboard();
@@ -2237,7 +2606,9 @@
     window.addEventListener('DOMContentLoaded', () => {
       try {
         initBackendClients();
-        const role = state.role === 'admin' && !state.isAdminAuthenticated ? 'expat' : (state.role || 'expat');
+        const session = loadAdminSession();
+        const canAccessAdmin = Boolean(state.isAdminAuthenticated && session);
+        const role = state.role === 'admin' && !canAccessAdmin ? 'expat' : (state.role || 'expat');
         switchRole(role);
         setExpatTab(state.expatTab || 'browse');
         if (supabaseClient) syncFromSupabase(false);
