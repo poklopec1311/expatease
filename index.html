@@ -947,6 +947,111 @@
     let supabaseClient = null;
     const expandedReviewIds = new Set(['prov-3', 'prov-1']);
 
+    const SUB_SERVICE_OPTIONS = {
+      cleaning: ['Standard Apartment Cleaning', 'Deep Cleaning & Move-Out', 'Window & Balcony Washing', 'Office & Studio Cleaning'],
+      czech_courses: ['Survival Czech for Beginners', 'Permanent Residency Exam (A2/B1)', '1-on-1 Conversational Czech', 'Business & Medical Czech'],
+      psychologist: ['Expat Relocation & Burnout Therapy', 'Anxiety & Stress Counseling (CBT)', 'Couples & Family Therapy']
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        roleExpat: 'Expat Client',
+        roleProvider: 'Provider Portal',
+        roleAdmin: 'Admin & Demand',
+        heroBadge: 'Verified Expat Reviews • Weighted Ranking (Best Providers First)',
+        heroTitle: 'Top-Rated Expat Services, Ranked by Real Reviews.',
+        heroSubtitle: 'Immigration lawyers, tax advisors, cleaners, handymen, translators, childcare, movers, Czech tutors & therapists. Browse 1–5★ expat reviews, message providers directly, and leave feedback.',
+        tabBrowse: 'Browse Top-Rated Specialists',
+        tabAutoMatch: 'Smart Auto-Match',
+        tabMyRequests: 'My Requests',
+        tabPricing: 'Pricing',
+        applyProviderCta: 'Offer Your Service on Expatseasy',
+        filterCategory: 'Service Category',
+        filterLanguage: 'Spoken Language',
+        filterMode: 'Service Location',
+        autoMatchTitle: 'Smart Top-Rated Auto-Match',
+        autoMatchDesc: 'Pick what you need — we immediately match your request with the highest-ranked specialist by Bayesian review score.',
+        myRequestsTitle: 'Your Service Requests',
+        myRequestsSubtitle: 'Contact your matched specialist directly via Email or WhatsApp, or leave a review once completed.',
+        navPricing: 'Pricing',
+        pricingKicker: 'Transparent Plans for Specialists & Agencies',
+        pricingTitle: 'Pricing & Plans (STARTER / PRO / AGENCY)',
+        pricingSubtitle: 'Paid specialist memberships with verified directory placement, Bayesian visibility, direct leads, and multi-specialist team tools.',
+        billingMonthly: 'Monthly',
+        billingAnnual: 'Annual',
+        perMonth: '/ month',
+        mostPopular: 'Most Popular',
+        planStarterTag: 'Solo Specialist',
+        planStarterDesc: 'For independent expat specialists establishing a verified presence and collecting 1–5★ reviews.',
+        planStarterCta: 'Apply with STARTER',
+        starterFeat1: 'Verified directory profile & Email 2FA portal',
+        starterFeat2: '1–5★ expat reviews & comments',
+        starterFeat3: 'Direct WhatsApp & Email contact links',
+        starterFeat4: 'Standard Bayesian ranking placement',
+        planProDesc: 'Built for full-time lawyers, accountants, therapists, and tutors growing steady Prague expat client flow.',
+        planProCta: 'Apply with PRO',
+        proFeat1: 'Everything in STARTER + Priority Auto-Match eligibility',
+        proFeat2: 'Sub-service tags & highlighted specialty badge',
+        proFeat3: 'Instant webhook alerts for incoming requests',
+        proFeat4: 'Review response & trust score insights',
+        planAgencyTag: 'Teams & Multi-Staff',
+        planAgencyDesc: 'Designed for relocation firms, cleaning companies, and legal practices managing multiple specialists.',
+        planAgencyCta: 'Apply with AGENCY',
+        agencyFeat1: 'Everything in PRO + up to 10 specialist profiles',
+        agencyFeat2: 'Shared request routing & multi-language coverage',
+        agencyFeat3: 'Custom Supabase / CRM webhook sync',
+        agencyFeat4: 'Dedicated onboarding & compliance review'
+      },
+      cz: {
+        roleExpat: 'Expat klient',
+        roleProvider: 'Portál specialistů',
+        roleAdmin: 'Admin & poptávka',
+        heroBadge: 'Ověřené recenze expatů • Vážené řazení (nejlepší nahoře)',
+        heroTitle: 'Nejlépe hodnocené služby pro expaty podle reálných recenzí.',
+        heroSubtitle: 'Imigrační právníci, účetní, úklid, hodinový manžel, překladatelé, hlídání, stěhování, kurzy češtiny i terapie.',
+        tabBrowse: 'Procházet specialisty',
+        tabAutoMatch: 'Chytrý Auto-Match',
+        tabMyRequests: 'Moje poptávky',
+        tabPricing: 'Ceník',
+        applyProviderCta: 'Nabídnout službu na Expatseasy',
+        filterCategory: 'Kategorie služby',
+        filterLanguage: 'Jazyk',
+        filterMode: 'Místo služby',
+        autoMatchTitle: 'Chytrý Auto-Match podle hodnocení',
+        autoMatchDesc: 'Vyber, co potřebuješ — okamžitě tě spojíme s nejlépe hodnoceným specialistou.',
+        myRequestsTitle: 'Tvoje poptávky služeb',
+        myRequestsSubtitle: 'Kontaktuj vybraného specialistu přímo přes Email nebo WhatsApp, případně přidej recenzi.',
+        navPricing: 'Ceník',
+        pricingKicker: 'Transparentní tarify pro specialisty i agentury',
+        pricingTitle: 'Ceník a tarify (STARTER / PRO / AGENCY)',
+        pricingSubtitle: 'Placené členství s ověřeným profilem, Bayesian viditelností, přímými ledy a nástroji pro týmy.',
+        billingMonthly: 'Měsíčně',
+        billingAnnual: 'Ročně',
+        perMonth: '/ měsíc',
+        mostPopular: 'Nejoblíbenější',
+        planStarterTag: 'Samostatný specialista',
+        planStarterDesc: 'Pro nezávislé specialisty, kteří chtějí ověřený profil a sbírat 1–5★ recenze.',
+        planStarterCta: 'Požádat o STARTER',
+        starterFeat1: 'Ověřený profil a Email 2FA portál',
+        starterFeat2: '1–5★ recenze a komentáře expatů',
+        starterFeat3: 'Přímý kontakt přes WhatsApp a e-mail',
+        starterFeat4: 'Standardní zařazení v Bayesian žebříčku',
+        planProDesc: 'Pro právníky, účetní, terapeuty a lektory s pravidelným přísunem klientů.',
+        planProCta: 'Požádat o PRO',
+        proFeat1: 'Vše ze STARTER + priorita v Auto-Match',
+        proFeat2: 'Podkategorie a zvýrazněný odznak specializace',
+        proFeat3: 'Okamžité webhook upozornění na nové poptávky',
+        proFeat4: 'Přehled recenzí a skóre důvěryhodnosti',
+        planAgencyTag: 'Týmy a firmy',
+        planAgencyDesc: 'Pro relokační firmy, úklidové služby a kanceláře s více specialisty.',
+        planAgencyCta: 'Požádat o AGENCY',
+        agencyFeat1: 'Vše z PRO + až 10 profilů specialistů',
+        agencyFeat2: 'Sdílené směrování poptávek a pokrytí více jazyků',
+        agencyFeat3: 'Vlastní Supabase / CRM webhook synchronizace',
+        agencyFeat4: 'Dedikovaný onboarding a kontrola údajů'
+      }
+    };
+
     const CATEGORY_META = {
       lawyer: { label: 'Lawyer', icon: '⚖️', color: 'bg-indigo-50 text-indigo-700 border-indigo-200', leadFeeEur: 25, featuredPriceEur: 49 },
       accountant: { label: 'Accountant', icon: '📊', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', leadFeeEur: 20, featuredPriceEur: 39 },
@@ -1249,8 +1354,13 @@
         }
         const parsed = JSON.parse(raw);
         const rawProviders = Array.isArray(parsed.providers) ? parsed.providers : [];
+        const seedById = Object.fromEntries(seed.providers.map(sp => [sp.id, sp]));
         const providers = rawProviders.length > 0
-          ? rawProviders.map(p => ({ ...p, reviews: Array.isArray(p.reviews) ? p.reviews : [] }))
+          ? rawProviders.map(p => ({
+              ...seedById[p.id],
+              ...p,
+              reviews: Array.isArray(p.reviews) ? p.reviews : []
+            }))
           : seed.providers;
         const merged = {
           ...seed,
