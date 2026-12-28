@@ -1526,7 +1526,21 @@
     function logoutAdmin() {
       state.isAdminAuthenticated = false;
       state.adminEmail = '';
-      if (btn) lbl.textContent = unlocked ? 'Admin ✓' : 'Admin';
+      clearAdminSession();
+      saveState();
+      syncAdminNavUI();
+      switchRole('expat');
+      showToast('Admin Locked', 'Admin session ended.', 'info');
+    }
+
+    function syncAdminNavUI() {
+      const unlocked = Boolean(state.isAdminAuthenticated && loadAdminSession());
+      const btn = document.getElementById('role-btn-admin');
+      const view = document.getElementById('view-admin');
+      const lbl = document.getElementById('admin-lock-label-desktop');
+      if (btn) btn.classList.toggle('hidden', !unlocked);
+      if (view && !unlocked) view.classList.add('hidden');
+      if (lbl) lbl.textContent = unlocked ? 'Admin ✓' : 'Admin';
     }
 
     function setExpatTab(tab) {
@@ -1697,38 +1711,6 @@
       const data = new TextEncoder().encode(text);
       const hashBuffer = await crypto.subtle.digest('SHA-256', data);
       return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    // Dispatches Email OTP via webhook if configured; otherwise returns a local preview code for instant testing
-    async function dispatchEmailOtp(rawEmail, purpose) {
-      const cleanEmail = (rawEmail || '').trim().toLowerCase();
-      if (!isValidEmailAddress(cleanEmail)) {
-        throw new Error('Enter a valid email address.');
-      }
-
-      const array = new Uint32Array(1);
-      crypto.getRandomValues(array);
-      const otpCode = String(100000 + (array[0] % 900000));
-      const codeHash = await sha256Hex(`${cleanEmail}:${otpCode}`);
-
-      if (integrationConfig.webhookUrl) {
-        const res = await fetch(integrationConfig.webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            event: 'SEND_EMAIL_OTP',
-            timestamp: new Date().toISOString(),
-            source: 'ExpatEase',
-            email: { to: cleanEmail, code: otpCode, purpose }
-          })
-        });
-        if (!res.ok) throw new Error(`Webhook HTTP ${res.status}`);
-        addLog('EMAIL_2FA', `Sent 6-digit Email 2FA code to ${cleanEmail} (${purpose}).`);
-        return { email: cleanEmail, codeHash, demoCode: null };
-      }
-
-      addLog('EMAIL_2FA_DEMO', `Generated local preview Email 2FA code (${otpCode}) for ${cleanEmail} (${purpose}).`);
-      return { email: cleanEmail, codeHash, demoCode: otpCode };
     }
 
     async function verifyEmailOtp(challenge, enteredCode) {
@@ -2504,7 +2486,7 @@
         mode: document.getElementById('ob-mode').value,
         verified: false,
         active: true,
-        badge: `${document.getElementById('ob-plan')?.value || 'FREE'} Plan • Email 2FA Verified`,
+        badge: `${document.getElementById('ob-plan')?.value || 'STARTER'} Plan • Email 2FA Verified`,
         bio: document.getElementById('ob-bio').value.trim(),
         reviews: []
       };
