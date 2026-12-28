@@ -77,9 +77,6 @@
 
         <!-- Desktop Controls -->
         <div class="hidden md:flex items-center gap-2">
-          <span id="backend-status-pill" class="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-            ● Email 2FA Ready
-          </span>
           <button type="button" onclick="toggleLang()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs" id="lang-btn-desktop">
             EN / CZ
           </button>
@@ -210,7 +207,6 @@
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-semibold">★ Bayesian Ranking Active</span>
-            <span>Sorted by weighted score <code class="bg-slate-200/70 px-1 rounded text-[11px]">(v·R + m·C)/(v + m)</code> with m = 3</span>
           </div>
           <span id="global-rating-summary" class="font-semibold text-slate-700">Platform avg: —</span>
         </div>
@@ -1368,10 +1364,11 @@
           };
         }
         const parsed = JSON.parse(raw);
-        const providers = Array.isArray(parsed.providers) && parsed.providers.length > 0
-          ? parsed.providers.map(p => ({ ...p, reviews: Array.isArray(p.reviews) ? p.reviews : [] }))
+        const rawProviders = Array.isArray(parsed.providers) ? parsed.providers : [];
+        const providers = rawProviders.length > 0
+          ? rawProviders.map(p => ({ ...p, reviews: Array.isArray(p.reviews) ? p.reviews : [] }))
           : seed.providers;
-        return {
+        const merged = {
           ...seed,
           ...parsed,
           providers,
@@ -1381,6 +1378,10 @@
           isAdminAuthenticated: Boolean(session),
           adminEmail: session ? session.email : ''
         };
+        if (rawProviders.length === 0) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (e) {}
+        }
+        return merged;
       } catch (e) {
         return getInitialState();
       }
@@ -1665,14 +1666,9 @@
     }
 
     function updateBackendStatusUI() {
-      const pill = document.getElementById('backend-status-pill');
       const badge = document.getElementById('infra-mode-badge');
       const hasHook = Boolean(integrationConfig.webhookUrl);
 
-      if (pill) {
-        pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
-        pill.textContent = hasHook ? '● Email 2FA Webhook' : '● Email 2FA Ready';
-      }
       if (badge) {
         badge.className = hasHook
           ? 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800'
