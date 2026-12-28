@@ -78,7 +78,7 @@
         <!-- Desktop Controls -->
         <div class="hidden md:flex items-center gap-2">
           <span id="backend-status-pill" class="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            ● WhatsApp 2FA Ready
+            ● Email 2FA Ready
           </span>
           <button onclick="toggleLang()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs" id="lang-btn-desktop">
             EN / CZ
@@ -358,29 +358,29 @@
         </div>
 
         <p class="text-xs text-slate-600 leading-relaxed">
-          Sign in with your registered WhatsApp phone number or email to manage <strong>only your own</strong> profile status, client feedback & reviews, and incoming service requests.
+          Sign in with your registered email address to manage <strong>only your own</strong> profile status, client feedback & reviews, and incoming service requests.
         </p>
 
         <form onsubmit="handleProviderLoginSubmit(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Registered WhatsApp Number or Email</label>
-            <input type="text" id="prov-login-identifier" required placeholder="e.g. +420 777 100 001 or petra@expatease.cz" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Registered Email Address</label>
+            <input type="email" id="prov-login-identifier" required placeholder="e.g. petra@expatease.cz" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">WhatsApp 2FA Code</label>
-              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit WhatsApp code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email 2FA Code</label>
+              <input type="text" id="prov-login-otp" maxlength="6" required placeholder="6-digit email code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
             <div class="flex items-end">
-              <button type="button" onclick="sendProviderLoginOtp()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
-                💬 Send WhatsApp Code
+              <button type="button" onclick="sendProviderLoginOtp()" class="w-full py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                📧 Send Email Code
               </button>
             </div>
           </div>
 
           <p id="prov-login-hint" class="text-[11px] text-slate-500">
-            A 6-digit one-time verification code will be sent directly to your WhatsApp via webhook.
+            A 6-digit one-time verification code will be sent directly to your email via webhook.
           </p>
 
           <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition">
@@ -429,10 +429,10 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Production Infrastructure</span>
-              <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">WhatsApp Webhook Active</span>
+              <span id="infra-mode-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">Email 2FA Webhook Active</span>
             </div>
-            <h2 class="text-base font-bold text-slate-900 mt-0.5">Live Database & Make.com Webhook (WhatsApp 2FA, Requests & Reviews)</h2>
-            <p class="text-xs text-slate-500">Connect your Make.com / n8n Webhook URL to dispatch 6-digit WhatsApp 2FA codes (event: SEND_WHATSAPP_OTP), notify providers of new requests, and sync reviews.</p>
+            <h2 class="text-base font-bold text-slate-900 mt-0.5">Live Database & Make.com Webhook (Email 2FA & Notifications)</h2>
+            <p class="text-xs text-slate-500">Connect your Make.com / n8n Webhook URL to dispatch 6-digit Email 2FA codes (event: SEND_EMAIL_OTP), notify providers of new requests, and sync reviews.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button onclick="syncFromSupabase(true)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
@@ -456,7 +456,7 @@
             <input type="password" id="cfg-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL (WhatsApp + Alerts)</label>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Make.com / n8n Webhook URL (Email 2FA + Alerts)</label>
             <input type="url" id="cfg-webhook-url" placeholder="https://hook.eu2.make.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
           </div>
           <div class="flex items-end gap-2">
@@ -477,9 +477,61 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Provider Verification Queue</h2>
-              <p class="text-xs text-slate-500">Approve credentials & WhatsApp 2FA to publish new supply.</p>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Portal Login Email (used for 2FA)</label>
+            <input type="email" id="ob-email" required placeholder="you@domain.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Phone / WhatsApp for Client Contact (Optional)</label>
+          <input type="tel" id="ob-phone" placeholder="+420 777 123 456 (optional — clients can message you)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Credentials, Equipment & Short Bio</label>
+          <textarea id="ob-bio" rows="2" required placeholder="Briefly describe your experience, insurance, tools/van/certifications, and how you help expats..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+        </div>
+
+        <!-- Anti-Spam & Scam Protection + Email 2FA Verification -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800">🛡️ Anti-Spam Guard & Email 2FA Verification</span>
+            <span id="mfa-status-pill" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">Email 2FA Unverified</span>
+          </div>
+
+          <div class="hidden" aria-hidden="true">
+            <label>Website URL</label>
+            <input type="text" id="ob-hp-website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="sendOnboardingEmailOtp()" class="w-full py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+              📧 Send Email 2FA Code
+            </button>
+          </div>
+
+          <div id="ob-otp-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">Enter Email Code</label>
+              <input type="text" id="ob-otp-input" maxlength="6" placeholder="6-digit code" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-mono tracking-widest" />
             </div>
+            <div class="flex items-end">
+              <button type="button" onclick="verifyOnboardingEmailOtp()" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                ✓ Verify Email Code
+              </button>
+            </div>
+          </div>
+          <p id="ob-otp-hint" class="text-[11px] text-slate-500">A 6-digit code is sent straight to your email via webhook to block fake/spam listings.</p>
+
+          <label class="inline-flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer pt-1">
+            <input type="checkbox" id="ob-anti-scam-agree" required class="mt-0.5 rounded text-brand-600" />
+            <span>I confirm all credentials, pricing, and identity details are authentic and comply with Anti-Spam & Terms of Use.</span>
+          </label>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
+          Your profile enters <strong>Pending Verification</strong> status. Admin review verifies your credentials and Email 2FA before publishing.
+        </div>
             <span id="pending-count-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">0 Pending</span>
           </div>
           <div id="admin-pending-providers" class="space-y-3">
@@ -903,20 +955,20 @@
       if (hasSupa && hasHook) {
         if (pill) {
           pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-          pill.textContent = '● Live DB + WhatsApp 2FA';
+          pill.textContent = '● Live DB + Email 2FA';
         }
         if (badge) {
           badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800';
-          badge.textContent = 'Live Supabase + WhatsApp Webhook Active';
+          badge.textContent = 'Live Supabase + Email 2FA Webhook Active';
         }
       } else if (hasHook) {
         if (pill) {
           pill.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-          pill.textContent = '● WhatsApp 2FA Webhook';
+          pill.textContent = '● Email 2FA Webhook';
         }
         if (badge) {
           badge.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800';
-          badge.textContent = 'WhatsApp Webhook Connected';
+          badge.textContent = 'Email 2FA Webhook Connected';
         }
       } else {
         if (pill) {
@@ -939,21 +991,16 @@
       integrationConfig = { supabaseUrl, supabaseAnonKey, webhookUrl };
       localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(integrationConfig));
       initBackendClients();
-      addLog('INFRA_CONFIG', `Updated live settings (Supabase: ${supabaseUrl ? 'ON' : 'OFF'}, WhatsApp/Automation Webhook: ${webhookUrl ? 'ON' : 'OFF'}).`);
-      showToast('Configuration Saved', 'Live database and WhatsApp 2FA webhook updated.');
+      addLog('INFRA_CONFIG', `Updated live settings (Supabase: ${supabaseUrl ? 'ON' : 'OFF'}, Email 2FA/Automation Webhook: ${webhookUrl ? 'ON' : 'OFF'}).`);
+      showToast('Configuration Saved', 'Live database and Email 2FA webhook updated.');
       if (supabaseClient) {
         await syncFromSupabase(true);
       }
     }
 
-    // ==================== WHATSAPP 2FA WEBHOOK DISPATCH & VERIFY ====================
-    function normalizePhoneE164(rawPhone) {
-      const cleaned = (rawPhone || '').trim().replace(/[^\d+]/g, '');
-      if (!cleaned) return '';
-      if (cleaned.startsWith('+')) return cleaned;
-      if (cleaned.startsWith('00')) return '+' + cleaned.slice(2);
-      if (cleaned.length === 9) return '+420' + cleaned;
-      return '+' + cleaned;
+    // ==================== EMAIL 2FA WEBHOOK DISPATCH & VERIFY ====================
+    function isValidEmailAddress(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email || '').trim().toLowerCase());
     }
 
     async function sha256Hex(text) {
@@ -962,10 +1009,10 @@
       return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    async function dispatchRealSmsOtp(rawPhone, purpose = 'provider_verification') {
-      const phoneE164 = normalizePhoneE164(rawPhone);
-      if (!/^\+[1-9]\d{7,14}$/.test(phoneE164)) {
-        throw new Error('Enter a valid international WhatsApp number (e.g. +420 777 123 456).');
+    async function dispatchEmailOtp(rawEmail, purpose = 'provider_verification') {
+      const cleanEmail = (rawEmail || '').trim().toLowerCase();
+      if (!isValidEmailAddress(cleanEmail)) {
+        throw new Error('Enter a valid email address (e.g. petra@expatease.cz).');
       }
 
       if (!integrationConfig.webhookUrl) {
@@ -975,38 +1022,38 @@
       const array = new Uint32Array(1);
       crypto.getRandomValues(array);
       const otpCode = String(100000 + (array[0] % 900000));
-      const codeHash = await sha256Hex(`${phoneE164}:${otpCode}`);
+      const codeHash = await sha256Hex(`${cleanEmail}:${otpCode}`);
 
       const res = await fetch(integrationConfig.webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          event: 'SEND_WHATSAPP_OTP',
+          event: 'SEND_EMAIL_OTP',
           timestamp: new Date().toISOString(),
           source: 'ExpatEase-Production',
-          whatsapp: {
-            to: phoneE164,
-            toDigits: phoneE164.replace(/\D/g, ''),
+          email: {
+            to: cleanEmail,
             code: otpCode,
             purpose,
+            subject: 'Your ExpatEase 2FA Verification Code',
             message: `ExpatEase 2FA code: ${otpCode} (valid for 10 minutes).`
           }
         })
       });
 
       if (!res.ok) {
-        throw new Error(`WhatsApp Webhook responded with HTTP ${res.status}`);
+        throw new Error(`Email Webhook responded with HTTP ${res.status}`);
       }
 
-      addLog('WHATSAPP_2FA', `Dispatched 6-digit WhatsApp 2FA code via webhook to ${phoneE164} (${purpose}).`);
-      return { channel: 'whatsapp_webhook', phoneE164, codeHash };
+      addLog('EMAIL_2FA', `Dispatched 6-digit Email 2FA code via webhook to ${cleanEmail} (${purpose}).`);
+      return { channel: 'email_webhook', email: cleanEmail, codeHash };
     }
 
-    async function verifyRealSmsOtp(challenge, enteredCode) {
+    async function verifyEmailOtp(challenge, enteredCode) {
       const cleanCode = (enteredCode || '').trim();
       if (!/^\d{6}$/.test(cleanCode)) return false;
       if (challenge.codeHash) {
-        const candidateHash = await sha256Hex(`${challenge.phoneE164}:${cleanCode}`);
+        const candidateHash = await sha256Hex(`${challenge.email}:${cleanCode}`);
         return candidateHash === challenge.codeHash;
       }
       return false;
@@ -2325,56 +2372,44 @@
     // ==================== PROVIDER AUTH & PRIVATE DASHBOARD ====================
     let providerLoginChallenge = {
       providerId: null,
-      phoneE164: '',
+      email: '',
       channel: '',
       codeHash: '',
       expiresAt: 0
     };
 
-    function findProviderByIdentifier(rawIdentifier) {
-      const clean = (rawIdentifier || '').trim().toLowerCase();
-      const digits = clean.replace(/\D/g, '');
+    function findProviderByEmail(rawEmail) {
+      const clean = (rawEmail || '').trim().toLowerCase();
       if (!clean) return null;
-
-      return state.providers.find(p => {
-        const pEmail = (p.email || '').trim().toLowerCase();
-        const pPhoneDigits = (p.phone || '').replace(/\D/g, '');
-        if (pEmail && pEmail === clean) return true;
-        if (digits.length >= 7 && pPhoneDigits && pPhoneDigits === digits) return true;
-        return false;
-      }) || null;
+      return state.providers.find(p => (p.email || '').trim().toLowerCase() === clean) || null;
     }
 
     async function sendProviderLoginOtp() {
       const identifier = document.getElementById('prov-login-identifier')?.value || '';
-      const matched = findProviderByIdentifier(identifier);
+      const matched = findProviderByEmail(identifier);
       if (!matched) {
-        showToast('Account Not Found', 'No specialist profile matches this WhatsApp number or email.', 'warning');
-        return;
-      }
-      if (!matched.phone) {
-        showToast('Missing WhatsApp Number', 'This specialist profile has no WhatsApp number configured.', 'warning');
+        showToast('Account Not Found', 'No specialist profile matches this registered email address.', 'warning');
         return;
       }
 
       const hint = document.getElementById('prov-login-hint');
       try {
-        if (hint) hint.textContent = 'Sending 6-digit 2FA code to your WhatsApp via webhook...';
-        const challenge = await dispatchRealSmsOtp(matched.phone, 'provider_login');
+        if (hint) hint.textContent = 'Sending 6-digit 2FA code to your email via webhook...';
+        const challenge = await dispatchEmailOtp(matched.email, 'provider_login');
         providerLoginChallenge = {
           providerId: matched.id,
-          phoneE164: challenge.phoneE164,
+          email: challenge.email,
           channel: challenge.channel,
           codeHash: challenge.codeHash,
           expiresAt: Date.now() + 10 * 60 * 1000
         };
         if (hint) {
-          hint.textContent = `A 6-digit code was sent to your WhatsApp ending in ${challenge.phoneE164.slice(-4)}.`;
+          hint.textContent = `A 6-digit verification code was sent to ${challenge.email}.`;
         }
-        showToast('WhatsApp Code Sent', `Check WhatsApp (${challenge.phoneE164.slice(0, 4)}••••${challenge.phoneE164.slice(-3)}) for the 6-digit code.`);
+        showToast('Email Code Sent', `Check ${challenge.email} for your 6-digit code.`);
       } catch (err) {
         if (hint) hint.textContent = err.message;
-        showToast('WhatsApp Webhook Error', err.message, 'warning');
+        showToast('Email Webhook Error', err.message, 'warning');
       }
     }
 
@@ -2382,31 +2417,31 @@
       event.preventDefault();
       const identifier = document.getElementById('prov-login-identifier')?.value || '';
       const enteredOtp = (document.getElementById('prov-login-otp')?.value || '').trim();
-      const matched = findProviderByIdentifier(identifier);
+      const matched = findProviderByEmail(identifier);
 
       if (!matched) {
-        showToast('Account Not Found', 'Check your registered WhatsApp number or email.', 'warning');
+        showToast('Account Not Found', 'Check your registered email address.', 'warning');
         return;
       }
       if (!providerLoginChallenge.channel || providerLoginChallenge.providerId !== matched.id) {
-        showToast('Send Code First', 'Click "Send WhatsApp Code" to receive your 6-digit login code.', 'warning');
+        showToast('Send Code First', 'Click "Send Email Code" to receive your 6-digit login code.', 'warning');
         return;
       }
       if (Date.now() > providerLoginChallenge.expiresAt) {
-        showToast('Code Expired', 'Your WhatsApp code expired. Request a new one.', 'warning');
+        showToast('Code Expired', 'Your email code expired. Request a new one.', 'warning');
         return;
       }
 
-      const isValid = await verifyRealSmsOtp(providerLoginChallenge, enteredOtp);
+      const isValid = await verifyEmailOtp(providerLoginChallenge, enteredOtp);
       if (!isValid) {
-        showToast('Invalid Code', 'The 6-digit WhatsApp code is incorrect.', 'warning');
+        showToast('Invalid Code', 'The 6-digit email code is incorrect.', 'warning');
         return;
       }
 
       state.loggedInProviderId = matched.id;
-      providerLoginChallenge = { providerId: null, phoneE164: '', channel: '', codeHash: '', expiresAt: 0 };
+      providerLoginChallenge = { providerId: null, email: '', channel: '', codeHash: '', expiresAt: 0 };
       saveState();
-      addLog('PROVIDER_LOGIN', `Specialist ${matched.name} authenticated via WhatsApp 2FA.`);
+      addLog('EMAIL_2FA_VERIFIED', `Specialist ${matched.name} authenticated via Email 2FA.`);
       renderProviderDashboard();
       showToast('Welcome Back!', `Signed in as ${matched.name}.`);
     }
@@ -2414,7 +2449,7 @@
     function logoutProvider() {
       const prev = state.providers.find(p => p.id === state.loggedInProviderId);
       state.loggedInProviderId = null;
-      providerLoginChallenge = { providerId: null, phoneE164: '', channel: '', codeHash: '', expiresAt: 0 };
+      providerLoginChallenge = { providerId: null, email: '', channel: '', codeHash: '', expiresAt: 0 };
       saveState();
       if (prev) addLog('PROVIDER_LOGOUT', `Specialist ${prev.name} signed out.`);
       renderProviderDashboard();
@@ -2545,7 +2580,9 @@
 
     // ==================== PROVIDER ONBOARDING (ANTI-SPAM + MFA SMS) ====================
     let onboardingSmsState = {
-      phoneE164: '',
+    // ==================== PROVIDER ONBOARDING (ANTI-SPAM + EMAIL 2FA) ====================
+    let onboardingEmailState = {
+      email: '',
       channel: '',
       codeHash: '',
       verified: false,
@@ -2553,41 +2590,40 @@
       expiresAt: 0
     };
 
-    function resetOnboardingSmsState() {
-      onboardingSmsState = { phoneE164: '', channel: '', codeHash: '', verified: false, lastSentAt: 0, expiresAt: 0 };
+    function resetOnboardingEmailState() {
+      onboardingEmailState = { email: '', channel: '', codeHash: '', verified: false, lastSentAt: 0, expiresAt: 0 };
       const pill = document.getElementById('mfa-status-pill');
       const otpRow = document.getElementById('ob-otp-row');
       const otpInp = document.getElementById('ob-otp-input');
       const hint = document.getElementById('ob-otp-hint');
       if (pill) {
         pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800';
-        pill.textContent = 'WhatsApp Unverified';
+        pill.textContent = 'Email 2FA Unverified';
       }
       if (otpRow) otpRow.classList.add('hidden');
       if (otpInp) otpInp.value = '';
-      if (hint) hint.textContent = 'A 6-digit code is sent straight to your WhatsApp via webhook to block fake/spam listings.';
+      if (hint) hint.textContent = 'A 6-digit code is sent straight to your email via webhook to block fake/spam listings.';
     }
 
-    async function sendOnboardingSmsOtp() {
-      const phoneRaw = (document.getElementById('ob-phone')?.value || '').trim();
-      const phoneE164 = normalizePhoneE164(phoneRaw);
-      if (!/^\+[1-9]\d{7,14}$/.test(phoneE164)) {
-        showToast('Invalid WhatsApp Number', 'Enter a valid WhatsApp number with country code (e.g. +420 777 123 456).', 'warning');
+    async function sendOnboardingEmailOtp() {
+      const emailRaw = (document.getElementById('ob-email')?.value || '').trim().toLowerCase();
+      if (!isValidEmailAddress(emailRaw)) {
+        showToast('Invalid Email', 'Enter a valid Portal Login Email address first.', 'warning');
         return;
       }
       const now = Date.now();
-      if (now - onboardingSmsState.lastSentAt < 15000) {
-        showToast('Please Wait', 'Wait 15 seconds before requesting another WhatsApp code.', 'warning');
+      if (now - onboardingEmailState.lastSentAt < 15000) {
+        showToast('Please Wait', 'Wait 15 seconds before requesting another email code.', 'warning');
         return;
       }
 
       const otpRow = document.getElementById('ob-otp-row');
       const hint = document.getElementById('ob-otp-hint');
       try {
-        if (hint) hint.textContent = `Sending 6-digit verification code to WhatsApp ${phoneE164}...`;
-        const challenge = await dispatchRealSmsOtp(phoneE164, 'provider_onboarding');
-        onboardingSmsState = {
-          phoneE164: challenge.phoneE164,
+        if (hint) hint.textContent = `Sending 6-digit verification code to ${emailRaw}...`;
+        const challenge = await dispatchEmailOtp(emailRaw, 'provider_onboarding');
+        onboardingEmailState = {
+          email: challenge.email,
           channel: challenge.channel,
           codeHash: challenge.codeHash,
           verified: false,
@@ -2595,43 +2631,43 @@
           expiresAt: now + 10 * 60 * 1000
         };
         if (otpRow) otpRow.classList.remove('hidden');
-        if (hint) hint.textContent = `6-digit code sent via WhatsApp to ${challenge.phoneE164}. Enter it above.`;
-        showToast('WhatsApp Code Sent', `Check WhatsApp (${challenge.phoneE164}) for your 6-digit code.`);
+        if (hint) hint.textContent = `6-digit code sent via email to ${challenge.email}. Enter it above.`;
+        showToast('Email Code Sent', `Check ${challenge.email} for your 6-digit code.`);
       } catch (err) {
         if (hint) hint.textContent = err.message;
-        showToast('WhatsApp Webhook Error', err.message, 'warning');
+        showToast('Email Webhook Error', err.message, 'warning');
       }
     }
 
-    async function verifyOnboardingSmsOtp() {
-      const currentPhoneE164 = normalizePhoneE164(document.getElementById('ob-phone')?.value || '');
+    async function verifyOnboardingEmailOtp() {
+      const currentEmail = (document.getElementById('ob-email')?.value || '').trim().toLowerCase();
       const enteredCode = (document.getElementById('ob-otp-input')?.value || '').trim();
 
-      if (!onboardingSmsState.channel || currentPhoneE164 !== onboardingSmsState.phoneE164) {
-        showToast('Send Code First', 'Request a WhatsApp code for this number first.', 'warning');
+      if (!onboardingEmailState.channel || currentEmail !== onboardingEmailState.email) {
+        showToast('Send Code First', 'Request an email code for this address first.', 'warning');
         return;
       }
-      if (Date.now() > onboardingSmsState.expiresAt) {
-        showToast('Code Expired', 'WhatsApp code expired. Request a new code.', 'warning');
+      if (Date.now() > onboardingEmailState.expiresAt) {
+        showToast('Code Expired', 'Email code expired. Request a new code.', 'warning');
         return;
       }
 
-      const isValid = await verifyRealSmsOtp(onboardingSmsState, enteredCode);
+      const isValid = await verifyEmailOtp(onboardingEmailState, enteredCode);
       if (!isValid) {
-        showToast('Incorrect Code', 'The 6-digit WhatsApp code does not match.', 'warning');
+        showToast('Incorrect Code', 'The 6-digit email code does not match.', 'warning');
         return;
       }
 
-      onboardingSmsState.verified = true;
+      onboardingEmailState.verified = true;
       const pill = document.getElementById('mfa-status-pill');
       const hint = document.getElementById('ob-otp-hint');
       if (pill) {
         pill.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800';
-        pill.textContent = '✓ WhatsApp Verified';
+        pill.textContent = '✓ Email Verified';
       }
-      if (hint) hint.textContent = `WhatsApp ${currentPhoneE164} verified via webhook.`;
-      addLog('WHATSAPP_2FA_VERIFIED', `Verified WhatsApp ${currentPhoneE164} via webhook.`);
-      showToast('WhatsApp 2FA Verified!', 'Phone number confirmed.');
+      if (hint) hint.textContent = `Email ${currentEmail} verified via webhook.`;
+      addLog('EMAIL_2FA_VERIFIED', `Verified email ${currentEmail} via webhook.`);
+      showToast('Email 2FA Verified!', 'Email address confirmed.');
     }
 
     function toggleOnboardingSpecialty() {
@@ -2647,7 +2683,7 @@
 
     function openOnboardingModal() {
       const m = document.getElementById('onboarding-modal');
-      resetOnboardingSmsState();
+      resetOnboardingEmailState();
       m.classList.remove('hidden');
       m.classList.add('flex');
       toggleOnboardingSpecialty();
@@ -2697,9 +2733,8 @@
         return;
       }
 
-      const normalizedPhone = normalizePhoneE164(phone);
-      if (!onboardingSmsState.verified || onboardingSmsState.phoneE164 !== normalizedPhone) {
-        showToast('WhatsApp 2FA Required', 'Please send and verify the 6-digit WhatsApp code before submitting.', 'warning');
+      if (!onboardingEmailState.verified || onboardingEmailState.email !== email) {
+        showToast('Email 2FA Required', 'Please send and verify the 6-digit email code before submitting.', 'warning');
         return;
       }
 
@@ -2728,13 +2763,13 @@
         category,
         specialty,
         subTags,
-        phoneVerified: true,
+        emailVerified: true,
         languages: languages.length ? languages : ['English'],
         rateEur,
         mode,
         verified: false,
         active: true,
-        badge: 'WhatsApp 2FA Verified • Pending Admin Review',
+        badge: 'Email 2FA Verified • Pending Admin Review',
         bio,
         reviews: []
       };
@@ -2881,7 +2916,7 @@
           title: 'Terms of Use',
           html: `
             <p>By using ExpatEase, clients and service providers agree to provide accurate information, submit honest reviews, and refrain from spam, fraud, or deceptive listings.</p>
-            <p>All provider applications undergo WhatsApp 2FA verification and administrative review prior to public activation.</p>
+            <p>All provider applications undergo Email 2FA verification and administrative review prior to public activation.</p>
           `
         },
         gdpr: {
