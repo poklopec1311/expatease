@@ -455,21 +455,21 @@
                 </div>
                 <h4 class="text-sm font-bold text-slate-900" data-i18n="addonFeaturedTitle">Featured / Top Category Slot</h4>
                 <p class="text-xs text-slate-600 leading-relaxed" data-i18n="addonFeaturedDesc">
-                  Pin your profile above standard listings in competitive categories (lawyers, accountants, cleaning). Clearly badged as <strong>Promoted</strong> to preserve Bayesian review trust.
-                </p>
+          <!-- Monetization Add-ons: Featured / Promoted Slots -->
+          <div class="pt-6 border-t border-slate-200">
+            <div class="mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600" data-i18n="addonsKicker">Optional Growth Add-On</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-0.5" data-i18n="addonsTitle">Featured Top Category Slots</h3>
+            </div>
+            <div class="rounded-2xl border border-amber-300 bg-amber-50/50 p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-amber-200 text-amber-900">★ Promoted</span>
+                <span class="text-sm font-extrabold text-slate-900" data-i18n="addonFeaturedPrice">€19–€49 / month</span>
               </div>
-
-              <!-- Pay-per-Lead -->
-              <div class="rounded-2xl border border-brand-200 bg-brand-50/40 p-5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-brand-100 text-brand-800">⚡ Pay-per-Lead</span>
-                  <span class="text-sm font-extrabold text-slate-900" data-i18n="addonPplPrice">€7–€25 / lead</span>
-                </div>
-                <h4 class="text-sm font-bold text-slate-900" data-i18n="addonPplTitle">Qualified Leads via Direct Request &amp; Auto-Match</h4>
-                <p class="text-xs text-slate-600 leading-relaxed" data-i18n="addonPplDesc">
-                  No hourly commissions. Pay a flat fee only per delivered verified lead: <strong>€7–€10</strong> for cleaning, handyman &amp; childcare; <strong>€15–€25</strong> for immigration law, tax &amp; therapy.
-                </p>
-              </div>
+              <h4 class="text-sm font-bold text-slate-900" data-i18n="addonFeaturedTitle">Featured / Top Category Slot</h4>
+              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="addonFeaturedDesc">
+                Pin your profile above standard listings in competitive categories (lawyers, accountants, cleaning). All leads are included unlimited in every plan — clearly badged as <strong>Promoted</strong> to preserve Bayesian review trust.
+              </p>
             </div>
           </div>
         </div>
@@ -623,14 +623,14 @@
         </div>
       </div>
 
-      <!-- Billable Leads & Contact Unlock Queue -->
+      <!-- Recent Requests Overview -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Billable Leads &amp; Contact Unlock</h2>
-            <p class="text-xs text-slate-500">Direct WhatsApp/Email contact stays hidden until you confirm/mark the lead as paid.</p>
+            <h2 class="text-base font-bold text-slate-900">Recent Service Requests</h2>
+            <p class="text-xs text-slate-500">All requests are included unlimited in provider subscriptions — direct contact is always open.</p>
           </div>
-          <span id="billable-leads-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">0 Billable</span>
+          <span id="billable-leads-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">0 Requests</span>
         </div>
         <div id="admin-billable-leads" class="space-y-3 max-h-80 overflow-y-auto"></div>
       </div>
@@ -1038,14 +1038,14 @@
         agencyFeat2: 'Shared request routing & multi-language coverage',
         agencyFeat3: 'Custom Supabase / CRM webhook sync',
         agencyFeat4: 'Dedicated onboarding & compliance review',
-        addonsKicker: 'Optional Revenue & Growth Add-Ons',
-        addonsTitle: 'Featured Top Slots & Pay-per-Lead Pricing',
+        addonsKicker: 'Optional Growth Add-On',
+        addonsTitle: 'Featured Top Category Slots',
         addonFeaturedPrice: '€19–€49 / month',
         addonFeaturedTitle: 'Featured / Top Category Slot',
-        addonFeaturedDesc: 'Pin your profile above standard listings in competitive categories (lawyers, accountants, cleaning). Clearly badged as Promoted to preserve Bayesian review trust.',
-        addonPplPrice: '€7–€25 / lead',
-        addonPplTitle: 'Qualified Leads via Direct Request & Auto-Match',
-        addonPplDesc: 'No hourly commissions. Pay a flat fee only per delivered verified lead: €7–€10 for cleaning, handyman & childcare; €15–€25 for immigration law, tax & therapy.'
+        addonFeaturedDesc: 'Pin your profile above standard listings in competitive categories (lawyers, accountants, cleaning). All leads are included unlimited in every plan — clearly badged as Promoted to preserve Bayesian review trust.',
+        addonPplPrice: '',
+        addonPplTitle: '',
+        addonPplDesc: ''
       },
       cz: {
         roleExpat: 'Expat klient',
@@ -1094,14 +1094,14 @@
         agencyFeat2: 'Sdílené směrování poptávek a pokrytí více jazyků',
         agencyFeat3: 'Vlastní Supabase / CRM webhook synchronizace',
         agencyFeat4: 'Dedikovaný onboarding a kontrola údajů',
-        addonsKicker: 'Volitelné doplňky a monetizace',
-        addonsTitle: 'Featured / Top sloty a platba za lead (Pay-per-Lead)',
+        addonsKicker: 'Volitelný doplněk pro růst',
+        addonsTitle: 'Featured / Top sloty v kategorii',
         addonFeaturedPrice: '€19–€49 / měsíc',
         addonFeaturedTitle: 'Zvýrazněná pozice (Featured / Top slot)',
-        addonFeaturedDesc: 'Umístěte svůj profil nad běžné výsledky v konkurenčních kategoriích (právníci, účetní, úklid). Vždy jasně označeno jako Promoted pro zachování důvěryhodnosti Bayesian hodnocení.',
-        addonPplPrice: '€7–€25 / lead',
-        addonPplTitle: 'Platba za předaný kontakt (Direct Request & Auto-Match)',
-        addonPplDesc: 'Žádné provize z hodin. Fixní poplatek jen za ověřenou poptávku: €7–€10 za úklid, hodinového manžela a hlídání; €15–€25 za imigračního právníka, účetního a terapii.'
+        addonFeaturedDesc: 'Umístěte svůj profil nad běžné výsledky v konkurenčních kategoriích (právníci, účetní, úklid). Všechny poptávky jsou v ceně tarifu bez limitu — vždy jasně označeno jako Promoted pro zachování důvěryhodnosti Bayesian hodnocení.',
+        addonPplPrice: '',
+        addonPplTitle: '',
+        addonPplDesc: ''
       }
     };
 
@@ -2080,8 +2080,10 @@
 
               <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5">
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="openRequestModal('${p.id}')" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition shadow-xs">
-                    📩 Request Specialist (Verified Contact)
+                  ${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">WhatsApp</a>` : ''}
+                  ${p.email ? `<a href="mailto:${escapeHtml(p.email)}" class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50 text-slate-700 transition">Email</a>` : ''}
+                  <button type="button" onclick="openRequestModal('${p.id}')" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition shadow-xs">
+                    Request
                   </button>
                 </div>
 
@@ -2174,11 +2176,6 @@
       const p = state.providers.find(x => x.id === providerId);
       if (!p) return;
 
-      const leadFeeEur = getLeadFeeEur(p.category);
-      const isTrusted = isProviderTrustedForAutoUnlock(p.id);
-      const billingStatus = isTrusted ? 'invoiced' : 'pending';
-      const contactUnlocked = isTrusted;
-
       const req = {
         id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
         providerId: p.id,
@@ -2188,27 +2185,20 @@
         expatEmail: document.getElementById('modal-expat-email').value.trim().toLowerCase(),
         notes: document.getElementById('modal-notes').value.trim(),
         rateEur: p.rateEur,
-        leadFeeEur,
-        billingStatus,
-        contactUnlocked,
+        billingStatus: 'included',
+        contactUnlocked: true,
         status: 'sent',
         matchType: 'Direct Request',
         createdAt: new Date().toISOString().slice(0, 10)
       };
       state.requests.unshift(req);
       state.viewerEmail = req.expatEmail;
-      addLog('SERVICE_REQUEST', isTrusted
-        ? `${req.id}: ${req.expatName} requested ${p.name} (Trusted Partner • Auto-unlocked for monthly invoice: €${leadFeeEur}).`
-        : `${req.id}: ${req.expatName} requested ${p.name} (Pay-per-Lead: €${leadFeeEur}, contact locked until paid).`
-      );
-      dispatchAutomationWebhook('NEW_REQUEST', { request: req, provider: p, billing: { model: isTrusted ? 'MONTHLY_INVOICE' : 'PAY_PER_LEAD', leadFeeEur, billingStatus } });
+      addLog('SERVICE_REQUEST', `${req.id}: ${req.expatName} requested ${p.name} (included in plan, direct contact open).`);
+      dispatchAutomationWebhook('NEW_REQUEST', { request: req, provider: p });
       saveState();
       closeRequestModal();
       renderAll();
-      showToast('Request Sent!', isTrusted
-        ? `${p.name} is a Trusted Partner — contact is unlocked immediately!`
-        : `${p.name} received your request. Contact unlocks after lead confirmation.`
-      );
+      showToast('Request Sent!', `${p.name} received your request. You can also contact them directly via WhatsApp or Email.`);
       setExpatTab('myrequests');
     }
 
@@ -2252,10 +2242,6 @@
 
       if (fallback) fallback.classList.add('hidden');
       const top = candidates[0];
-      const leadFeeEur = getLeadFeeEur(top.category);
-      const isTrusted = isProviderTrustedForAutoUnlock(top.id);
-      const billingStatus = isTrusted ? 'invoiced' : 'pending';
-      const contactUnlocked = isTrusted;
 
       const req = {
         id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
@@ -2266,26 +2252,19 @@
         expatEmail,
         notes,
         rateEur: top.rateEur,
-        leadFeeEur,
-        billingStatus,
-        contactUnlocked,
+        billingStatus: 'included',
+        contactUnlocked: true,
         status: 'sent',
         matchType: 'Smart Auto-Match',
         createdAt: new Date().toISOString().slice(0, 10)
       };
       state.requests.unshift(req);
       state.viewerEmail = expatEmail;
-      addLog('AUTO_MATCH_SUCCESS', isTrusted
-        ? `Matched ${expatName} with #1 ${top.name} (Trusted Partner • Auto-unlocked for monthly invoice: €${leadFeeEur}).`
-        : `Matched ${expatName} with #1 ${top.name} (Pay-per-Lead: €${leadFeeEur}, contact locked until paid).`
-      );
-      dispatchAutomationWebhook('AUTO_MATCH_SUCCESS', { request: req, provider: top, billing: { model: isTrusted ? 'MONTHLY_INVOICE' : 'PAY_PER_LEAD', leadFeeEur, billingStatus } });
+      addLog('AUTO_MATCH_SUCCESS', `Matched ${expatName} with #1 ${top.name} (included in plan, direct contact open).`);
+      dispatchAutomationWebhook('AUTO_MATCH_SUCCESS', { request: req, provider: top });
       saveState();
       renderAll();
-      showToast('Matched!', isTrusted
-        ? `Sent to Trusted Partner ${top.name} — contact unlocked immediately!`
-        : `Sent to top-ranked ${top.name}. Contact unlocks after confirmation.`
-      );
+      showToast('Matched!', `Sent to top-ranked ${top.name}. Direct contact is open.`);
       setExpatTab('myrequests');
     }
 
@@ -2344,13 +2323,12 @@
         const meta = CATEGORY_META[p.category] || CATEGORY_META.lawyer;
         const wa = (p.phone || '').replace(/\D/g, '');
         const withdrawn = req.status === 'withdrawn';
-        const isUnlocked = Boolean(req.contactUnlocked || req.billingStatus === 'paid');
         return `
           <div class="rounded-2xl border border-slate-200 ${withdrawn ? 'bg-slate-50 opacity-70' : 'bg-white'} p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-mono font-bold text-slate-500">${escapeHtml(req.id)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${withdrawn ? 'bg-slate-200 text-slate-700' : isUnlocked ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${withdrawn ? 'Withdrawn' : isUnlocked ? 'Confirmed • Contact Unlocked' : 'Awaiting Lead Confirmation'}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${withdrawn ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-700'}">${withdrawn ? 'Withdrawn' : 'Sent'}</span>
                 <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold">${escapeHtml(req.matchType)}</span>
               </div>
               <h3 class="text-base font-bold text-slate-900">${meta.icon} ${escapeHtml(p.name)}</h3>
@@ -2358,12 +2336,12 @@
               ${req.notes ? `<p class="text-xs text-slate-500 italic">"${escapeHtml(req.notes)}"</p>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              ${!withdrawn && isUnlocked
+              ${!withdrawn
                 ? `
                   ${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noreferrer" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">WhatsApp</a>` : ''}
                   ${p.email ? `<a href="mailto:${escapeHtml(p.email)}" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Email</a>` : ''}
                 `
-                : (!withdrawn ? `<span class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-xs font-semibold">🔒 Contact locked until confirmed</span>` : '')
+                : ''
               }
               <button type="button" onclick="openReviewModal('${p.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">★ Leave Review</button>
               ${!withdrawn ? `<button type="button" onclick="withdrawRequest('${req.id}')" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-semibold">Withdraw</button>` : ''}
@@ -2496,12 +2474,12 @@
           </div>
           <h2 class="text-lg font-bold text-slate-900">${escapeHtml(p.name)}</h2>
           <p class="text-xs text-slate-600">${escapeHtml(p.bio)}</p>
-          <div class="p-3 rounded-xl border text-xs space-y-1 ${isTrusted ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-indigo-50 border-indigo-200 text-indigo-900'}">
+          <div class="p-3 rounded-xl border text-xs space-y-1 bg-emerald-50 border-emerald-200 text-emerald-900">
             <div class="flex justify-between font-bold">
-              <span>${isTrusted ? '✓ Monthly Invoice (Variant B)' : 'Self-Serve Unlock (Variant A)'}</span>
-              <span>${paidCount} / 3</span>
+              <span>✓ Unlimited Leads Included</span>
+              <span>${escapeHtml(p.plan || 'PRO')}</span>
             </div>
-            <p class="text-[11px] opacity-80">${isTrusted ? 'Auto-unlock active: new leads unlock immediately and are billed monthly.' : `Pay & unlock ${3 - paidCount} more lead(s) to enable automatic monthly invoicing.`}</p>
+            <p class="text-[11px] opacity-80">Direct WhatsApp, Email, and request leads are all included in your subscription with zero per-lead fees.</p>
           </div>
           <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1">
             <div class="flex justify-between"><span>Avg Rating</span><strong>${stats.count ? stats.avg.toFixed(2) + ' ★' : '—'}</strong></div>
@@ -2514,27 +2492,15 @@
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
           <h3 class="text-base font-bold text-slate-900">Incoming Requests (${myReqs.length})</h3>
-          ${myReqs.map(r => {
-            const isUnlocked = Boolean(r.contactUnlocked || r.billingStatus === 'paid' || r.billingStatus === 'invoiced');
-            const statusLabel = r.billingStatus === 'invoiced' ? '✓ Monthly Invoice' : isUnlocked ? '✓ Paid & Unlocked' : '🔒 Locked';
-            return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-2">
+          ${myReqs.map(r => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1.5">
               <div class="flex justify-between font-bold">
                 <span>${escapeHtml(r.expatName)}</span>
-                <span class="${isUnlocked ? 'text-emerald-700' : 'text-amber-700'}">${statusLabel}</span>
+                <span class="text-emerald-700">${escapeHtml(r.matchType)}</span>
               </div>
-              <p class="text-slate-500">⏱ ${escapeHtml(r.timeframe)} • Lead fee: €${Number(r.leadFeeEur || 0)}</p>
+              <p class="text-slate-500">⏱ ${escapeHtml(r.timeframe)} • via ${escapeHtml(r.contactMethod || 'Email')}</p>
               <p class="text-slate-600">${escapeHtml(r.notes || '')}</p>
-              ${isUnlocked
-                ? `<div class="pt-1 text-emerald-800 font-semibold">Email: <a class="underline" href="mailto:${escapeHtml(r.expatEmail)}">${escapeHtml(r.expatEmail)}</a></div>`
-                : `<div class="pt-1 space-y-2">
-                    <div class="text-slate-400 italic">Client email hidden until lead is paid & unlocked.</div>
-                    <button type="button" onclick="providerPayAndUnlockLead('${r.id}')" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">
-                      💳 Pay €${Number(r.leadFeeEur || 0)} &amp; Unlock Contact
-                    </button>
-                  </div>`
-              }
-            </div>`;
-          }).join('') || '<p class="text-xs text-slate-400">No requests yet.</p>'}
+              <div class="pt-1 text-emerald-800 font-semibold">Email: <a class="underline" href="mailto:${escapeHtml(r.expatEmail)}">${escapeHtml(r.expatEmail)}</a></div>
+            </div>`).join('') || '<p class="text-xs text-slate-400">No requests yet.</p>'}
         </div>
       `;
     }
@@ -2656,15 +2622,13 @@
       const featuredRevenueEur = state.providers
         .filter(p => p.featured && p.verified)
         .reduce((sum, p) => sum + Number(p.featuredPriceEur || getFeaturedPriceEur(p.category)), 0);
-      const leadRevenueEur = state.requests
-        .filter(r => r.status !== 'withdrawn')
-        .reduce((sum, r) => sum + Number(r.leadFeeEur || 0), 0);
+      const activeRequestsCount = state.requests.filter(r => r.status !== 'withdrawn').length;
 
       kpis.innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Verified Specialists</span><p class="text-2xl font-extrabold text-slate-900 mt-1">${verifiedCount}</p></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Total Expat Reviews</span><p class="text-2xl font-extrabold text-slate-900 mt-1">${totalReviews}</p><span class="text-[11px] text-amber-600 font-semibold">Avg ${globalAvg.toFixed(2)} ★</span></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Featured MRR (Promoted)</span><p class="text-2xl font-extrabold text-emerald-600 mt-1">€${featuredRevenueEur}</p><span class="text-[11px] text-slate-500 font-semibold">${state.providers.filter(p => p.featured).length} active slots</span></div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Pay-per-Lead Revenue</span><p class="text-2xl font-extrabold text-brand-600 mt-1">€${leadRevenueEur}</p><span class="text-[11px] text-slate-500 font-semibold">${state.requests.length} total leads</span></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"><span class="text-xs font-semibold text-slate-500">Direct Requests</span><p class="text-2xl font-extrabold text-brand-600 mt-1">${activeRequestsCount}</p><span class="text-[11px] text-slate-500 font-semibold">Included in plans</span></div>
       `;
 
       const pending = state.providers.filter(p => !p.verified);
@@ -2683,27 +2647,22 @@
       const billableEl = document.getElementById('admin-billable-leads');
       if (billableEl) {
         const activeReqs = state.requests.filter(r => r.status !== 'withdrawn');
-        const pendingReqs = activeReqs.filter(r => !(r.contactUnlocked || r.billingStatus === 'paid'));
-        if (billableBadge) billableBadge.textContent = `${pendingReqs.length} Pending / ${activeReqs.length} Total`;
+        if (billableBadge) billableBadge.textContent = `${activeReqs.length} Requests`;
         billableEl.innerHTML = activeReqs.length === 0
           ? `<p class="text-xs text-slate-400 py-4 text-center">No service requests yet.</p>`
           : activeReqs.map(r => {
               const p = state.providers.find(x => x.id === r.providerId) || { name: 'Specialist' };
-              const unlocked = Boolean(r.contactUnlocked || r.billingStatus === 'paid');
               return `
-                <div class="p-3.5 rounded-xl border ${unlocked ? 'border-emerald-200 bg-emerald-50/40' : 'border-amber-200 bg-amber-50/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div>
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="font-mono font-bold text-slate-600">${escapeHtml(r.id)}</span>
                       <span class="font-bold text-slate-900">${escapeHtml(r.expatName)} → ${escapeHtml(p.name)}</span>
-                      <span class="px-2 py-0.5 rounded-full font-bold ${unlocked ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">€${Number(r.leadFeeEur || 0)} • ${unlocked ? 'Paid / Unlocked' : 'Pending Payment'}</span>
+                      <span class="px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800">Included in plan</span>
                     </div>
                     <p class="text-slate-500 mt-0.5">${escapeHtml(r.expatEmail)} • ${escapeHtml(r.matchType)}</p>
                   </div>
-                  ${unlocked
-                    ? `<button type="button" onclick="toggleLeadUnlock('${r.id}', false)" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 font-semibold">🔒 Lock</button>`
-                    : `<button type="button" onclick="toggleLeadUnlock('${r.id}', true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">✓ Mark Paid &amp; Unlock Contact</button>`
-                  }
+                  <span class="text-slate-400 font-mono">${escapeHtml(r.createdAt || '')}</span>
                 </div>
               `;
             }).join('');
