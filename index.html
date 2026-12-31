@@ -8,61 +8,73 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
-    #live-map { height: 380px; width: 100%; border-radius: 0.75rem; }
+    #live-map { height: 420px; width: 100%; border-radius: 0.75rem; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
   <div class="max-w-6xl mx-auto p-4 md:p-6 space-y-6">
 
-    <!-- Horní lišta + Auth -->
+    <!-- Horní lišta: pouze logo + tlačítko pro hlídačky -->
     <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
       <div>
         <h1 class="text-2xl font-bold tracking-tight">Pečeť SOS <span class="text-emerald-400">Live</span></h1>
-        <p class="text-xs text-slate-400">Auth · SOS Dispatch · Přijetí zakázky · Geofence · Realtime GPS</p>
+        <p class="text-xs text-slate-400">Okamžité hlídání dětí a péče o seniory · Klient bez registrace</p>
       </div>
-      <div id="auth-status" class="flex items-center gap-3 text-sm">
-        <span id="auth-badge" class="px-3 py-1 rounded-full bg-slate-800 text-slate-300">Nepřihlášen</span>
-        <button id="btn-logout" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Odhlásit</button>
+      <div class="flex items-center gap-3 text-sm">
+        <span id="auth-badge" class="hidden px-3 py-1 rounded-full bg-slate-800 text-emerald-300 text-xs"></span>
+        <button id="btn-open-auth" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm">
+          Přihlásit / Registrace hlídačky
+        </button>
+        <button id="btn-logout" class="hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
+          Odhlásit
+        </button>
       </div>
     </header>
 
-    <!-- Konfigurace Supabase (předvyplněno pro projekt ezxuikkocrkrlvyhklak) -->
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 grid md:grid-cols-3 gap-3 text-sm">
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">Supabase URL</label>
-        <input id="cfg-url" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2"
-               value="https://ezxuikkocrkrlvyhklak.supabase.co" />
-      </div>
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">Supabase Anon Key</label>
-        <input id="cfg-anon" type="password" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2"
-               placeholder="sb_publishable_... nebo eyJ..." />
-      </div>
-      <div class="flex items-end">
-        <button id="btn-save-cfg" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg px-4 py-2">
-          Uložit a připojit
-        </button>
-      </div>
-    </section>
+    <!-- Hlavní pracovní plocha: viditelná ihned -->
+    <div class="grid lg:grid-cols-12 gap-6">
 
-    <!-- Přihlášení / Registrace -->
-    <section id="auth-panel" class="grid md:grid-cols-2 gap-4">
-      <form id="form-login" class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-        <h2 class="font-semibold text-lg">Přihlášení</h2>
-        <input id="login-email" type="email" required placeholder="E-mail"
-               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-        <input id="login-password" type="password" required placeholder="Heslo"
-               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-        <button class="w-full bg-sky-600 hover:bg-sky-500 font-medium rounded-lg py-2 text-sm">Přihlásit se</button>
-      </form>
+      <!-- Levý sloupec: SOS dispatch (pro klienta bez loginu) + Panel hlídačky (po přihlášení) -->
+      <div class="lg:col-span-5 space-y-4">
+        <form id="form-sos" class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-lg">Odeslat SOS výzvu</h2>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Bez registrace</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="sos-category" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+              <option value="children">Děti</option>
+              <option value="seniors">Senioři</option>
+            </select>
+            <input id="sos-hours" type="number" step="0.5" min="1" value="3"
+                   class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" placeholder="Hodiny" />
+          </div>
+          <input id="sos-address" value="Štefánikova 18, Praha 5 – Smíchov"
+                 class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" placeholder="Adresa" />
+          <div class="grid grid-cols-3 gap-2">
+            <input id="sos-lat" type="number" step="any" value="50.0725"
+                   class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" placeholder="Lat" />
+            <input id="sos-lng" type="number" step="any" value="14.4041"
+                   class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" placeholder="Lng" />
+            <input id="sos-rate" type="number" value="350"
+                   class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" placeholder="Kč/h" />
+          </div>
+          <input id="sos-notes" placeholder="Poznámka (telefon, alergie, přístup...)"
+                 class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <button class="w-full bg-rose-600 hover:bg-rose-500 font-semibold rounded-lg py-2.5 text-sm">
+            Odeslat SOS výzvu
+          </button>
+        </form>
 
-      <form id="form-signup" class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-        <h2 class="font-semibold text-lg">Registrace</h2>
-        <input id="signup-name" required placeholder="Celé jméno"
-               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-        <input id="signup-email" type="email" required placeholder="E-mail"
-               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-        <input id="signup-password" type="password" required minlength="6" placeholder="Heslo (min. 6 znaků)"
-               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
-        <select id="signup-role" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-          <option value="
+        <!-- Panel hlídačky (viditelný po přihlášení hlídačky) -->
+        <div id="caregiver-panel" class="hidden bg-slate-900 border border-emerald-800/60 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-lg text-emerald-300">Panel hlídačky</h2>
+            <button id="btn-refresh-bookings" class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">
+              Obnovit
+            </button>
+          </div>
+          <div id="searching-list" class="space-y-2 text-xs"></div>
+
+          <div class="pt-2 border-t border-slate-800 space-y-2">
+            <label class="block text-xs text-slate-40
