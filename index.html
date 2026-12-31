@@ -1,566 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PéčeTeď — Produkční aplikace (Live GPS + Supabase + Stripe)</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pečeť SOS — Live Care Dispatch</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    .tab-active { background-color: #0f172a; color: #ffffff; }
-    #live-map { height: 320px; width: 100%; border-radius: 0.75rem; z-index: 10; }
+    #live-map { height: 380px; width: 100%; border-radius: 0.75rem; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-          <i class="fa-solid fa-hand-holding-heart"></i>
-        </div>
-        <div>
-          <h1 class="font-bold text-lg leading-tight">PéčeTeď <span class="text-xs font-normal px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 ml-1">PROD v2</span></h1>
-          <p class="text-xs text-slate-500">Live GPS (Leaflet) · Supabase Realtime · Stripe Escrow · Make/Telegram · BankID</p>
-        </div>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto p-4 md:p-6 space-y-6">
+
+    <!-- Horní lišta + Auth -->
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Pečeť SOS <span class="text-emerald-400">Live</span></h1>
+        <p class="text-xs text-slate-400">Auth · SOS Dispatch · Přijetí zakázky · Geofence · Realtime GPS</p>
       </div>
-      <div class="flex items-center gap-2 text-xs">
-        <span id="conn-badge" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-medium">
-          <i class="fa-solid fa-plug mr-1"></i> Supabase nenastaven
-        </span>
-        <span id="gps-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-medium">
-          <i class="fa-solid fa-location-crosshairs mr-1"></i> GPS čeká
-        </span>
+      <div id="auth-status" class="flex items-center gap-3 text-sm">
+        <span id="auth-badge" class="px-3 py-1 rounded-full bg-slate-800 text-slate-300">Nepřihlášen</span>
+        <button id="btn-logout" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Odhlásit</button>
       </div>
-    </div>
-    <div class="max-w-6xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto">
-      <button onclick="switchTab('sos')" id="tab-sos" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap">
-        <i class="fa-solid fa-map-location-dot mr-1.5"></i> Živá mapa & SOS Dispečink
-      </button>
-      <button onclick="switchTab('livelog')" id="tab-livelog" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap">
-        <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Live Log (Realtime)
-      </button>
-      <button onclick="switchTab('caregiver')" id="tab-caregiver" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap">
-        <i class="fa-solid fa-user-nurse mr-1.5"></i> Registrace & Profil hlídačky
-      </button>
-      <button onclick="switchTab('config')" id="tab-config" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap">
-        <i class="fa-solid fa-sliders mr-1.5"></i> Produkční klíče (.env)
-      </button>
-      <button onclick="switchTab('export')" id="tab-export" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap">
-        <i class="fa-solid fa-file-zipper mr-1.5"></i> Export repozitáře (ZIP)
-      </button>
-    </div>
-  </header>
+    </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6 w-full flex-1">
-    <!-- TAB 1: LIVE GPS & SOS DISPEČINK -->
-    <section id="panel-sos" class="tab-panel grid lg:grid-cols-2 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-xl font-bold">Živý SOS Dispečink</h2>
-            <p class="text-xs text-slate-500">Volá reálnou Edge Function <code>/functions/v1/sos-dispatch</code></p>
-          </div>
-          <button onclick="startLiveGPS()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium">
-            <i class="fa-solid fa-location-crosshairs mr-1"></i> Sledovat GPS
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <button onclick="setCategory('children')" id="cat-children" class="p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left">
-            <div class="font-bold text-sm">Hlídání dětí</div>
-            <div class="text-xs text-slate-600">350 Kč / hod</div>
-          </button>
-          <button onclick="setCategory('seniors')" id="cat-seniors" class="p-3 rounded-xl border-2 border-slate-200 bg-white text-left">
-            <div class="font-bold text-sm">Péče o seniora</div>
-            <div class="text-xs text-slate-600">420 Kč / hod</div>
-          </button>
-        </div>
-
-        <label class="block text-sm font-medium">Adresa
-          <input id="sos-address" type="text" value="Štefánikova 18, Praha 5 – Smíchov" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-        </label>
-
-        <div class="grid grid-cols-3 gap-3 text-sm">
-          <label>Lat (GPS)
-            <input id="sos-lat" type="number" step="0.0001" value="50.0725" class="mt-1 w-full border border-slate-300 rounded-lg px-2 py-2 text-xs font-mono" />
-          </label>
-          <label>Lng (GPS)
-            <input id="sos-lng" type="number" step="0.0001" value="14.4041" class="mt-1 w-full border border-slate-300 rounded-lg px-2 py-2 text-xs font-mono" />
-          </label>
-          <label>Délka (hod)
-            <input id="sos-hours" type="number" min="1" max="12" value="3" oninput="updatePrice()" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2" />
-          </label>
-        </div>
-
-        <div class="flex items-center justify-between bg-slate-100 rounded-lg px-3 py-2 text-sm">
-          <span>Celkem Escrow (15 % provize):</span>
-          <strong id="sos-price-box">1 050 Kč</strong>
-        </div>
-
-        <label class="block text-sm font-medium">Poznámka
-          <textarea id="sos-notes" rows="2" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Věk dětí, léky, instrukce..."></textarea>
-        </label>
-
-        <button onclick="dispatchRealSOS()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl shadow-sm transition">
-          <i class="fa-solid fa-bolt mr-1.5"></i> Odeslat reálné SOS (Supabase + Stripe + Make)
-        </button>
-
-        <div id="sos-response" class="text-xs rounded-xl p-3 bg-slate-50 border border-slate-200 font-mono whitespace-pre-wrap hidden"></div>
+    <!-- Konfigurace Supabase (předvyplněno pro projekt ezxuikkocrkrlvyhklak) -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 grid md:grid-cols-3 gap-3 text-sm">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Supabase URL</label>
+        <input id="cfg-url" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2"
+               value="https://ezxuikkocrkrlvyhklak.supabase.co" />
       </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <h3 class="font-bold text-sm">Živá mapa OpenStreetMap (okruh 3 km)</h3>
-          <span id="gps-accuracy" class="text-xs text-slate-500">Přesnost: —</span>
-        </div>
-        <div id="live-map"></div>
-        <div class="text-xs text-slate-500 flex items-center justify-between">
-          <span><i class="fa-solid fa-circle text-rose-500 mr-1"></i> Vaše živá poloha</span>
-          <span><i class="fa-solid fa-circle text-emerald-500 mr-1"></i> Okruh dispečinku 3 000 m</span>
-        </div>
-        <div id="nearby-list" class="space-y-1.5 text-xs"></div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Supabase Anon Key</label>
+        <input id="cfg-anon" type="password" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2"
+               placeholder="sb_publishable_... nebo eyJ..." />
       </div>
-    </section>
-
-    <!-- TAB 2: LIVE LOG -->
-    <section id="panel-livelog" class="tab-panel hidden grid md:grid-cols-2 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-xl font-bold">Proof-of-Care (Realtime)</h2>
-            <p class="text-xs text-slate-500">Zapisuje přímo do <code>public.care_logs</code> s reálnými GPS souřadnicemi</p>
-          </div>
-          <div id="care-timer" class="font-mono font-bold text-lg text-emerald-700">00:00:00</div>
-        </div>
-
-        <label class="block text-sm font-medium">ID aktivní zakázky (booking_id)
-          <input id="active-booking-id" type="text" placeholder="UUID ze SOS dispečinku" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono" />
-        </label>
-
-        <div class="flex gap-2">
-          <button onclick="toggleTimer()" id="btn-timer" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium">
-            <i class="fa-solid fa-play mr-1"></i> Spustit check-in
-          </button>
-          <button onclick="subscribeCareLogs()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium hover:bg-slate-50">
-            <i class="fa-solid fa-tower-broadcast mr-1"></i> Připojit Realtime
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 pt-2">
-          <button onclick="writeCareLog('arrived', 'Dorazila jsem na místo a převzala péči.')" class="p-3 text-left rounded-xl border hover:bg-slate-50 text-sm font-medium">
-            <i class="fa-solid fa-door-open text-emerald-600 mr-1.5"></i> Dorazila jsem
-          </button>
-          <button onclick="writeCareLog('meal', 'Děti dostaly jídlo a pití.')" class="p-3 text-left rounded-xl border hover:bg-slate-50 text-sm font-medium">
-            <i class="fa-solid fa-utensils text-amber-600 mr-1.5"></i> Jídlo / Večeře
-          </button>
-          <button onclick="writeCareLog('medication', 'Léky podány dle rozpisu.')" class="p-3 text-left rounded-xl border hover:bg-slate-50 text-sm font-medium">
-            <i class="fa-solid fa-pills text-indigo-600 mr-1.5"></i> Léky podány
-          </button>
-          <button onclick="writeCareLog('sleeping', 'Vše v klidu, odpočinek.')" class="p-3 text-left rounded-xl border hover:bg-slate-50 text-sm font-medium">
-            <i class="fa-solid fa-moon text-slate-700 mr-1.5"></i> Spí / V klidu
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
-        <h3 class="font-bold mb-3">Živý feed z databáze</h3>
-        <div id="live-feed" class="space-y-2 flex-1 overflow-y-auto max-h-80 text-sm">
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
-            Připojte Supabase klíče v záložce Produkční klíče (.env) pro živý přenos událostí.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: REGISTRACE & PROFIL HLÍDAČKY -->
-    <section id="panel-caregiver" class="tab-panel hidden grid md:grid-cols-2 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <h2 class="text-xl font-bold">Registrace hlídačky (produkce)</h2>
-        <div class="space-y-3 text-sm">
-          <input id="cg-email" type="email" placeholder="E-mail" class="w-full border rounded-lg px-3 py-2" />
-          <input id="cg-pass" type="password" placeholder="Heslo (min. 6 znaků)" class="w-full border rounded-lg px-3 py-2" />
-          <input id="cg-name" type="text" placeholder="Celé jméno" class="w-full border rounded-lg px-3 py-2" />
-          <div class="grid grid-cols-2 gap-3">
-            <input id="cg-phone" type="text" placeholder="+420..." class="w-full border rounded-lg px-3 py-2" />
-            <input id="cg-rate" type="number" value="380" placeholder="Kč/hod" class="w-full border rounded-lg px-3 py-2" />
-          </div>
-          <input id="cg-tg" type="text" placeholder="Telegram Chat ID" class="w-full border rounded-lg px-3 py-2" />
-          <textarea id="cg-bio" rows="2" placeholder="Praxe, vzdělání, jazyky..." class="w-full border rounded-lg px-3 py-2"></textarea>
-          <button onclick="registerCaregiver()" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-lg font-medium">
-            Vytvořit účet a uložit profil do Supabase
-          </button>
-        </div>
-        <hr />
-        <div class="space-y-2 text-sm">
-          <div class="font-bold">Ověření výpisu z Rejstříku trestů (AI)</div>
-          <input id="cg-doc" type="file" accept="application/pdf,image/*" class="text-xs" />
-          <button onclick="uploadAndVerifyRecord()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-lg text-sm font-medium">
-            Nahrát do Storage a ověřit přes Gemini AI
-          </button>
-        </div>
-        <div id="cg-status" class="hidden p-3 rounded-lg bg-slate-100 text-xs font-mono whitespace-pre-wrap"></div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <h3 class="font-bold">Stripe Connect Express (Výplaty 85 %)</h3>
-        <p class="text-sm text-slate-600">Po registraci vygenerujte reálný Stripe Express onboarding odkaz přes Edge Function <code>caregiver-connect-onboarding</code>.</p>
-        <button onclick="startStripeConnect()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-lg text-sm font-medium">
-          <i class="fa-brands fa-stripe-s mr-1.5"></i> Spustit Stripe Connect onboarding
-        </button>
-        <hr />
-        <h3 class="font-bold">BankID OIDC ověření</h3>
-        <p class="text-sm text-slate-600">Přesměruje uživatele na BankID bránu a po návratu zavolá <code>/functions/v1/bankid-callback</code>.</p>
-        <button onclick="startBankId()" class="w-full border border-slate-300 hover:bg-slate-50 py-2.5 rounded-lg text-sm font-medium">
-          Ověřit identitu přes BankID
+      <div class="flex items-end">
+        <button id="btn-save-cfg" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg px-4 py-2">
+          Uložit a připojit
         </button>
       </div>
     </section>
 
-    <!-- TAB 4: PRODUKČNÍ KLÍČE -->
-    <section id="panel-config" class="tab-panel hidden">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm max-w-2xl space-y-4">
-        <div>
-          <h2 class="text-xl font-bold">Produkční konfigurace (ukládá se jen lokálně v prohlížeči)</h2>
-          <p class="text-xs text-slate-500">Zadej URL a Anon Key svého Supabase projektu. Žádné tajné serverové klíče (Stripe Secret, Service Role) sem nedávej – patří jen do Supabase Secrets.</p>
-        </div>
-        <div class="space-y-3 text-sm">
-          <label class="block">SUPABASE_URL
-            <input id="cfg-url" type="url" placeholder="https://xxxx.supabase.co" class="mt-1 w-full border rounded-lg px-3 py-2 font-mono text-xs" />
-          </label>
-          <label class="block">SUPABASE_ANON_KEY
-            <input id="cfg-anon" type="text" placeholder="eyJhbGci..." class="mt-1 w-full border rounded-lg px-3 py-2 font-mono text-xs" />
-          </label>
-          <label class="block">BANKID_CLIENT_ID
-            <input id="cfg-bankid" type="text" placeholder="volitelné pro OIDC redirect" class="mt-1 w-full border rounded-lg px-3 py-2 font-mono text-xs" />
-          </label>
-          <button onclick="saveConfig()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium">
-            Uložit a připojit Supabase
-          </button>
-        </div>
-      </div>
-    </section>
+    <!-- Přihlášení / Registrace -->
+    <section id="auth-panel" class="grid md:grid-cols-2 gap-4">
+      <form id="form-login" class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+        <h2 class="font-semibold text-lg">Přihlášení</h2>
+        <input id="login-email" type="email" required placeholder="E-mail"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <input id="login-password" type="password" required placeholder="Heslo"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <button class="w-full bg-sky-600 hover:bg-sky-500 font-medium rounded-lg py-2 text-sm">Přihlásit se</button>
+      </form>
 
-    <!-- TAB 5: EXPORT REPOZITÁŘE -->
-    <section id="panel-export" class="tab-panel hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-bold">Produkční repozitář ke stažení</h2>
-          <p class="text-sm text-slate-500">Kompletní SQL migrace, Edge Functions a `.env.example` pro okamžité nasazení.</p>
-        </div>
-        <button onclick="exportZIP()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium">
-          <i class="fa-solid fa-file-zipper mr-1.5"></i> Stáhnout ZIP
-        </button>
-      </div>
-      <div class="grid md:grid-cols-3 gap-4">
-        <div id="file-list" class="bg-white rounded-2xl border p-3 space-y-1"></div>
-        <div class="md:col-span-2 bg-slate-900 text-slate-100 rounded-2xl p-4">
-          <div id="current-file-name" class="font-mono text-xs text-emerald-400 mb-2"></div>
-          <pre id="current-file-content" class="text-xs font-mono overflow-auto max-h-96 whitespace-pre-wrap"></pre>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    let supabaseClient = null;
-    let currentCategory = 'children';
-    let map, userMarker, radiusCircle, watchId = null;
-    let timerInterval = null, secondsElapsed = 0;
-
-    // Init Leaflet map (real OpenStreetMap tiles)
-    function initMap() {
-      map = L.map('live-map').setView([50.0725, 14.4041], 13);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap'
-      }).addTo(map);
-      userMarker = L.marker([50.0725, 14.4041]).addTo(map).bindPopup('Výchozí poloha (Praha 5)');
-      radiusCircle = L.circle([50.0725, 14.4041], {
-        radius: 3000,
-        color: '#10b981',
-        fillColor: '#10b981',
-        fillOpacity: 0.1
-      }).addTo(map);
-    }
-
-    function startLiveGPS() {
-      if (!navigator.geolocation) {
-        alert('Prohlížeč nepodporuje Geolokaci.');
-        return;
-      }
-      if (watchId) navigator.geolocation.clearWatch(watchId);
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const { latitude, longitude, accuracy } = pos.coords;
-          document.getElementById('sos-lat').value = latitude.toFixed(6);
-          document.getElementById('sos-lng').value = longitude.toFixed(6);
-          document.getElementById('gps-accuracy').textContent = `Přesnost: ±${Math.round(accuracy)} m`;
-          const badge = document.getElementById('gps-badge');
-          badge.className = 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium';
-          badge.innerHTML = `<i class="fa-solid fa-location-crosshairs mr-1"></i> GPS živě (±${Math.round(accuracy)} m)`;
-          map.setView([latitude, longitude], 14);
-          userMarker.setLatLng([latitude, longitude]).bindPopup('Vaše živá GPS poloha').openPopup();
-          radiusCircle.setLatLng([latitude, longitude]);
-          if (supabaseClient) loadNearbyCaregivers(latitude, longitude);
-        },
-        (err) => {
-          alert('Chyba GPS: ' + err.message);
-        },
-        { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
-      );
-    }
-
-    async function loadNearbyCaregivers(lat, lng) {
-      const { data, error } = await supabaseClient.rpc('find_nearby_caregivers', {
-        p_lat: lat, p_lng: lng, p_radius_meters: 3000, p_category: currentCategory
-      });
-      const list = document.getElementById('nearby-list');
-      if (error || !data) {
-        list.innerHTML = `<div class="text-rose-600">Chyba načítání pečovatelek: ${error?.message || 'neznámá'}</div>`;
-        return;
-      }
-      list.innerHTML = data.length
-        ? data.map(c => `<div class="p-2 rounded bg-emerald-50 border border-emerald-200 flex justify-between"><span><strong>${c.full_name}</strong> (${Math.round(c.distance_meters)} m)</span><span>${c.hourly_rate_czk} Kč/h</span></div>`).join('')
-        : '<div class="text-slate-500">V okruhu 3 km teď není žádná online ověřená pečovatelka.</div>';
-    }
-
-    function saveConfig() {
-      const url = document.getElementById('cfg-url').value.trim();
-      const anon = document.getElementById('cfg-anon').value.trim();
-      const bankid = document.getElementById('cfg-bankid').value.trim();
-      localStorage.setItem('peceted_cfg', JSON.stringify({ url, anon, bankid }));
-      connectSupabase(url, anon);
-    }
-
-    function connectSupabase(url, anon) {
-      if (!url || !anon) return;
-      supabaseClient = supabase.createClient(url, anon);
-      const badge = document.getElementById('conn-badge');
-      badge.className = 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium';
-      badge.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Supabase připojen';
-    }
-
-    async function dispatchRealSOS() {
-      const out = document.getElementById('sos-response');
-      out.classList.remove('hidden');
-      if (!supabaseClient) {
-        out.textContent = 'Nejdříve nastavte SUPABASE_URL a SUPABASE_ANON_KEY v záložce Produkční klíče (.env).';
-        return;
-      }
-      const cfg = JSON.parse(localStorage.getItem('peceted_cfg') || '{}');
-      const { data: userData } = await supabaseClient.auth.getUser();
-      const payload = {
-        parent_id: userData?.user?.id || null,
-        category: currentCategory,
-        address: document.getElementById('sos-address').value,
-        lat: Number(document.getElementById('sos-lat').value),
-        lng: Number(document.getElementById('sos-lng').value),
-        duration_hours: Number(document.getElementById('sos-hours').value),
-        hourly_rate_czk: currentCategory === 'children' ? 350 : 420,
-        notes: document.getElementById('sos-notes').value
-      };
-      try {
-        const res = await fetch(`${cfg.url}/functions/v1/sos-dispatch`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.anon}` },
-          body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        out.textContent = JSON.stringify(json, null, 2);
-        if (json.booking?.id) {
-          document.getElementById('active-booking-id').value = json.booking.id;
-        }
-      } catch (e) {
-        out.textContent = 'Chyba volání sos-dispatch: ' + e.message;
-      }
-    }
-
-    async function writeCareLog(eventType, message) {
-      const bookingId = document.getElementById('active-booking-id').value.trim();
-      if (!supabaseClient || !bookingId) {
-        alert('Připojte Supabase a zadejte booking_id.');
-        return;
-      }
-      const { data: u } = await supabaseClient.auth.getUser();
-      const lat = Number(document.getElementById('sos-lat').value);
-      const lng = Number(document.getElementById('sos-lng').value);
-      const { error } = await supabaseClient.from('care_logs').insert({
-        booking_id: bookingId, author_id: u?.user?.id, event_type: eventType, message, gps_lat: lat, gps_lng: lng
-      });
-      if (error) alert('Chyba zápisu: ' + error.message);
-    }
-
-    function subscribeCareLogs() {
-      const bookingId = document.getElementById('active-booking-id').value.trim();
-      if (!supabaseClient || !bookingId) { alert('Chybí Supabase nebo booking_id.'); return; }
-      const feed = document.getElementById('live-feed');
-      feed.innerHTML = '';
-      supabaseClient
-        .channel('care_logs_' + bookingId)
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'care_logs', filter: `booking_id=eq.${bookingId}` }, (payload) => {
-          const r = payload.new;
-          const div = document.createElement('div');
-          div.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200';
-          div.innerHTML = `<div class="text-xs text-emerald-700 font-medium">${new Date(r.created_at).toLocaleTimeString('cs-CZ')} · ${r.event_type}</div><div>${r.message}</div>`;
-          feed.prepend(div);
-        })
-        .subscribe();
-    }
-
-    async function registerCaregiver() {
-      const st = document.getElementById('cg-status');
-      st.classList.remove('hidden');
-      if (!supabaseClient) { st.textContent = 'Nejdříve připojte Supabase.'; return; }
-      const email = document.getElementById('cg-email').value;
-      const password = document.getElementById('cg-pass').value;
-      const { data, error } = await supabaseClient.auth.signUp({ email, password });
-      if (error) { st.textContent = 'Chyba registrace: ' + error.message; return; }
-      const uid = data.user.id;
-      const lat = Number(document.getElementById('sos-lat').value);
-      const lng = Number(document.getElementById('sos-lng').value);
-      const { error: pe } = await supabaseClient.from('profiles').upsert({
-        id: uid, role: 'caregiver',
-        full_name: document.getElementById('cg-name').value,
-        phone: document.getElementById('cg-phone').value,
-        hourly_rate_czk: Number(document.getElementById('cg-rate').value),
-        telegram_chat_id: document.getElementById('cg-tg').value,
-        bio: document.getElementById('cg-bio').value,
-        specialties: ['children', 'seniors'],
-        last_location: `POINT(${lng} ${lat})`,
-        is_online: true
-      });
-      st.textContent = pe ? 'Chyba profilu: ' + pe.message : 'Účet i profil hlídačky uloženy. User ID: ' + uid;
-    }
-
-    async function uploadAndVerifyRecord() {
-      const st = document.getElementById('cg-status');
-      st.classList.remove('hidden');
-      const file = document.getElementById('cg-doc').files[0];
-      if (!supabaseClient || !file) { st.textContent = 'Vyberte soubor a připojte Supabase.'; return; }
-      const { data: u } = await supabaseClient.auth.getUser();
-      const uid = u?.user?.id;
-      const path = `${uid}/criminal-record-${Date.now()}-${file.name}`;
-      await supabaseClient.storage.from('caregiver-documents').upload(path, file);
-      const base64 = await new Promise((res) => {
-        const r = new FileReader();
-        r.onload = () => res(String(r.result).split(',')[1]);
-        r.readAsDataURL(file);
-      });
-      const cfg = JSON.parse(localStorage.getItem('peceted_cfg') || '{}');
-      const resp = await fetch(`${cfg.url}/functions/v1/ai-verify-record`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.anon}` },
-        body: JSON.stringify({ user_id: uid, document_base64: base64, mime_type: file.type || 'application/pdf' })
-      });
-      st.textContent = JSON.stringify(await resp.json(), null, 2);
-    }
-
-    async function startStripeConnect() {
-      const st = document.getElementById('cg-status');
-      st.classList.remove('hidden');
-      if (!supabaseClient) { st.textContent = 'Nejdříve připojte Supabase.'; return; }
-      const cfg = JSON.parse(localStorage.getItem('peceted_cfg') || '{}');
-      const { data: u } = await supabaseClient.auth.getUser();
-      const res = await fetch(`${cfg.url}/functions/v1/caregiver-connect-onboarding`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.anon}` },
-        body: JSON.stringify({ user_id: u?.user?.id, email: u?.user?.email, return_url: location.href, refresh_url: location.href })
-      });
-      const json = await res.json();
-      if (json.url) location.href = json.url;
-      else st.textContent = JSON.stringify(json, null, 2);
-    }
-
-    function startBankId() {
-      const cfg = JSON.parse(localStorage.getItem('peceted_cfg') || '{}');
-      if (!cfg.bankid) { alert('Vyplňte BANKID_CLIENT_ID v záložce Produkční klíče (.env).'); return; }
-      const redirect = encodeURIComponent(location.origin + '/auth/bankid/callback');
-      location.href = `https://oidc.sandbox.bankid.cz/auth?client_id=${cfg.bankid}&response_type=code&scope=openid%20profile.name&redirect_uri=${redirect}`;
-    }
-
-    function switchTab(id) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('tab-active'); b.classList.add('bg-slate-100', 'text-slate-700'); });
-      document.getElementById('panel-' + id).classList.remove('hidden');
-      const btn = document.getElementById('tab-' + id);
-      btn.classList.add('tab-active'); btn.classList.remove('bg-slate-100', 'text-slate-700');
-      if (id === 'sos' && map) setTimeout(() => map.invalidateSize(), 150);
-    }
-
-    function setCategory(cat) {
-      currentCategory = cat;
-      document.getElementById('cat-children').className = cat === 'children' ? 'p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left' : 'p-3 rounded-xl border-2 border-slate-200 bg-white text-left';
-      document.getElementById('cat-seniors').className = cat === 'seniors' ? 'p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-left' : 'p-3 rounded-xl border-2 border-slate-200 bg-white text-left';
-      updatePrice();
-    }
-
-    function updatePrice() {
-      const hrs = Number(document.getElementById('sos-hours').value) || 1;
-      document.getElementById('sos-price-box').textContent = (hrs * (currentCategory === 'children' ? 350 : 420)).toLocaleString('cs-CZ') + ' Kč';
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('btn-timer');
-      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Pokračovat'; }
-      else {
-        btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Pozastavit';
-        timerInterval = setInterval(() => {
-          secondsElapsed++;
-          const h = String(Math.floor(secondsElapsed / 3600)).padStart(2, '0');
-          const m = String(Math.floor((secondsElapsed % 3600) / 60)).padStart(2, '0');
-          const s = String(secondsElapsed % 60).padStart(2, '0');
-          document.getElementById('care-timer').textContent = `${h}:${m}:${s}`;
-        }, 1000);
-      }
-    }
-
-    const projectFiles = {
-      "supabase/migrations/001_initial_schema.sql": `-- PostGIS + RLS + SOS tabulky\ncreate extension if not exists "postgis";\ncreate extension if not exists "uuid-ossp";\n`,
-      "supabase/migrations/002_caregiver_onboarding.sql": `-- Profil hlídačky + privátní bucket\nalter table public.profiles add column if not exists telegram_chat_id text;\n`,
-      "supabase/functions/sos-dispatch/index.ts": `// Stripe manual capture + PostGIS lookup + Make.com Telegram webhook`,
-      "supabase/functions/ai-verify-record/index.ts": `// Gemini OCR validace výpisu z Rejstříku trestů`,
-      "supabase/functions/caregiver-connect-onboarding/index.ts": `// Stripe Express accountLinks generator`,
-      ".env.example": `SUPABASE_URL=\nSUPABASE_SERVICE_ROLE_KEY=\nSTRIPE_SECRET_KEY=\nSTRIPE_WEBHOOK_SECRET=\nBANKID_CLIENT_ID=\nBANKID_CLIENT_SECRET=\nGEMINI_API_KEY=\nMAKE_SOS_WEBHOOK_URL=`
-    };
-    let activeFileKey = Object.keys(projectFiles)[0];
-    function renderFileList() {
-      const list = document.getElementById('file-list');
-      list.innerHTML = '';
-      Object.keys(projectFiles).forEach(p => {
-        const b = document.createElement('button');
-        b.className = `w-full text-left px-3 py-2 rounded-lg text-xs font-mono truncate ${p === activeFileKey ? 'bg-slate-900 text-white' : 'hover:bg-slate-100'}`;
-        b.textContent = p;
-        b.onclick = () => { activeFileKey = p; renderFileList(); showFile(); };
-        list.appendChild(b);
-      });
-    }
-    function showFile() {
-      document.getElementById('current-file-name').textContent = activeFileKey;
-      document.getElementById('current-file-content').textContent = projectFiles[activeFileKey];
-    }
-    async function exportZIP() {
-      const zip = new JSZip();
-      Object.entries(projectFiles).forEach(([k, v]) => zip.file(k, v));
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(await zip.generateAsync({ type: 'blob' }));
-      a.download = 'peceted-prod-v2.zip';
-      a.click();
-    }
-
-    // Boot
-    initMap();
-    renderFileList();
-    showFile();
-    const saved = JSON.parse(localStorage.getItem('peceted_cfg') || '{}');
-    if (saved.url) {
-      document.getElementById('cfg-url').value = saved.url;
-      document.getElementById('cfg-anon').value = saved.anon || '';
-      document.getElementById('cfg-bankid').value = saved.bankid || '';
-      connectSupabase(saved.url, saved.anon);
-    }
-  </script>
-</body>
-</html>
+      <form id="form-signup" class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+        <h2 class="font-semibold text-lg">Registrace</h2>
+        <input id="signup-name" required placeholder="Celé jméno"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <input id="signup-email" type="email" required placeholder="E-mail"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <input id="signup-password" type="password" required minlength="6" placeholder="Heslo (min. 6 znaků)"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <select id="signup-role" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <option value="
