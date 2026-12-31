@@ -1,267 +1,338 @@
-<!-- ... existing code ... -->
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- JSZip for real client-side ZIP bundle export -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <style>
-<!-- ... existing code ... -->
-                <button onclick="switchTab('payments')" id="nav-desk-payments" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
-                    <i data-lucide="webhook" class="w-4 h-4"></i> Platby & Stripe
-                </button>
-                <button onclick="switchTab('caregiver')" id="nav-desk-caregiver" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
-                    <i data-lucide="user-plus" class="w-4 h-4"></i> Profil hlídačky
-                </button>
-                <button onclick="switchTab('export')" id="nav-desk-export" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
-                    <i data-lucide="package-down" class="w-4 h-4"></i> Code & Export
-                </button>
-            </nav>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PéčeTeď — Ověřené SOS hlídání dětí a seniorů</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .radar-ring {
+      animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">PéčeTeď</h1>
+          <p class="text-xs text-slate-500">Uber / Bolt pro ověřené hlídání dětí a seniorů · Praha 5</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
+          <i class="fa-solid fa-shield-check mr-1"></i> BankID + AI Rejstřík
+        </span>
+        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-medium">
+          <i class="fa-brands fa-stripe-s mr-1"></i> Escrow 15%
+        </span>
+      </div>
+    </div>
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('sos')" id="tab-sos" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">
+        <i class="fa-solid fa-radar mr-1.5"></i> SOS Dispečink
+      </button>
+      <button onclick="switchTab('livelog')" id="tab-livelog" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">
+        <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Live Log & Proof-of-Care
+      </button>
+      <button onclick="switchTab('caregiver')" id="tab-caregiver" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">
+        <i class="fa-solid fa-user-nurse mr-1.5"></i> Registrace & Profil hlídačky
+      </button>
+      <button onclick="switchTab('payments')" id="tab-payments" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">
+        <i class="fa-solid fa-credit-card mr-1.5"></i> Stripe & Make/Telegram
+      </button>
+      <button onclick="switchTab('export')" id="tab-export" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">
+        <i class="fa-solid fa-file-zipper mr-1.5"></i> Code & Export Hub (ZIP/JSON)
+      </button>
+    </div>
+  </header>
 
-            <!-- User Status Pill -->
-<!-- ... existing code ... -->
-                    <div class="flex items-center justify-between text-[11px] text-slate-400">
-                        <span class="flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            Webhook připraven pro Telegram API
-                        </span>
-                        <span>Aktualizuje se živě podle kalkulačky</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <main class="max-w-6xl mx-auto px-4 py-6 w-full flex-1">
+    <!-- TAB 1: SOS DISPEČINK -->
+    <section id="panel-sos" class="tab-panel grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-xl font-bold">Potřebuji péči TEĎ</h2>
+          <p class="text-sm text-slate-500">Vyber kategorii, délku a systém okamžitě osloví ověřené pečovatelky v okruhu 3 km.</p>
+        </div>
 
-        <!-- ========================================= -->
-        <!-- VIEW 5: REGISTRACE & PROFIL HLÍDAČKY      -->
-        <!-- ========================================= -->
-        <section id="view-caregiver" class="hidden space-y-6 animate-slide-up">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Registrace a profil hlídačky</h1>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">3krokový onboarding: profil + GPS + Telegram SOS, AI rejstřík trestů a Stripe Connect výplaty.</p>
-                </div>
-                <div class="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm">
-                    <span id="cg-step-pill" class="px-2 py-0.5 rounded-full bg-indigo-600 text-white">Krok 1 / 3</span>
-                    <span id="cg-status-badge" class="text-amber-700">Rozpracováno</span>
-                </div>
-            </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="setCategory('children')" id="cat-children" class="p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition">
+            <i class="fa-solid fa-children text-emerald-700 text-xl mb-1"></i>
+            <div class="font-bold text-sm">Hlídání dětí</div>
+            <div class="text-xs text-slate-600">350 Kč / hod · od 0 let</div>
+          </button>
+          <button onclick="setCategory('seniors')" id="cat-seniors" class="p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition">
+            <i class="fa-solid fa-person-cane text-slate-600 text-xl mb-1"></i>
+            <div class="font-bold text-sm">Péče o seniora</div>
+            <div class="text-xs text-slate-600">420 Kč / hod · léky, doprovod</div>
+          </button>
+        </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left: 3-Step Onboarding Form -->
-                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-5">
-                    <!-- Stepper -->
-                    <div class="grid grid-cols-3 gap-2">
-                        <button onclick="setCaregiverStep(1)" id="cg-step-btn-1" class="py-2.5 px-3 rounded-2xl text-xs font-bold border bg-indigo-50 border-indigo-200 text-indigo-700 transition">1. Profil &amp; GPS</button>
-                        <button onclick="setCaregiverStep(2)" id="cg-step-btn-2" class="py-2.5 px-3 rounded-2xl text-xs font-bold border bg-slate-50 border-slate-200 text-slate-600 transition">2. AI Rejstřík</button>
-                        <button onclick="setCaregiverStep(3)" id="cg-step-btn-3" class="py-2.5 px-3 rounded-2xl text-xs font-bold border bg-slate-50 border-slate-200 text-slate-600 transition">3. Stripe Connect</button>
-                    </div>
+        <div class="space-y-3">
+          <label class="block text-sm font-medium">Lokalita (adresa)
+            <input id="sos-address" type="text" value="Štefánikova 18, Praha 5 – Smíchov" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block text-sm font-medium">Délka (hodiny)
+              <input id="sos-hours" type="number" min="1" max="12" value="3" oninput="updatePrice()" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </label>
+            <label class="block text-sm font-medium">Odhad ceny (Escrow)
+              <div id="sos-price-box" class="mt-1 w-full bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-sm font-bold text-slate-900">1 050 Kč</div>
+            </label>
+          </div>
+          <label class="block text-sm font-medium">Poznámka pro pečovatelku
+            <textarea id="sos-notes" rows="2" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Např. 2 děti (2 a 4 roky), uspat ve 20:00...">Dvě děti (2 a 4 roky), lehká večeře připravená.</textarea>
+          </label>
+        </div>
 
-                    <!-- Step 1 -->
-                    <div id="cg-panel-1" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Celé jméno</label>
-                                <input id="cg-name" type="text" value="Mgr. Lucie Dvořáková" oninput="syncCaregiverPreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Telefon</label>
-                                <input id="cg-phone" type="text" value="+420 777 123 456" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Hodinová sazba (Kč)</label>
-                                <input id="cg-rate" type="number" value="390" min="200" max="1200" oninput="syncCaregiverPreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Telegram Chat ID (SOS)</label>
-                                <input id="cg-tg" type="text" value="684920114" oninput="syncCaregiverPreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Specializace (Dual-Care)</label>
-                            <div class="flex flex-wrap gap-2">
-                                <button type="button" onclick="toggleCaregiverSpec('children')" id="spec-children" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Děti</button>
-                                <button type="button" onclick="toggleCaregiverSpec('seniors')" id="spec-seniors" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Senioři</button>
-                                <button type="button" onclick="toggleCaregiverSpec('medical')" id="spec-medical" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">Zdravotní kurz</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bio &amp; praxe</label>
-                            <textarea id="cg-bio" rows="3" oninput="syncCaregiverPreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm">7 let praxe s hlídáním dětí i doprovodem seniorů k lékaři. Zkušenosti s podáváním léků a první pomocí.</textarea>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-3">
-                            <div class="text-xs text-slate-600">
-                                GPS: <strong id="cg-gps-text" class="text-slate-900 font-mono">50.0720, 14.4040</strong> (Praha 5)
-                            </div>
-                            <button type="button" onclick="detectCaregiverGPS()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-100">
-                                Načíst GPS
-                            </button>
-                        </div>
-
-                        <div class="flex items-center justify-between pt-1">
-                            <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
-                                <input id="cg-online" type="checkbox" checked onchange="syncCaregiverPreview()" class="w-4 h-4 rounded accent-emerald-600">
-                                Online pro SOS dispečink
-                            </label>
-                            <button type="button" onclick="saveCaregiverStep1()" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
-                                Uložit a pokračovat →
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Step 2 -->
-                    <div id="cg-panel-2" class="hidden space-y-4">
-                        <div class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center bg-slate-50">
-                            <i data-lucide="file-check-2" class="w-8 h-8 text-indigo-600 mx-auto mb-2"></i>
-                            <div class="font-bold text-sm text-slate-900">Výpis z Rejstříku trestů (PDF / JPG)</div>
-                            <p class="text-xs text-slate-500 mt-1">Nahraje se do privátního bucketu <code>caregiver-documents</code> a ověří přes <code>ai-verify-record</code>.</p>
-                            <input id="cg-doc-input" type="file" accept="application/pdf,image/*" class="mt-3 text-xs mx-auto block">
-                        </div>
-                        <div class="flex gap-3">
-                            <button type="button" onclick="runCaregiverAIDocCheck()" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">
-                                Spustit AI kontrolu dokumentu
-                            </button>
-                            <button type="button" onclick="setCaregiverStep(3)" class="px-4 py-3 rounded-2xl border border-slate-200 text-sm font-bold text-slate-700">
-                                Dále →
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Step 3 -->
-                    <div id="cg-panel-3" class="hidden space-y-4">
-                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5">
-                            <div class="font-bold text-sm text-emerald-900">Stripe Connect Express (CZK)</div>
-                            <p class="text-xs text-emerald-800">Automatické výplaty 85 % z každé dokončené SOS zakázky přímo na bankovní účet hlídačky.</p>
-                        </div>
-                        <div id="cg-stripe-status" class="text-xs font-mono bg-slate-900 text-emerald-300 p-3.5 rounded-2xl">
-                            acct_status: pending_onboarding • payout_share: 85%
-                        </div>
-                        <button type="button" onclick="completeCaregiverStripe()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">
-                            Simulovat dokončení Stripe Connect onboardingu
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Right: Live Public Caregiver Profile Preview -->
-                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Náhled veřejného profilu</span>
-                        <span id="cg-preview-online" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">ONLINE • SOS</span>
-                    </div>
-                    <div class="flex items-center gap-3.5">
-                        <div id="cg-preview-avatar" class="w-14 h-14 rounded-2xl bg-indigo-600 text-white font-extrabold text-lg flex items-center justify-center">LD</div>
-                        <div>
-                            <h3 id="cg-preview-name" class="font-extrabold text-lg text-slate-900">Mgr. Lucie Dvořáková</h3>
-                            <div class="text-xs text-slate-500">★ 5.0 (nový profil) • <span id="cg-preview-rate" class="font-bold text-slate-900">390 Kč/h</span></div>
-                        </div>
-                    </div>
-                    <div id="cg-preview-badges" class="flex flex-wrap gap-1.5">
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Čeká na BankID</span>
-                    </div>
-                    <p id="cg-preview-bio" class="text-sm text-slate-600 leading-relaxed">7 let praxe s hlídáním dětí i doprovodem seniorů k lékaři. Zkušenosti s podáváním léků a první pomocí.</p>
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-xs text-slate-600 flex items-center justify-between">
-                        <span>Telegram SOS cíl:</span>
-                        <strong id="cg-preview-tg" class="font-mono text-slate-900">684920114</strong>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================= -->
-        <!-- VIEW 6: CODE & EXPORT HUB                 -->
-        <!-- ========================================= -->
-        <section id="view-export" class="hidden space-y-6 animate-slide-up">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Code &amp; Export Hub</h1>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">Živý náhled všech produkčních souborů PéčeTeď, kopírování a export jednotlivých souborů i celého ZIP/JSON balíku.</p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="exportBundleZIP()" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
-                        <i data-lucide="archive" class="w-4 h-4"></i> Exportovat ZIP balík
-                    </button>
-                    <button onclick="exportBundleJSON()" class="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5">
-                        <i data-lucide="file-json" class="w-4 h-4"></i> Export JSON
-                    </button>
-                    <button onclick="exportBundleText()" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold flex items-center gap-1.5">
-                        <i data-lucide="file-text" class="w-4 h-4"></i> Export Bundle (.txt)
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- File Tree Sidebar -->
-                <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-3 space-y-1">
-                    <div class="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Soubory projektu (8)</div>
-                    <div id="code-file-list" class="space-y-1"></div>
-                </div>
-
-                <!-- Code Viewer -->
-                <div class="lg:col-span-8 bg-slate-900 rounded-3xl border border-slate-800 shadow-lg overflow-hidden">
-                    <div class="px-5 py-3.5 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="file-code-2" class="w-4 h-4 text-indigo-400"></i>
-                            <span id="code-active-path" class="font-mono text-xs sm:text-sm text-slate-100 font-semibold">supabase/migrations/001_initial_schema.sql</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="copyActiveFile()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Kopírovat
-                            </button>
-                            <button onclick="downloadActiveFile()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white flex items-center gap-1.5">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Stáhnout soubor
-                            </button>
-                        </div>
-                    </div>
-                    <pre id="code-viewer" class="p-5 font-mono text-xs leading-relaxed text-emerald-300 overflow-x-auto max-h-[540px]"></pre>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Mobile Bottom Navigation Bar -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-2 flex items-center justify-around">
-<!-- ... existing code ... -->
-        <button onclick="switchTab('payments')" id="nav-mob-payments" class="flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-slate-500 font-semibold text-[10px]">
-            <i data-lucide="webhook" class="w-5 h-5"></i>
-            Stripe
+        <button onclick="triggerSOS()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-bolt"></i> Odeslat SOS výzvu v okruhu 3 km
         </button>
-        <button onclick="switchTab('caregiver')" id="nav-mob-caregiver" class="flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-slate-500 font-semibold text-[10px]">
-            <i data-lucide="user-plus" class="w-5 h-5"></i>
-            Profil
-        </button>
-        <button onclick="switchTab('export')" id="nav-mob-export" class="flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-slate-500 font-semibold text-[10px]">
-            <i data-lucide="package-down" class="w-5 h-5"></i>
-            Export
-        </button>
-    </nav>
+      </div>
 
-    <script>
-        // Application State
-        const state = {
-            currentTab: 'sos',
-            careMode: 'kids', // 'kids' | 'seniors'
-            duration: 3,
-            hourlyRate: 350,
-            timerSeconds: 868, // 00:14:28
-            timerInterval: null,
-            activeCaregiver: {
-                name: 'Tereza Novotná',
-                initials: 'TN',
-                desc: 'Hlídání dětí • Praha 5 - Smíchov'
-            },
-            caregiverStep: 1,
-            caregiverSpecs: ['children', 'seniors'],
-            caregiverGPS: { lat: 50.072, lng: 14.404 },
-            caregiverDocVerified: false,
-            caregiverStripeDone: false,
-            bankidVerified: false,
-            selectedCodePath: 'supabase/migrations/001_initial_schema.sql'
-        };
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold">Radar dostupných pečovatelek</h3>
+          <span id="radar-status" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">Připraveno</span>
+        </div>
 
-        // Complete Project Files Registry for Code & Export Hub
-        const PROJECT_FILES = {
-            'supabase/migrations/001_initial_schema.sql': `create extension if not exists "uuid-ossp";
+        <div class="relative h-52 bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center">
+          <div id="radar-pulse" class="hidden absolute w-24 h-24 rounded-full border-2 border-emerald-400 radar-ring"></div>
+          <div class="absolute w-32 h-32 rounded-full border border-slate-700"></div>
+          <div class="absolute w-48 h-48 rounded-full border border-slate-800"></div>
+          <div class="z-10 w-4 h-4 rounded-full bg-rose-500 ring-4 ring-rose-500/30" title="Vaše poloha"></div>
+          <div class="absolute top-10 left-16 flex items-center gap-1.5 bg-slate-800/90 text-white text-[11px] px-2 py-1 rounded-full border border-emerald-500/50">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Bc. Jana N. (0,8 km)
+          </div>
+          <div class="absolute bottom-12 right-12 flex items-center gap-1.5 bg-slate-800/90 text-white text-[11px] px-2 py-1 rounded-full border border-emerald-500/50">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Marie K. (1,4 km)
+          </div>
+        </div>
+
+        <div id="sos-results" class="space-y-2 text-sm text-slate-600">
+          <p>Kliknutím na <strong>Odeslat SOS výzvu</strong> se vygeneruje Stripe PaymentIntent (manual capture), najdou se nejbližší ověřené pečovatelky a odešle se Telegram alert přes Make.com.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE LOG -->
+    <section id="panel-livelog" class="tab-panel hidden grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Proof-of-Care (Live Log)</h2>
+            <p class="text-xs text-slate-500">GPS Geofencing aktivní · Bc. Jana Nováková</p>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Doba péče</div>
+            <div id="care-timer" class="font-mono font-bold text-lg text-emerald-700">00:00:00</div>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="toggleTimer()" id="btn-timer" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium">
+            <i class="fa-solid fa-play mr-1"></i> Spustit check-in
+          </button>
+          <span class="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-medium flex items-center">
+            <i class="fa-solid fa-location-dot mr-1"></i> Ověřeno na adrese (12 m)
+          </span>
+        </div>
+
+        <div class="pt-2">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-2">Rychlé akce pečovatelky</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="addLog('Dorazila jsem na místo a převzala péči.')" class="p-3 text-left rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium">
+              <i class="fa-solid fa-door-open text-emerald-600 mr-1.5"></i> Dorazila jsem
+            </button>
+            <button onclick="addLog('Děti dostaly večeři a pití.')" class="p-3 text-left rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium">
+              <i class="fa-solid fa-utensils text-amber-600 mr-1.5"></i> Jídlo / Večeře
+            </button>
+            <button onclick="addLog('Léky podány dle rozpisu (19:00).')" class="p-3 text-left rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium">
+              <i class="fa-solid fa-pills text-indigo-600 mr-1.5"></i> Léky podány
+            </button>
+            <button onclick="addLog('Vše v klidu, děti spí / senior odpočívá.')" class="p-3 text-left rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium">
+              <i class="fa-solid fa-moon text-slate-700 mr-1.5"></i> Spí / V klidu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+        <h3 class="font-bold mb-3">Živý časový feed pro rodinu</h3>
+        <div id="live-feed" class="space-y-2.5 flex-1 overflow-y-auto max-h-80 text-sm">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-400">Systém · připraveno</div>
+            <div>Čeká se na příchod pečovatelky a první GPS check-in.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REGISTRACE & PROFIL HLÍDAČKY -->
+    <section id="panel-caregiver" class="tab-panel hidden grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold">Registrace hlídačky (3 kroky)</h2>
+          <span id="cg-step-badge" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 font-medium">Krok 1 / 3</span>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="cg-step-1" class="space-y-3">
+          <input id="cg-name" oninput="updateCgPreview()" type="text" value="Bc. Jana Nováková" placeholder="Celé jméno" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="cg-phone" type="text" value="+420 777 123 456" placeholder="Telefon" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <input id="cg-rate" oninput="updateCgPreview()" type="number" value="380" placeholder="Kč / hod" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <input id="cg-tg" oninput="updateCgPreview()" type="text" value="123456789" placeholder="Telegram Chat ID pro SOS" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <textarea id="cg-bio" oninput="updateCgPreview()" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">Zdravotní sestra s 8 lety praxe v dětské i geriatrické péči. Mluvím česky a anglicky.</textarea>
+          <div class="flex gap-2">
+            <button onclick="setCgStep(2)" class="flex-1 bg-slate-900 text-white py-2.5 rounded-lg text-sm font-medium">Pokračovat na AI ověření →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="cg-step-2" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
+            <i class="fa-solid fa-file-shield text-2xl text-emerald-600"></i>
+            <p class="text-sm font-medium">Výpis z Rejstříku trestů (PDF / Foto)</p>
+            <p class="text-xs text-slate-500">Ověření probíhá přes Gemini API proti jménu z BankID.</p>
+            <button onclick="simulateAiVerify()" class="mt-2 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium">Spustit AI kontrolu dokladu</button>
+          </div>
+          <div id="ai-verify-result" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800"></div>
+          <div class="flex gap-2">
+            <button onclick="setCgStep(1)" class="px-4 py-2 border rounded-lg text-sm">← Zpět</button>
+            <button onclick="setCgStep(3)" class="flex-1 bg-slate-900 text-white py-2 rounded-lg text-sm font-medium">Pokračovat na Stripe Connect →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="cg-step-3" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2">
+            <div class="font-bold text-indigo-900 text-sm"><i class="fa-brands fa-stripe-s mr-1"></i> Stripe Connect Express</div>
+            <p class="text-xs text-indigo-800">Automatická výplata 85 % z každé zakázky přímo na bankovní účet v CZK.</p>
+            <button onclick="completeCgOnboarding()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium">Dokončit propojení účtu</button>
+          </div>
+          <div id="cg-done-msg" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium"></div>
+          <button onclick="setCgStep(2)" class="px-4 py-2 border rounded-lg text-sm">← Zpět</button>
+        </div>
+      </div>
+
+      <!-- Live Public Profile Preview -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">
+              <i class="fa-solid fa-user-nurse"></i>
+            </div>
+            <div>
+              <h3 id="prev-name" class="font-bold text-lg">Bc. Jana Nováková</h3>
+              <div class="text-xs text-slate-500">Praha 5 · ⭐ 4,9 (42 hlídání)</div>
+            </div>
+          </div>
+          <div id="prev-rate" class="font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg text-sm">380 Kč/hod</div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span id="badge-bankid" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">✓ BankID ověřeno</span>
+          <span id="badge-ai" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-medium">⏳ Rejstřík trestů</span>
+          <span id="badge-stripe" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-medium">⏳ Stripe výplaty</span>
+        </div>
+        <p id="prev-bio" class="text-sm text-slate-700 leading-relaxed">Zdravotní sestra s 8 lety praxe v dětské i geriatrické péči. Mluvím česky a anglicky.</p>
+        <div class="text-xs text-slate-500 border-t pt-3 flex items-center justify-between">
+          <span>Telegram SOS Chat ID: <strong id="prev-tg">123456789</strong></span>
+          <span class="text-emerald-600 font-medium">Online v dosahu 3 km</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STRIPE & MAKE/TELEGRAM -->
+    <section id="panel-payments" class="tab-panel hidden grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h2 class="text-xl font-bold">Kalkulačka Escrow & Split Payout</h2>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <label>Hodin
+            <input id="calc-hrs" type="number" value="4" min="1" oninput="updateSplit()" class="mt-1 w-full border rounded-lg px-3 py-2" />
+          </label>
+          <label>Sazba (Kč/hod)
+            <input id="calc-rate" type="number" value="380" min="150" oninput="updateSplit()" class="mt-1 w-full border rounded-lg px-3 py-2" />
+          </label>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-4 space-y-2 text-sm border border-slate-200">
+          <div class="flex justify-between"><span>Celkem zablokováno (Escrow):</span><strong id="split-total">1 520 Kč</strong></div>
+          <div class="flex justify-between text-emerald-700"><span>Výplata pečovatelce (85 %):</span><strong id="split-caregiver">1 292 Kč</strong></div>
+          <div class="flex justify-between text-indigo-700"><span>Provize platformy (15 %):</span><strong id="split-fee">228 Kč</strong></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold">Make.com → Telegram JSON payload</h3>
+          <button onclick="copyText(document.getElementById('webhook-json').textContent)" class="text-xs px-3 py-1 bg-slate-900 text-white rounded-lg">Kopírovat</button>
+        </div>
+        <pre id="webhook-json" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-xs overflow-x-auto"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 5: CODE & EXPORT HUB -->
+    <section id="panel-export" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold">Code & Export Hub</h2>
+          <p class="text-sm text-slate-500">Náhled a export všech produkčních souborů (SQL, Edge Functions, React, .env).</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportZIP()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium">
+            <i class="fa-solid fa-file-zipper mr-1.5"></i> Stáhnout vše jako ZIP
+          </button>
+          <button onclick="exportJSON()" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium">
+            <i class="fa-solid fa-code mr-1.5"></i> Export JSON
+          </button>
+          <button onclick="exportTXT()" class="px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-100 text-sm font-medium">
+            <i class="fa-solid fa-file-lines mr-1.5"></i> Export TXT bundle
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div id="file-list" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-1"></div>
+        <div class="md:col-span-2 bg-slate-900 text-slate-100 rounded-2xl p-4 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-700">
+            <span id="current-file-name" class="font-mono text-xs text-emerald-400"></span>
+            <div class="flex gap-2">
+              <button onclick="copyCurrentFile()" class="text-xs px-3 py-1 bg-slate-700 hover:bg-slate-600 rounded">Kopírovat</button>
+              <button onclick="downloadCurrentFile()" class="text-xs px-3 py-1 bg-emerald-600 hover:bg-emerald-500 rounded">Stáhnout soubor</button>
+            </div>
+          </div>
+          <pre id="current-file-content" class="text-xs font-mono overflow-auto max-h-[420px] whitespace-pre-wrap"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentCategory = 'children';
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    const projectFiles = {
+      "supabase/migrations/001_initial_schema.sql": `-- PéčeTeď: Základní schéma (PostGIS, RLS, SOS dispečink)
+create extension if not exists "uuid-ossp";
 create extension if not exists "postgis";
 
 create table public.profiles (
@@ -274,7 +345,6 @@ create table public.profiles (
   criminal_record_verified boolean default false,
   criminal_record_ai_score numeric(3,2),
   stripe_account_id text,
-  stripe_customer_id text,
   is_online boolean default false,
   hourly_rate_czk integer default 350,
   specialties text[] default '{}',
@@ -298,21 +368,30 @@ create table public.sos_bookings (
   stripe_payment_intent_id text,
   notes text,
   created_at timestamptz default now()
+);
+
+create table public.care_logs (
+  id uuid default uuid_generate_v4() primary key,
+  booking_id uuid references public.sos_bookings(id) on delete cascade not null,
+  author_id uuid references public.profiles(id) not null,
+  event_type text not null,
+  message text not null,
+  created_at timestamptz default now()
 );`,
-            'supabase/migrations/002_caregiver_onboarding.sql': `alter table public.profiles
+
+      "supabase/migrations/002_caregiver_onboarding.sql": `-- Rozšíření profilu hlídačky + privátní Storage bucket
+alter table public.profiles
   add column if not exists bio text,
   add column if not exists years_experience integer default 0,
-  add column if not exists languages text[] default '{"cs"}',
-  add column if not exists certifications text[] default '{}',
   add column if not exists telegram_chat_id text,
-  add column if not exists avatar_url text,
   add column if not exists stripe_onboarding_complete boolean default false,
   add column if not exists profile_status text default 'draft';
 
 insert into storage.buckets (id, name, public)
 values ('caregiver-documents', 'caregiver-documents', false)
 on conflict (id) do nothing;`,
-            'supabase/functions/sos-dispatch/index.ts': `import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
+
+      "supabase/functions/sos-dispatch/index.ts": `import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -320,362 +399,246 @@ const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "202
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
 serve(async (req) => {
-  const payload = await req.json();
-  const totalCzk = Math.round(payload.duration_hours * payload.hourly_rate_czk);
+  const { parent_id, category, address, lat, lng, duration_hours, hourly_rate_czk, notes } = await req.json();
+  const totalCzk = Math.round(duration_hours * hourly_rate_czk);
   const platformFeeCzk = Math.round(totalCzk * 0.15);
+  const caregiverPayoutCzk = totalCzk - platformFeeCzk;
+
   const pi = await stripe.paymentIntents.create({
     amount: totalCzk * 100,
     currency: "czk",
     capture_method: "manual",
   });
+
+  const { data: booking } = await supabase.from("sos_bookings").insert({
+    parent_id, category, address, location: \`POINT(\${lng} \${lat})\`,
+    duration_hours, estimated_amount_czk: totalCzk,
+    platform_fee_czk: platformFeeCzk, caregiver_payout_czk: caregiverPayoutCzk,
+    stripe_payment_intent_id: pi.id, notes,
+  }).select().single();
+
   if (Deno.env.get("MAKE_SOS_WEBHOOK_URL")) {
     await fetch(Deno.env.get("MAKE_SOS_WEBHOOK_URL")!, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ event: "SOS_DISPATCH_CREATED", totalCzk, platformFeeCzk, ...payload }),
-    });
-  }
-  return new Response(JSON.stringify({ payment_intent_id: pi.id, client_secret: pi.client_secret }), {
-    headers: { "Content-Type": "application/json" },
-  });
-});`,
-            'supabase/functions/stripe-webhook/index.ts': `import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
-import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
-
-const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2023-10-16" });
-
-serve(async (req) => {
-  const sig = req.headers.get("stripe-signature")!;
-  const raw = await req.text();
-  const event = stripe.webhooks.constructEvent(raw, sig, Deno.env.get("STRIPE_WEBHOOK_SECRET")!);
-  return new Response(JSON.stringify({ received: true, type: event.type }), { status: 200 });
-});`,
-            'supabase/functions/bankid-callback/index.ts': `import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
-
-serve(async (req) => {
-  const { code, user_id } = await req.json();
-  return new Response(JSON.stringify({ verified: true, code, user_id }), {
-    headers: { "Content-Type": "application/json" },
-  });
-});`,
-            'supabase/functions/ai-verify-record/index.ts': `import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
-
-serve(async (req) => {
-  const { user_id, mime_type } = await req.json();
-  return new Response(JSON.stringify({
-    verified: true,
-    user_id,
-    mime_type,
-    details: { has_clean_record: true, confidence: 0.98 }
-  }), { headers: { "Content-Type": "application/json" } });
-});`,
-            'supabase/functions/caregiver-connect-onboarding/index.ts': `import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
-import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
-
-const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2023-10-16" });
-
-serve(async (req) => {
-  const { email, return_url, refresh_url } = await req.json();
-  const account = await stripe.accounts.create({ type: "express", country: "CZ", email });
-  const link = await stripe.accountLinks.create({
-    account: account.id,
-    refresh_url,
-    return_url,
-    type: "account_onboarding",
-  });
-  return new Response(JSON.stringify({ url: link.url, account_id: account.id }), {
-    headers: { "Content-Type": "application/json" },
-  });
-});`,
-            'src/components/CaregiverRegistration.tsx': `import React, { useState } from "react";
-import { createClient } from "@supabase/supabase-js";
-
-const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY);
-
-export function CaregiverRegistration() {
-  const [fullName, setFullName] = useState("");
-  const [hourlyRate, setHourlyRate] = useState(390);
-  const [telegramChatId, setTelegramChatId] = useState("");
-
-  async function saveProfile(e: React.FormEvent) {
-    e.preventDefault();
-    await supabase.from("profiles").upsert({
-      role: "caregiver",
-      full_name: fullName,
-      hourly_rate_czk: hourlyRate,
-      telegram_chat_id: telegramChatId || null,
-      profile_status: "pending_review",
+      body: JSON.stringify({ event: "SOS_DISPATCH_CREATED", booking_id: booking.id, address, payout_czk: caregiverPayoutCzk, notes }),
     });
   }
 
-  return (
-    <form onSubmit={saveProfile} className="space-y-3">
-      <input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Celé jméno" />
-      <input type="number" value={hourlyRate} onChange={(e) => setHourlyRate(Number(e.target.value))} />
-      <input value={telegramChatId} onChange={(e) => setTelegramChatId(e.target.value)} placeholder="Telegram Chat ID" />
-      <button type="submit">Uložit profil hlídačky</button>
-    </form>
-  );
-}`,
-            '.env.example': `SUPABASE_URL=https://xxxx.supabase.co
+  return new Response(JSON.stringify({ booking, client_secret: pi.client_secret }), { headers: { "Content-Type": "application/json" } });
+});`,
+
+      "supabase/functions/ai-verify-record/index.ts": `import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
+serve(async (req) => {
+  const { user_id, document_base64, mime_type } = await req.json();
+  const res = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=\${Deno.env.get("GEMINI_API_KEY")}\`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: "Zkontroluj čistý výpis z Rejstříku trestů ČR a vrať JSON." }, { inline_data: { mime_type, data: document_base64 } }] }],
+      generationConfig: { responseMimeType: "application/json" }
+    })
+  });
+  return new Response(await res.text(), { headers: { "Content-Type": "application/json" } });
+});`,
+
+      ".env.example": `SUPABASE_URL=https://xxxx.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=eyJhbGci...
 STRIPE_SECRET_KEY=sk_live_...
 STRIPE_WEBHOOK_SECRET=whsec_...
 BANKID_CLIENT_ID=your_bankid_client_id
 BANKID_CLIENT_SECRET=your_bankid_secret
-BANKID_REDIRECT_URI=https://peceted.cz/auth/bankid/callback
 GEMINI_API_KEY=AIzaSy...
 MAKE_SOS_WEBHOOK_URL=https://hook.eu1.make.com/xxxx
 APP_URL=https://peceted.cz`
+    };
+
+    let activeFileKey = Object.keys(projectFiles)[0];
+
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('tab-active');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      document.getElementById('panel-' + id).classList.remove('hidden');
+      const btn = document.getElementById('tab-' + id);
+      btn.classList.add('tab-active');
+      btn.classList.remove('bg-slate-100', 'text-slate-700');
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      const cBtn = document.getElementById('cat-children');
+      const sBtn = document.getElementById('cat-seniors');
+      if (cat === 'children') {
+        cBtn.className = 'p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition';
+        sBtn.className = 'p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition';
+      } else {
+        sBtn.className = 'p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-left transition';
+        cBtn.className = 'p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition';
+      }
+      updatePrice();
+    }
+
+    function updatePrice() {
+      const hrs = Number(document.getElementById('sos-hours').value) || 1;
+      const rate = currentCategory === 'children' ? 350 : 420;
+      document.getElementById('sos-price-box').textContent = (hrs * rate).toLocaleString('cs-CZ') + ' Kč';
+    }
+
+    function triggerSOS() {
+      const pulse = document.getElementById('radar-pulse');
+      const status = document.getElementById('radar-status');
+      const res = document.getElementById('sos-results');
+      pulse.classList.remove('hidden');
+      status.textContent = 'Odesílám SOS...';
+      status.className = 'text-xs px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 font-medium';
+      setTimeout(() => {
+        status.textContent = '2 pečovatelky osloveny';
+        status.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-medium';
+        res.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+          <strong>SOS odesláno!</strong> Stripe PaymentIntent vytvořen (manual capture). Telegram bot upozornil 2 ověřené pečovatelky v okruhu 3 km.
+        </div>`;
+      }, 900);
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Pokračovat';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Pozastavit';
+        timerInterval = setInterval(() => {
+          secondsElapsed++;
+          const h = String(Math.floor(secondsElapsed / 3600)).padStart(2, '0');
+          const m = String(Math.floor((secondsElapsed % 3600) / 60)).padStart(2, '0');
+          const s = String(secondsElapsed % 60).padStart(2, '0');
+          document.getElementById('care-timer').textContent = `${h}:${m}:${s}`;
+        }, 1000);
+      }
+    }
+
+    function addLog(msg) {
+      const feed = document.getElementById('live-feed');
+      const time = new Date().toLocaleTimeString('cs-CZ');
+      const item = document.createElement('div');
+      item.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200';
+      item.innerHTML = `<div class="text-xs text-emerald-700 font-medium">${time} · Ověřeno GPS</div><div>${msg}</div>`;
+      feed.prepend(item);
+    }
+
+    function setCgStep(step) {
+      [1, 2, 3].forEach(n => document.getElementById('cg-step-' + n).classList.add('hidden'));
+      document.getElementById('cg-step-' + step).classList.remove('hidden');
+      document.getElementById('cg-step-badge').textContent = `Krok ${step} / 3`;
+    }
+
+    function updateCgPreview() {
+      document.getElementById('prev-name').textContent = document.getElementById('cg-name').value || 'Hlídačka';
+      document.getElementById('prev-rate').textContent = (document.getElementById('cg-rate').value || 0) + ' Kč/hod';
+      document.getElementById('prev-bio').textContent = document.getElementById('cg-bio').value;
+      document.getElementById('prev-tg').textContent = document.getElementById('cg-tg').value || 'Nenastaveno';
+    }
+
+    function simulateAiVerify() {
+      const el = document.getElementById('ai-verify-result');
+      el.classList.remove('hidden');
+      el.innerHTML = '<strong>AI Validace OK (98 %):</strong> Výpis z Rejstříku trestů je čistý a jméno odpovídá BankID.';
+      const b = document.getElementById('badge-ai');
+      b.className = 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium';
+      b.textContent = '✓ Čistý rejstřík (AI)';
+    }
+
+    function completeCgOnboarding() {
+      const el = document.getElementById('cg-done-msg');
+      el.classList.remove('hidden');
+      el.textContent = 'Profil je aktivní a připraven přijímat SOS zakázky!';
+      const b = document.getElementById('badge-stripe');
+      b.className = 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium';
+      b.textContent = '✓ Stripe Connect aktivní';
+    }
+
+    function updateSplit() {
+      const hrs = Number(document.getElementById('calc-hrs').value) || 1;
+      const rate = Number(document.getElementById('calc-rate').value) || 350;
+      const total = hrs * rate;
+      const fee = Math.round(total * 0.15);
+      const payout = total - fee;
+      document.getElementById('split-total').textContent = total.toLocaleString('cs-CZ') + ' Kč';
+      document.getElementById('split-caregiver').textContent = payout.toLocaleString('cs-CZ') + ' Kč';
+      document.getElementById('split-fee').textContent = fee.toLocaleString('cs-CZ') + ' Kč';
+      document.getElementById('webhook-json').textContent = JSON.stringify({
+        event: "SOS_DISPATCH_CREATED",
+        category: currentCategory === 'children' ? "Hlídání dětí" : "Péče o seniora",
+        address: document.getElementById('sos-address').value,
+        duration_hours: hrs,
+        total_czk: total,
+        platform_fee_czk: fee,
+        payout_czk: payout,
+        accept_url: "https://peceted.cz/accept/sos_98412"
+      }, null, 2);
+    }
+
+    function renderFileList() {
+      const list = document.getElementById('file-list');
+      list.innerHTML = '';
+      Object.keys(projectFiles).forEach(path => {
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left px-3 py-2 rounded-lg text-xs font-mono truncate transition ${path === activeFileKey ? 'bg-slate-900 text-white' : 'hover:bg-slate-100 text-slate-700'}`;
+        btn.textContent = path;
+        btn.onclick = () => {
+          activeFileKey = path;
+          renderFileList();
+          showCurrentFile();
         };
+        list.appendChild(btn);
+      });
+    }
 
-        // Initialize Lucide icons & initial views
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            updateEstimate();
-            initLiveFeed();
-            startLiveTimer();
-            updateStripeCalc();
-            renderCodeFileList();
-            selectCodeFile(state.selectedCodePath);
-            syncCaregiverPreview();
-        });
+    function showCurrentFile() {
+      document.getElementById('current-file-name').textContent = activeFileKey;
+      document.getElementById('current-file-content').textContent = projectFiles[activeFileKey];
+    }
 
-        // Toast Helper (replaces alert())
-// ... existing code ...
-        // Switch Tabs
-        function switchTab(tab) {
-            state.currentTab = tab;
-            const views = ['sos', 'live', 'trust', 'payments', 'caregiver', 'export'];
-            views.forEach(v => {
-                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
-                // Desktop button styling
-                const deskBtn = document.getElementById(`nav-desk-${v}`);
-                if (deskBtn) {
-                    if (v === tab) {
-                        deskBtn.className = 'nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm';
-                    } else {
-                        deskBtn.className = 'nav-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
-                    }
-                }
-                // Mobile button styling
-                const mobBtn = document.getElementById(`nav-mob-${v}`);
-                if (mobBtn) {
-                    if (v === tab) {
-                        mobBtn.classList.add('text-indigo-600', 'font-bold');
-                        mobBtn.classList.remove('text-slate-500', 'font-semibold');
-                    } else {
-                        mobBtn.classList.remove('text-indigo-600', 'font-bold');
-                        mobBtn.classList.add('text-slate-500', 'font-semibold');
-                    }
-                }
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+    }
+    function copyCurrentFile() { copyText(projectFiles[activeFileKey]); }
 
-        // Caregiver Onboarding & Profile Preview
-        function setCaregiverStep(step) {
-            state.caregiverStep = step;
-            [1, 2, 3].forEach(n => {
-                document.getElementById(`cg-panel-${n}`).classList.toggle('hidden', n !== step);
-                const btn = document.getElementById(`cg-step-btn-${n}`);
-                btn.className = n === step
-                    ? 'py-2.5 px-3 rounded-2xl text-xs font-bold border bg-indigo-50 border-indigo-200 text-indigo-700 transition'
-                    : 'py-2.5 px-3 rounded-2xl text-xs font-bold border bg-slate-50 border-slate-200 text-slate-600 transition';
-            });
-            document.getElementById('cg-step-pill').innerText = `Krok ${step} / 3`;
-        }
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
 
-        function toggleCaregiverSpec(spec) {
-            if (state.caregiverSpecs.includes(spec)) {
-                state.caregiverSpecs = state.caregiverSpecs.filter(s => s !== spec);
-            } else {
-                state.caregiverSpecs.push(spec);
-            }
-            ['children', 'seniors', 'medical'].forEach(s => {
-                const el = document.getElementById(`spec-${s}`);
-                el.className = state.caregiverSpecs.includes(s)
-                    ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white'
-                    : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200';
-            });
-            syncCaregiverPreview();
-        }
+    function downloadCurrentFile() {
+      downloadBlob(new Blob([projectFiles[activeFileKey]], { type: 'text/plain;charset=utf-8' }), activeFileKey.split('/').pop());
+    }
 
-        function detectCaregiverGPS() {
-            const finish = (lat, lng) => {
-                state.caregiverGPS = { lat, lng };
-                document.getElementById('cg-gps-text').innerText = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
-                showToast('GPS souřadnice hlídačky aktualizovány.', 'emerald');
-            };
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    pos => finish(pos.coords.latitude, pos.coords.longitude),
-                    () => finish(50.072, 14.404)
-                );
-            } else {
-                finish(50.072, 14.404);
-            }
-        }
+    function exportJSON() {
+      downloadBlob(new Blob([JSON.stringify(projectFiles, null, 2)], { type: 'application/json' }), 'peceted-project.json');
+    }
 
-        function saveCaregiverStep1() {
-            syncCaregiverPreview();
-            showToast('Profil hlídačky uložen. Pokračujte na AI rejstřík.', 'emerald');
-            setCaregiverStep(2);
-        }
+    function exportTXT() {
+      const txt = Object.entries(projectFiles).map(([k, v]) => `=== ${k} ===\n${v}\n`).join('\n');
+      downloadBlob(new Blob([txt], { type: 'text/plain;charset=utf-8' }), 'peceted-bundle.txt');
+    }
 
-        function runCaregiverAIDocCheck() {
-            state.caregiverDocVerified = true;
-            syncCaregiverPreview();
-            showToast('AI ověřilo čistý výpis z Rejstříku trestů.', 'emerald');
-            setCaregiverStep(3);
-        }
+    async function exportZIP() {
+      const zip = new JSZip();
+      Object.entries(projectFiles).forEach(([k, v]) => zip.file(k, v));
+      const blob = await zip.generateAsync({ type: 'blob' });
+      downloadBlob(blob, 'peceted-production-kit.zip');
+    }
 
-        function completeCaregiverStripe() {
-            state.caregiverStripeDone = true;
-            document.getElementById('cg-stripe-status').innerText = 'acct_status: active • payouts_enabled: true • share: 85%';
-            document.getElementById('cg-status-badge').innerText = 'Ověřeno & připraveno';
-            document.getElementById('cg-status-badge').className = 'text-emerald-700';
-            syncCaregiverPreview();
-            showToast('Stripe Connect onboarding dokončen!', 'emerald');
-        }
-
-        function syncCaregiverPreview() {
-            const name = document.getElementById('cg-name').value || 'Nová hlídačka';
-            const rate = document.getElementById('cg-rate').value || 350;
-            const tg = document.getElementById('cg-tg').value || 'nenastaveno';
-            const bio = document.getElementById('cg-bio').value || '';
-            const online = document.getElementById('cg-online').checked;
-            const initials = name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'HL';
-
-            document.getElementById('cg-preview-name').innerText = name;
-            document.getElementById('cg-preview-avatar').innerText = initials;
-            document.getElementById('cg-preview-rate').innerText = `${rate} Kč/h`;
-            document.getElementById('cg-preview-tg').innerText = tg;
-            document.getElementById('cg-preview-bio').innerText = bio;
-            document.getElementById('cg-preview-online').innerText = online ? 'ONLINE • SOS' : 'OFFLINE';
-            document.getElementById('cg-preview-online').className = online
-                ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700'
-                : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500';
-
-            const labels = { children: 'Děti', seniors: 'Senioři', medical: 'Zdravotní kurz' };
-            const badges = state.caregiverSpecs.map(s => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">${labels[s]}</span>`);
-            if (state.bankidVerified) badges.push('<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">BankID</span>');
-            if (state.caregiverDocVerified) badges.push('<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">AI Rejstřík ✓</span>');
-            if (state.caregiverStripeDone) badges.push('<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white">Stripe Connect</span>');
-            document.getElementById('cg-preview-badges').innerHTML = badges.join('');
-        }
-
-        // Code & Export Hub Functions
-        function renderCodeFileList() {
-            const list = document.getElementById('code-file-list');
-            list.innerHTML = Object.keys(PROJECT_FILES).map(path => {
-                const active = path === state.selectedCodePath;
-                return `
-                    <button onclick="selectCodeFile('${path}')" class="w-full text-left px-3 py-2 rounded-xl font-mono text-xs transition ${
-                        active ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-700 hover:bg-slate-100'
-                    }">
-                        ${path}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectCodeFile(path) {
-            state.selectedCodePath = path;
-            document.getElementById('code-active-path').innerText = path;
-            document.getElementById('code-viewer').textContent = PROJECT_FILES[path] || '';
-            renderCodeFileList();
-        }
-
-        function copyTextToClipboard(text, msg) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast(msg, 'emerald');
-        }
-
-        function copyActiveFile() {
-            copyTextToClipboard(PROJECT_FILES[state.selectedCodePath] || '', `Zkopírováno: ${state.selectedCodePath}`);
-        }
-
-        function triggerBlobDownload(blob, filename) {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-
-        function downloadActiveFile() {
-            const content = PROJECT_FILES[state.selectedCodePath] || '';
-            const filename = state.selectedCodePath.split('/').pop() || 'file.txt';
-            triggerBlobDownload(new Blob([content], { type: 'text/plain;charset=utf-8' }), filename);
-            showToast(`Stažen soubor ${filename}`, 'emerald');
-        }
-
-        async function exportBundleZIP() {
-            if (typeof JSZip === 'undefined') {
-                exportBundleJSON();
-                return;
-            }
-            const zip = new JSZip();
-            Object.entries(PROJECT_FILES).forEach(([path, content]) => zip.file(path, content));
-            const blob = await zip.generateAsync({ type: 'blob' });
-            triggerBlobDownload(blob, 'peceted-e2e-bundle.zip');
-            showToast('Exportován ZIP balík peceted-e2e-bundle.zip', 'emerald');
-        }
-
-        function exportBundleJSON() {
-            const payload = JSON.stringify({ project: 'Peceted', exported_at: new Date().toISOString(), files: PROJECT_FILES }, null, 2);
-            triggerBlobDownload(new Blob([payload], { type: 'application/json;charset=utf-8' }), 'peceted-e2e-bundle.json');
-            showToast('Exportován JSON balík', 'emerald');
-        }
-
-        function exportBundleText() {
-            const bundle = Object.entries(PROJECT_FILES)
-                .map(([path, content]) => `==================== ${path} ====================\n${content}\n`)
-                .join('\n');
-            triggerBlobDownload(new Blob([bundle], { type: 'text/plain;charset=utf-8' }), 'peceted-e2e-bundle.txt');
-            showToast('Exportován textový bundle (.txt)', 'emerald');
-        }
-
-        // Toggle Care Mode (Kids vs Seniors)
-// ... existing code ...
-        // Trust & Verification Simulations
-        function simulateBankID() {
-            const btn = document.getElementById('btn-bankid');
-            const badge = document.getElementById('bankid-badge');
-            const res = document.getElementById('bankid-result');
-
-            btn.disabled = true;
-            btn.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div> Ověřuji přes BankID bránu...`;
-
-            setTimeout(() => {
-                state.bankidVerified = true;
-                syncCaregiverPreview();
-                btn.disabled = false;
-                btn.className = 'w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2';
-                btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> BankID Identita ověřena`;
-                badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
-                badge.innerText = 'Ověřeno (LoA 3)';
-                res.classList.remove('hidden');
-                lucide.createIcons();
-                showToast('BankID identita úspěšně ověřena!', 'emerald');
-            }, 1200);
-        }
-
-        function simulateAICheck() {
-// ... existing code ...
-        function copyWebhookJSON() {
-            const text = document.getElementById('webhook-json').textContent;
-            copyTextToClipboard(text, 'JSON webhook payload zkopírován do schránky!');
-        }
-    </script>
+    // Init
+    updateSplit();
+    renderFileList();
+    showCurrentFile();
+  </script>
 </body>
 </html>
