@@ -3,38 +3,257 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pečeť SOS — Live Care Dispatch</title>
+  <title>PéčeTeď — SOS Live Care Dispatch</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #f8fafc; color: #0f172a; font-family: system-ui, -apple-system, sans-serif; }
-    .app-wrap { max-width: 1152px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 24px; }
+    .app-wrap { max-width: 1152px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 20px; }
     @media (min-width: 768px) { .app-wrap { padding: 24px; } }
-    .sos-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    @media (min-width: 1024px) {
-      .sos-grid { grid-template-columns: minmax(340px, 5fr) minmax(420px, 7fr); }
-    }
-    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
-    .stack { display: flex; flex-direction: column; gap: 16px; }
-    .field { width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 14px; color: #0f172a; }
-    #live-map { height: 420px; width: 100%; border-radius: 12px; z-index: 1; }
-    .hidden { display: none !important; }
+    .sos-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    @media (min-width: 1024px) { .sos-grid { grid-template-columns: minmax(340px, 5fr) minmax(420px, 7fr); } }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+    .field { width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 14px; color: #0f172a; }
+    #live-map { height: 380px; width: 100%; border-radius: 12px; z-index: 1; }
+    .tab-active { background: #0f172a; color: #fff; }
   </style>
 </head>
 <body>
   <div class="app-wrap">
-
-    <!-- Horní lišta -->
-    <header class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
-      <div>
-        <h1 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em;">
-          Pečeť SOS <span style="color:#059669;">Live</span>
-        </h1>
-        <p style="margin:4px 0 0;font-size:12px;color:#64748b;">
-          Okamžité hlídání dětí a péče o seniory · Klient bez registrace
-        </p>
+    <!-- Header -->
+    <header class="card flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold leading-tight">PéčeTeď <span class="text-emerald-600">SOS</span></h1>
+          <p class="text-xs text-slate-500">Ověřené SOS hlídání dětí a seniorů · Klient bez registrace</p>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span id="auth-badge" class="hidden" style="padding:4px 12px;border-radius:999px;background:#ecfdf
+      <div class="flex items-center gap-2">
+        <span id="auth-badge" class="hidden px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold"></span>
+        <button id="btn-open-auth" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">
+          Přihlásit / Registrace hlídačky
+        </button>
+        <button id="btn-logout" type="button" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">
+          Odhlásit
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigace -->
+    <nav class="flex flex-wrap gap-2">
+      <button type="button" data-tab="sos" class="tab-btn tab-active px-4 py-2 rounded-xl text-sm font-semibold">SOS Dispečink</button>
+      <button type="button" data-tab="caregiver" class="tab-btn bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700">Profil hlídačky</button>
+      <button type="button" data-tab="export" class="tab-btn bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700">Code &amp; Export</button>
+    </nav>
+
+    <!-- TAB 1: SOS DISPEČINK + ŽIVÁ MAPA -->
+    <main id="view-sos" class="sos-grid">
+      <div class="space-y-4">
+        <form id="form-sos" class="card space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold">Odeslat SOS výzvu</h2>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Bez registrace</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="sos-category" class="field">
+              <option value="children">Děti</option>
+              <option value="seniors">Senioři</option>
+            </select>
+            <input id="sos-hours" type="number" step="0.5" min="1" value="3" class="field" placeholder="Hodiny" />
+          </div>
+          <input id="sos-address" value="Štefánikova 18, Praha 5 – Smíchov" class="field" placeholder="Adresa" />
+          <div class="grid grid-cols-3 gap-2">
+            <input id="sos-lat" type="number" step="any" value="50.0725" class="field" placeholder="Lat" />
+            <input id="sos-lng" type="number" step="any" value="14.4041" class="field" placeholder="Lng" />
+            <input id="sos-rate" type="number" value="350" class="field" placeholder="Kč/h" />
+          </div>
+          <input id="sos-notes" class="field" placeholder="Poznámka (telefon, alergie, přístup...)" />
+          <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm">
+            Odeslat SOS výzvu
+          </button>
+        </form>
+
+        <section id="caregiver-panel" class="hidden card space-y-3 border-emerald-200">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-emerald-700">Panel hlídačky</h2>
+            <button id="btn-refresh-bookings" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">Obnovit</button>
+          </div>
+          <div id="searching-list" class="space-y-2 text-xs"></div>
+          <div class="pt-2 border-t border-slate-200 space-y-2">
+            <input id="active-booking-id" class="field font-mono text-xs" placeholder="UUID zakázky" />
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <button id="btn-accept" type="button" class="py-2 rounded-lg bg-emerald-600 text-white font-semibold">Přijmout</button>
+              <button id="btn-gps" type="button" class="py-2 rounded-lg bg-sky-600 text-white font-semibold">Start GPS</button>
+              <button id="btn-checkin" type="button" class="py-2 rounded-lg bg-amber-500 text-white font-semibold">Check-in</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="space-y-4">
+        <section class="card space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-bold">Živá mapa a geofence (150 m)</h2>
+            <span id="booking-meta" class="text-xs text-slate-500">Žádná aktivní zakázka</span>
+          </div>
+          <div id="live-map"></div>
+        </section>
+        <section class="card space-y-2">
+          <h3 class="text-sm font-bold">Deník péče a události</h3>
+          <div id="care-logs" class="text-xs text-slate-600 max-h-36 overflow-auto space-y-1">
+            <div class="text-slate-400">Zatím žádné události.</div>
+          </div>
+        </section>
+        <pre id="console-out" class="bg-slate-900 text-emerald-300 rounded-2xl p-4 text-xs overflow-auto max-h-48 m-0">Připraveno.</pre>
+      </div>
+    </main>
+
+    <!-- TAB 2: PROFIL HLÍDAČKY -->
+    <section id="view-caregiver" class="hidden grid md:grid-cols-2 gap-6">
+      <div class="card space-y-3">
+        <h2 class="text-lg font-bold">Registrace &amp; profil hlídačky</h2>
+        <input id="cg-name" class="field" value="Mgr. Lucie Dvořáková" placeholder="Celé jméno" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="cg-phone" class="field" value="+420 777 123 456" placeholder="Telefon" />
+          <input id="cg-rate" type="number" class="field" value="390" placeholder="Kč / hod" />
+        </div>
+        <input id="cg-tg" class="field" value="684920114" placeholder="Telegram Chat ID" />
+        <textarea id="cg-bio" rows="3" class="field">7 let praxe s hlídáním dětí i doprovodem seniorů.</textarea>
+      </div>
+      <div class="card space-y-2">
+        <div class="text-xs uppercase font-bold text-slate-400">Náhled profilu</div>
+        <div id="cg-preview-name" class="text-xl font-extrabold">Mgr. Lucie Dvořáková</div>
+        <div id="cg-preview-meta" class="text-sm text-slate-500">390 Kč/h · Telegram: 684920114</div>
+        <p id="cg-preview-bio" class="text-sm text-slate-700">7 let praxe s hlídáním dětí i doprovodem seniorů.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: CODE & EXPORT -->
+    <section id="view-export" class="hidden card space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">Code &amp; Export Hub</h2>
+        <button id="btn-export-zip" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Stáhnout ZIP</button>
+      </div>
+      <p class="text-sm text-slate-600">Exportuje aktuální klientský balík pro rychlé zálohování nebo předání.</p>
+    </section>
+  </div>
+
+  <!-- Modal Auth -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="card w-full max-w-md space-y-4 relative">
+      <button id="btn-close-auth" type="button" class="absolute top-3 right-4 text-2xl text-slate-400">&times;</button>
+      <div class="flex gap-2 border-b border-slate-200 pb-2">
+        <button id="tab-login" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Přihlášení</button>
+        <button id="tab-signup" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Registrace hlídačky</button>
+      </div>
+      <form id="form-login" class="space-y-2.5">
+        <input id="login-email" type="email" required class="field" placeholder="E-mail" />
+        <input id="login-password" type="password" required class="field" placeholder="Heslo" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-sm font-semibold">Přihlásit se</button>
+      </form>
+      <form id="form-signup" class="hidden space-y-2.5">
+        <input id="signup-name" required class="field" placeholder="Celé jméno" />
+        <input id="signup-email" type="email" required class="field" placeholder="E-mail" />
+        <input id="signup-password" type="password" required minlength="6" class="field" placeholder="Heslo (min. 6 znaků)" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Zaregistrovat se a přihlásit</button>
+      </form>
+      <p id="auth-msg" class="text-xs text-rose-600 min-h-[16px] m-0"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://ezxuikkocrkrlvyhklak.supabase.co";
+    const DEFAULT_ANON_KEY = "TVUJ_SUPABASE_ANON_KEY";
+    const savedCfg = JSON.parse(localStorage.getItem("peceted_sos_cfg_v1") || "{}");
+    const SUPABASE_ANON_KEY = DEFAULT_ANON_KEY !== "TVUJ_SUPABASE_ANON_KEY" ? DEFAULT_ANON_KEY : (savedCfg.anon || "");
+
+    const out = document.getElementById("console-out");
+    const logsEl = document.getElementById("care-logs");
+    const logJson = (label, data) => { out.textContent = `[${new Date().toLocaleTimeString()}] ${label}\n` + JSON.stringify(data, null, 2); };
+    const pushCareLog = (text) => {
+      if (logsEl.firstElementChild?.textContent?.includes("Zatím žádné")) logsEl.innerHTML = "";
+      const row = document.createElement("div");
+      row.textContent = `${new Date().toLocaleTimeString()} · ${text}`;
+      logsEl.prepend(row);
+    };
+
+    let supabase = null;
+    try {
+      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+        supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+      }
+    } catch (e) { logJson("Supabase init error", { error: e.message }); }
+
+    // Tabs
+    const views = { sos: document.getElementById("view-sos"), caregiver: document.getElementById("view-caregiver"), export: document.getElementById("view-export") };
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("tab-active"));
+        btn.classList.add("tab-active");
+        Object.values(views).forEach((v) => v.classList.add("hidden"));
+        views[btn.dataset.tab]?.classList.remove("hidden");
+        if (btn.dataset.tab === "sos") setTimeout(() => map.invalidateSize(), 120);
+      });
+    });
+
+    // Caregiver preview sync
+    const syncCg = () => {
+      document.getElementById("cg-preview-name").textContent = document.getElementById("cg-name").value;
+      document.getElementById("cg-preview-meta").textContent =
+        `${document.getElementById("cg-rate").value || 390} Kč/h · Telegram: ${document.getElementById("cg-tg").value || "-"}`;
+      document.getElementById("cg-preview-bio").textContent = document.getElementById("cg-bio").value;
+    };
+    ["cg-name", "cg-rate", "cg-tg", "cg-bio"].forEach((id) => document.getElementById(id).addEventListener("input", syncCg));
+
+    // Leaflet map
+    const map = L.map("live-map").setView([50.0725, 14.4041], 15);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
+    const targetMarker = L.marker([50.0725, 14.4041]).addTo(map).bindPopup("Cíl péče");
+    const geofenceCircle = L.circle([50.0725, 14.4041], { radius: 150, color: "#059669", fillColor: "#10b981", fillOpacity: 0.12 }).addTo(map);
+    let caregiverMarker = null;
+    let routeCoords = [];
+    const routeLine = L.polyline([], { weight: 4, color: "#059669" }).addTo(map);
+    setTimeout(() => map.invalidateSize(), 200);
+
+    function setTargetMap(lat, lng) {
+      const pt = [Number(lat), Number(lng)];
+      targetMarker.setLatLng(pt); geofenceCircle.setLatLng(pt); map.setView(pt, 15);
+    }
+    function updateCaregiverMap(lat, lng, etaMinutes) {
+      const pt = [Number(lat), Number(lng)];
+      routeCoords.push(pt); routeLine.setLatLngs(routeCoords);
+      if (!caregiverMarker) caregiverMarker = L.circleMarker(pt, { radius: 9, color: "#047857", fillColor: "#10b981", fillOpacity: 0.95 }).addTo(map);
+      else caregiverMarker.setLatLng(pt);
+      caregiverMarker.bindPopup(etaMinutes ? `Hlídačka · ETA ${etaMinutes} min` : "Hlídačka");
+      map.panTo(pt, { animate: true });
+    }
+
+    // Auth Modal
+    const modal = document.getElementById("auth-modal");
+    const authMsg = document.getElementById("auth-msg");
+    document.getElementById("btn-open-auth").addEventListener("click", () => { authMsg.textContent = ""; modal.classList.remove("hidden"); });
+    document.getElementById("btn-close-auth").addEventListener("click", () => modal.classList.add("hidden"));
+    const formLogin = document.getElementById("form-login");
+    const formSignup = document.getElementById("form-signup");
+    document.getElementById("tab-login").addEventListener("click", () => { formLogin.classList.remove("hidden"); formSignup.classList.add("hidden"); });
+    document.getElementById("tab-signup").addEventListener("click", () => { formSignup.classList.remove("hidden"); formLogin.classList.add("hidden"); });
+
+    async function refreshAuthUI() {
+      if (!supabase) return;
+      const { data: { session } } = await supabase.auth.getSession();
+      const badge = document.getElementById("auth-badge");
+      const openBtn = document.getElementById("btn-open-auth");
+      const logoutBtn = document.getElementById("btn-logout");
+      const panel = document.getElementById("caregiver-panel");
+      if (session?.user) {
+        badge.textContent = session.user.email;
+        badge.classList.remove("hidden"); openBtn.classList.add("hidden"); logoutBtn.classList.remove("hidden
